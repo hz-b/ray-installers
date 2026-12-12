@@ -1,0 +1,1939 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for RAY-UI, ray tracing for synchrotron beamlines">
+      
+      
+      
+        <link rel="canonical" href="https://hz-b.github.io/ray-installers/doc/development/ModelCommandProtocol.html">
+      
+      
+        <link rel="prev" href="LooperPresetFormat.html">
+      
+      
+        <link rel="next" href="GroupControllerValidationMatrix.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Command-line and Python model API - RAY-UI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#model-api-for-command-line-and-python-clients" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RAY-UI Documentation" class="md-header__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAY-UI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Command-line and Python model API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RAY-UI Documentation" class="md-nav__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAY-UI Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ParameterEditingAndGroups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and optical groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GeometryContract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared geometry contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlInteroperabilityPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML component exchange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlPackages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML packages and linked files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponentDocumentsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component exchange roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlTopologyAndConfigurationsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LooperPresetFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Looper preset format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ModelCommandProtocol.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-sampling-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace sampling compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controller-operation-and-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller operation and energy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAYpy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducible-integration-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible integration checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-grating-deviation-2theta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed grating deviation 2theta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-grating-incidence-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed grating incidence alpha
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-blaze-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-blaze condition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free-alphabeta-and-free-beta2theta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Free alpha/beta and free beta/2theta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayerprofile-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer/profile optimization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-formula-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synchronized-energy-table-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronized energy-table outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-table-parameter-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General table parameter inputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="General table parameter inputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rml-packages-and-linked-input-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML packages and linked input files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupControllerValidationMatrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SurfaceScattering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface errors and edge diffraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="FieldPropagationInUrad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field propagation in urad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UndulatorSourceParameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Undulator Source parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RayDirectionsAndTheWignerDistribution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray generation and the Wigner distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and Schematic View
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry and Schematic View
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplateGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate carrier geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplatePatternPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate zone-pattern plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PolynomialOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedPolynomialOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ThirdOrderOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedThirdOrderOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CylindricalCrystalShellGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystal geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedCylindricalCrystalShell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystals in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MonocapillaryGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedMonocapillary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TubeCutawayView.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tube cutaway view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-sampling-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace sampling compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controller-operation-and-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller operation and energy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAYpy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducible-integration-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible integration checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-grating-deviation-2theta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed grating deviation 2theta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-grating-incidence-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed grating incidence alpha
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-blaze-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-blaze condition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free-alphabeta-and-free-beta2theta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Free alpha/beta and free beta/2theta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayerprofile-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer/profile optimization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-formula-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synchronized-energy-table-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronized energy-table outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-table-parameter-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General table parameter inputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="General table parameter inputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rml-packages-and-linked-input-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML packages and linked input files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="model-api-for-command-line-and-python-clients">Model API for command-line and Python clients<a class="headerlink" href="#model-api-for-command-line-and-python-clients" title="Permanent link">&para;</a></h1>
+<p>Start Ray-UI in background mode (<code>Ray-UI -b</code>). The additive <code>model</code> command
+exposes the same parameter addresses, descriptors, ownership rules and isolated
+transactions used by the Looper. Existing <code>getparam</code>, <code>setparam</code>, <code>load</code>, <code>save</code>,
+<code>trace</code> and <code>looper</code> commands keep their established syntax.</p>
+<h2 id="protocol">Protocol<a class="headerlink" href="#protocol" title="Permanent link">&para;</a></h2>
+<p>Write one line containing <code>model</code> followed by a JSON object. Do not wrap the
+JSON in shell quotes when writing to the running process's stdin. Whitespace,
+Unicode, escaped quotation marks and backslashes inside JSON strings are
+handled by the JSON parser, independently of legacy command tokenization.</p>
+<div class="highlight"><pre><span></span><code>model {"apiVersion":1,"op":"owners","requestId":"discovery"}
+model response {"apiVersion":1,"ok":true,"op":"owners","requestId":"discovery","result":[...]}
+</code></pre></div>
+<p>Each request produces one compact JSON response line with the distinct
+<code>model response</code> prefix. Other diagnostic output may occur on stdout; clients
+should wait for this prefix. A PTY's echoed request cannot match it. <code>apiVersion</code>
+is optional in requests and defaults to 1; unsupported explicit versions are
+rejected. An optional <code>requestId</code> is echoed in the response. Responses always
+contain <code>apiVersion</code>, boolean <code>ok</code>, and either <code>result</code> or structured <code>error</code>.
+A failure is a completed response; the next command can be sent immediately.</p>
+<h2 id="trace-sampling-compatibility">Trace sampling compatibility<a class="headerlink" href="#trace-sampling-compatibility" title="Permanent link">&para;</a></h2>
+<p><strong>Number of Rays</strong> is a central <code>TraceSettings</code> value, edited beside Trace and
+saved at <code>lab/tracing/param[@id='numberRays']</code>. It is no longer an optical source
+property in exported RML. Existing source-name <code>getparam</code>/<code>setparam</code> calls and
+<code>{"ownerKind":"element","ownerUuid":"source-uuid","parameterId":"numberRays"}</code>
+targets remain compatibility aliases to that value. Descriptors identify the
+<code>tracing</code> section. Legacy and typed Looper columns continue using those addresses;
+worker snapshots write the central tracing block. The Looper displays
+<strong>Tracing → Number of Rays</strong> for both legacy and typed source addresses.
+Source-file counts remain read-only. No new owner kind was introduced, so
+source-free sampling is edited
+through the toolbar or RML. See <a href="RmlFormat.html#trace-settings">the file contract and examples</a>.</p>
+<h2 id="operations">Operations<a class="headerlink" href="#operations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th><code>op</code></th>
+<th>Request fields</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>owners</code></td>
+<td>None</td>
+<td>Array of <code>ownerKind</code>, <code>ownerUuid</code>, <code>name</code>, <code>type</code></td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td><code>ownerKind</code>, <code>ownerUuid</code></td>
+<td>Array of parameter descriptors and current values</td>
+</tr>
+<tr>
+<td><code>get</code></td>
+<td><code>target</code></td>
+<td>One descriptor and current value</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>target</code>, scalar <code>value</code>, optional <code>unit</code></td>
+<td><code>applied: true</code>, resulting <code>values</code></td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>Nonempty <code>assignments</code> array</td>
+<td><code>applied: true</code>, resulting <code>values</code></td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>Nonempty <code>assignments</code> array</td>
+<td><code>applied: false</code>, proposed <code>values</code>; session unchanged</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td><code>path</code></td>
+<td>Absolute snapshot <code>path</code></td>
+</tr>
+</tbody>
+</table>
+<p>A target has the same shape as a version-2 Looper target:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"cff"</span><span class="p">}</span>
+</code></pre></div>
+<p>Owner kinds are <code>element</code>, <code>group</code>, and <code>controller</code>. Discover UUIDs with
+<code>owners</code>; names are labels. An explicit stale UUID never falls back to a name.
+Descriptors include <code>target</code>, <code>ownerName</code>, <code>displayName</code>, <code>unit</code>, <code>sectionId</code>,
+<code>type</code>, <code>writable</code>, and <code>value</code>. Types are <code>real</code>, <code>integer</code>, <code>boolean</code>, <code>enum</code>,
+<code>text</code>, and <code>vector3</code>. Optional fields describe bounds, enum <code>choices</code>,
+<code>readOnlyReason</code> and <code>controllingControllerUuid</code>. If a calculated value cannot
+be obtained, discovery retains its descriptor with <code>valueError</code>; <code>get</code> returns
+that calculation error as a failed response.</p>
+<p>An assignment is <code>{"target": {...}, "value": 2.5, "unit": ""}</code>. Values may be
+JSON numbers, booleans or strings; normal model validation determines whether
+the value is valid for the target. A missing/empty unit uses the native unit.
+Compatible length, angle and energy units are converted centrally. Use a decimal
+point. Fractional diffraction orders, unavailable enum choices, incompatible
+units and writes to derived/controller-owned values are rejected.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"batch"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"assignments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"scanEnergy"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mf">101.12345678901235</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"eV"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"cff"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mf">2.5</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"diffractionOrder"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">2</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>All inputs are staged together before controller dependencies and geometry are
+evaluated. Validation/calculation failures leave applied parameters unchanged.
+Successful background writes install the validated snapshot through the same
+production loader as scan workers, retaining the live BeamLine identity used
+by Renderer/views. Existing ray/analysis results are invalidated. An unexpected
+installation failure restores the previous full-precision snapshot and returns
+an installation error; a separate <code>rollback-failed</code> error requests reloading
+if restoration itself fails. Pending UI controller edits are rejected rather
+than opening a modal confirmation in background mode.</p>
+<p>Errors contain <code>code</code> and <code>message</code>, plus <code>target</code> and zero-based
+<code>assignmentIndex</code> when available. Examples include <code>invalid-json</code>,
+<code>unsupported-version</code>, <code>missing-owner</code>, <code>missing-parameter</code>, <code>invalid-value</code>,
+<code>read-only</code>, <code>duplicate-target</code>, <code>calculation-failed</code>, and <code>save-failed</code>.</p>
+<h2 id="controller-operation-and-energy">Controller operation and energy<a class="headerlink" href="#controller-operation-and-energy" title="Permanent link">&para;</a></h2>
+<p>Set a controller's <code>enabled</code> parameter using a JSON boolean. Disabling freezes
+its applied operating angles and releases its output axes; re-enabling restores
+controller ownership. Final ownership is independent of batch column order.
+Creation/removal of groups/controllers and role bindings remain in the editor
+or RML; this API edits their existing independent parameter inputs.</p>
+<p>PGM <code>scanEnergy</code> binds actual source photon energy and the selected PGM's nominal
+energy in one transaction. Auto (<code>referenceEnergy == 0</code>) remains Auto; a positive
+fixed reference takes the scan energy. Source-following controllers and axis
+followers are evaluated through their existing dependencies. Separate source
+<code>photonEnergy</code> and controller <code>referenceEnergy</code> writes retain their independent
+meanings. A batch cannot contain conflicting writers to either bound input.
+Group misalignment remains physical and never triggers controller compensation.</p>
+<p><code>save</code> writes a full-precision RML snapshot, including drawing settings, using
+an atomic file replacement. It rebases file-parameter paths to the snapshot directory, preserving their
+resolved files even when the RML has no absolute-path fallback. It does not
+change the live session's original reference path. Moving the snapshot again
+without its relative directory structure still requires rebasing its paths. The older <code>save</code>
+command retains its existing presentation/persistence behavior.</p>
+<h2 id="raypy">RAYpy<a class="headerlink" href="#raypy" title="Permanent link">&para;</a></h2>
+<p>The existing <code>RAYpy/rayui.py</code> module provides these helpers:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rayui</span><span class="w"> </span><span class="kn">import</span> <span class="n">RayUIController</span><span class="p">,</span> <span class="n">RayUIModelError</span>
+
+<span class="n">ray</span> <span class="o">=</span> <span class="n">RayUIController</span><span class="p">()</span>
+<span class="n">ray</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="s2">"/path/to/Ray-UI"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"/path/to/mono.rml"</span><span class="p">)</span>
+    <span class="n">pgm</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">ray</span><span class="o">.</span><span class="n">model_owners</span><span class="p">()</span>
+               <span class="k">if</span> <span class="n">o</span><span class="p">[</span><span class="s2">"ownerKind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"controller"</span> <span class="ow">and</span> <span class="n">o</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"pgm-cff-v1"</span><span class="p">)</span>
+    <span class="n">energy</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">parameter_target</span><span class="p">(</span><span class="s2">"controller"</span><span class="p">,</span> <span class="n">pgm</span><span class="p">[</span><span class="s2">"ownerUuid"</span><span class="p">],</span> <span class="s2">"scanEnergy"</span><span class="p">)</span>
+    <span class="n">cff</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">energy</span><span class="p">,</span> <span class="n">parameterId</span><span class="o">=</span><span class="s2">"cff"</span><span class="p">)</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">model_parameters</span><span class="p">(</span><span class="s2">"controller"</span><span class="p">,</span> <span class="n">pgm</span><span class="p">[</span><span class="s2">"ownerUuid"</span><span class="p">])</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">validate_model_params</span><span class="p">([{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">cff</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">}])</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">set_model_params</span><span class="p">([{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">energy</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">101.</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"eV"</span><span class="p">},</span>
+                         <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">cff</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">}])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ray</span><span class="o">.</span><span class="n">get_model_param</span><span class="p">(</span><span class="n">energy</span><span class="p">))</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">save_model_snapshot</span><span class="p">(</span><span class="s2">"/path/to/configured.rml"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">RayUIModelError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">assignment_index</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">ray</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<p><code>describe_model_param</code> returns the complete descriptor; <code>get_model_param</code> returns
+only its value. <code>set_model_param</code> returns the resulting descriptor;
+<code>set_model_params</code> and <code>validate_model_params</code> return <code>applied</code> and <code>values</code>.
+<code>set_controller_enabled(uuid, bool)</code> uses the same activation/freeze logic.
+<code>model_command(op, **fields)</code> exposes the underlying protocol. Invalid JSON
+numbers such as NaN are rejected before sending. On POSIX, the client disables
+PTY canonical input truncation for JSON commands while preserving legacy CR/LF
+reply framing, allowing large batches without losing bytes.</p>
+<p>UUID-based Looper columns now produce version-2 presets:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ray</span><span class="o">.</span><span class="n">generate_looper_preset_file</span><span class="p">(</span>
+    <span class="s2">"/path/to/energy.rayloop.json"</span><span class="p">,</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">energy</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"eV"</span><span class="p">},</span> <span class="n">cff</span><span class="p">],</span>
+    <span class="n">rows</span><span class="o">=</span><span class="p">[[</span><span class="mf">100.</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">],</span> <span class="p">[</span><span class="mf">101.</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">]],</span>
+    <span class="n">beamline_file_path</span><span class="o">=</span><span class="s2">"/path/to/configured.rml"</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"/path/to/scan"</span><span class="p">,</span> <span class="n">max_parallel_jobs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">save_scan_rml_files</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ray</span><span class="o">.</span><span class="n">looper_run</span><span class="p">(</span><span class="s2">"/path/to/energy.rayloop.json"</span><span class="p">)</span>
+</code></pre></div>
+<p>The old tuple/name-only preset API remains usable and emits version 1. New
+columns accept a <code>target</code>, a direct address, or an element UUID with parameter
+ID. Mixing name-only columns with UUID columns is rejected: supply UUID targets
+for every column rather than resolving names against a possibly unrelated open
+beamline. Duplicate addresses are rejected before writing. Preset generation
+with known UUIDs also works offline, without starting Ray-UI.</p>
+<p>The runnable <code>RAYpy/examples/controller_scans.py</code> generates a PGM energy/active-target/order
+preset and includes offsets for any existing enabled mirror followers. Pass
+<code>--run</code> to execute it. Source files are not overwritten.</p>
+<h2 id="reproducible-integration-checks">Reproducible integration checks<a class="headerlink" href="#reproducible-integration-checks" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test/scripting/run_model_api_regression.py<span class="w"> </span>--ray-ui<span class="w"> </span>/path/to/Ray-UI
+python3<span class="w"> </span>test/scripting/run_raypy_model_regression.py<span class="w"> </span>--ray-ui<span class="w"> </span>/path/to/Ray-UI
+</code></pre></div>
+<p>The second script needs RAYpy's existing pexpect, NumPy and Matplotlib dependencies.
+Checks use real background processes and scan workers, temporary RML fixtures,
+full-precision snapshots and actual Raycore source rays. User regression files
+remain unchanged.</p>
+<h2 id="fixed-grating-deviation-2theta">Fixed grating deviation 2theta<a class="headerlink" href="#fixed-grating-deviation-2theta" title="Permanent link">&para;</a></h2>
+<p>Existing PGM controllers expose enum <code>operatingMode</code> (0: Fixed cff, 1: Fixed
+deviation). Discover the controller by UUID and use one atomic model batch:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"batch"</span><span class="p">,</span><span class="nt">"assignments"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"deviationAngle"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">160</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"deg"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"operatingMode"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>The target uses 2θ = α − β with signed normal angles, not the group's output
+beta. Native units are radians; degree inputs are converted centrally. cff is
+now read-only and calculated. Mode-only changes capture the prior nominal
+state. The batch works in either order and does not edit the live model if any
+input or final geometry is invalid. Owners report type
+<code>pgm-fixed-deviation-v1</code> after switching; the UUID is retained. All PGM strategy IDs
+have the same energy/order and follower integration.</p>
+<p>The equivalent Python call is:</p>
+<div class="highlight"><pre><span></span><code><span class="n">mode</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">parameter_target</span><span class="p">(</span><span class="s2">"controller"</span><span class="p">,</span> <span class="n">pgm_uuid</span><span class="p">,</span> <span class="s2">"operatingMode"</span><span class="p">)</span>
+<span class="n">angle</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">parameterId</span><span class="o">=</span><span class="s2">"deviationAngle"</span><span class="p">)</span>
+<span class="n">ray</span><span class="o">.</span><span class="n">set_model_params</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">160.</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"deg"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">mode</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<span class="p">])</span>
+</code></pre></div>
+<p>Use <code>angle</code> with unit <code>deg</code> in typed Looper presets; combine it with <code>scanEnergy</code>
+and <code>diffractionOrder</code> as usual. <code>RAYpy/examples/controller_scans.py</code> accepts
+<code>--mode fixed-deviation --deviation-deg 160</code> and <code>--run</code>; it writes a configured
+baseline snapshot and a preset using the active target. With <code>--mode existing</code>
+(the default), it retains the file's current PGM strategy.</p>
+<h2 id="fixed-grating-incidence-alpha">Fixed grating incidence alpha<a class="headerlink" href="#fixed-grating-incidence-alpha" title="Permanent link">&para;</a></h2>
+<p><code>operatingMode=2</code> selects <strong>Fixed incidence alpha</strong>. The canonical parameter is
+<code>incidenceAngle</code> in <strong>rad</strong>, measured from the surface normal; degree writes use
+<code>unit="deg"</code> or <code>unit="°"</code>. The current in-plane controller requires
+0° &lt; α &lt; 90° and a propagating diffraction order at the chosen energy. The
+complementary grazing angle is 90° − α. Both cff and <code>deviationAngle</code> are derived
+read-only values in this mode. Zero diffraction order is supported.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"batch"</span><span class="p">,</span><span class="nt">"assignments"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"incidenceAngle"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">75</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"deg"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"operatingMode"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">2</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>The controller UUID and role bindings are retained. RML stores strategy
+<code>pgm-fixed-incidence-v1</code> with its full-precision radian <code>incidenceAngle</code> target,
+reference energy and order. Mode-only changes capture the existing nominal
+incidence; a supplied target is applied atomically in either assignment order.
+Unreachable targets/orders reject the complete transaction.</p>
+<p>Python uses the existing typed methods:</p>
+<div class="highlight"><pre><span></span><code><span class="n">mode</span> <span class="o">=</span> <span class="n">ray</span><span class="o">.</span><span class="n">parameter_target</span><span class="p">(</span><span class="s2">"controller"</span><span class="p">,</span> <span class="n">pgm_uuid</span><span class="p">,</span> <span class="s2">"operatingMode"</span><span class="p">)</span>
+<span class="n">incidence</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">parameterId</span><span class="o">=</span><span class="s2">"incidenceAngle"</span><span class="p">)</span>
+<span class="n">ray</span><span class="o">.</span><span class="n">set_model_params</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">incidence</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">75.</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"deg"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">mode</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+<span class="p">])</span>
+</code></pre></div>
+<p>Use <code>incidence</code> with unit <code>deg</code> in a Looper preset and combine it with
+<code>scanEnergy</code> and integer <code>diffractionOrder</code> as usual. The example accepts
+<code>--mode fixed-incidence --incidence-deg 75 --run</code> and scans using the active
+target. Existing cff/fixed-deviation files and standalone commands are retained.</p>
+<h2 id="on-blaze-condition">On-blaze condition<a class="headerlink" href="#on-blaze-condition" title="Permanent link">&para;</a></h2>
+<p><code>operatingMode=3</code> selects <code>pgm-on-blaze-v1</code>. Its physical input is the bound
+Plane Grating element's existing signed <code>blazeAngle</code> (native degrees), rather
+than a second controller target. Discover that element by UUID. For example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"batch"</span><span class="p">,</span><span class="nt">"assignments"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"operatingMode"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">3</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"element"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"grating-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"blazeAngle"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"deg"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"scanEnergy"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">100</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"eV"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"pgm-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"diffractionOrder"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>cff, incidenceAngle and deviationAngle are calculated readouts. Selecting the
+mode never overwrites the facet angle; it can move both motors. Incompatible
+signed order/facet tilt, zero order and unreachable grazing angles reject the
+whole transaction. True misalignment remains uncompensated. Both member orders
+use the same typed API and UUID-based Looper columns. RML stores the strategy,
+energy and order on the controller and the full-precision facet angle only on
+the grating. Older cff/deviation/incidence records retain their format.</p>
+<p>The Python example supports <code>--mode on-blaze --run</code>; it scans energy/order
+while preserving the grating's facet angle. To scan the facet as well, add an
+element <code>blazeAngle</code> target in <code>deg</code> to the preset through the ordinary typed API.</p>
+<h2 id="free-alphabeta-and-free-beta2theta">Free alpha/beta and free beta/2theta<a class="headerlink" href="#free-alphabeta-and-free-beta2theta" title="Permanent link">&para;</a></h2>
+<p><code>operatingMode=4</code> owns <code>incidenceAngle</code> and signed <code>diffractionAngle</code>;
+<code>operatingMode=5</code> owns signed <code>diffractionAngle</code> and <code>deviationAngle</code>.
+All native angular units are radians; <code>deg</code>/<code>°</code> are accepted on writes.
+Reference energy is derived from the grating equation and local line density.
+To bind actual source energy to these targets, set <code>sourceFollowsAngles=true</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"batch"</span><span class="p">,</span><span class="nt">"assignments"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"incidenceAngle"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">85</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"deg"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"diffractionAngle"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">-80</span><span class="p">,</span><span class="nt">"unit"</span><span class="p">:</span><span class="s2">"deg"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"diffractionOrder"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">1</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"sourceFollowsAngles"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"operatingMode"</span><span class="p">},</span><span class="nt">"value"</span><span class="p">:</span><span class="mi">4</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>Read <code>referenceEnergy</code> for the calculated nominal energy. Scan the two angular
+targets and order through ordinary typed presets; <code>scanEnergy</code> is read-only in
+these modes. With source coupling false, actual source energy is independent.
+Ownership conflicts and nonphysical/zero-order inputs reject the whole batch.
+A batch may release coupling and explicitly set source energy in either order.</p>
+<p>The Python example accepts <code>--mode free-alpha-beta --alpha-deg 85 --beta-deg -80</code>
+or <code>--mode free-beta-deviation --deviation-deg 165 --beta-deg -80</code>. Its free-angle
+presets enable source coupling and scan angular targets, deriving photon energy
+at each point. The source input RML is never overwritten.</p>
+<h2 id="multilayerprofile-optimization">Multilayer/profile optimization<a class="headerlink" href="#multilayerprofile-optimization" title="Permanent link">&para;</a></h2>
+<p>Set <code>operatingMode</code> to <strong>6</strong> and optionally set <code>optimizationWindow</code> and
+<code>optimizationTolerance</code> with <code>unit: "deg"</code> in the same atomic batch. Physical
+multilayer/profile settings must already be configured on the selected grating.
+Energy and signed nonzero order are normal controller inputs. The calculated
+angles/cff and <code>optimizedEfficiencyS</code>/<code>optimizedEfficiencyP</code> are read-only.
+For example, use the standard <code>set</code>/<code>batch</code> operations with parameter IDs
+<code>optimizationWindow=2</code>, <code>optimizationTolerance=0.001</code> and degree units.</p>
+<p>RML uses <code>type="pgm-multilayer-optimized-v1"</code> and stores only <code>referenceEnergy</code>,
+<code>diffractionOrder</code>, <code>optimizationWindow</code> and <code>optimizationTolerance</code> as controller
+parameters; the search angles are stored in radians at full double precision.
+The selected grating retains its physical material/profile parameters.</p>
+<p><code>RAYpy/examples/controller_scans.py --mode multilayer-optimized</code> generates an
+energy/order scan. Optional <code>--optimization-window-deg</code> and
+<code>--optimization-tolerance-deg</code> set its search controls. The example requires a
+supported configured multilayer grating and preserves the input RML. Arbitrary
+layer-thickness/search combinations use normal typed preset columns.</p>
+<h2 id="multiple-formula-outputs">Multiple formula outputs<a class="headerlink" href="#multiple-formula-outputs" title="Permanent link">&para;</a></h2>
+<p><code>formulaController</code> configures one primary target/expression and optional
+<code>additionalOutputs</code>. Each additional object has a stable <code>id</code> (letters, digits,
+underscore or hyphen; <code>primary</code> is reserved), <code>ownerKind</code> (<code>element</code> or <code>group</code>),
+<code>ownerUuid</code>, <code>axis</code>, and <code>expression</code>. All expressions use the same formula
+variables and are independently dimension-checked against their target axes.
+The response includes the shared <code>formula</code> and <code>additionalOutputs</code> array.
+Omission retains outputs; <code>[]</code> releases their axes without moving them.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"formulaController"</span><span class="p">,</span><span class="nt">"controllerUuid"</span><span class="p">:</span><span class="s2">"m3-controller"</span><span class="p">,</span><span class="nt">"additionalOutputs"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"longitudinal"</span><span class="p">,</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"element"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"m3-id"</span><span class="p">,</span><span class="nt">"axis"</span><span class="p">:</span><span class="s2">"slide-z"</span><span class="p">,</span><span class="nt">"expression"</span><span class="p">:</span><span class="s2">"z0 + kz*(E-E0)"</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>Define <code>z0</code> and <code>kz</code> in the shared formula first, or include <code>formula</code> in the same
+request. The existing target, expression, formula JSON and <code>constant.&lt;name&gt;</code>
+addresses remain valid. Generic <code>get</code>/<code>set</code> exposes the output list as JSON text
+parameter <code>additionalOutputs</code>, plus <code>output.&lt;id&gt;.expression</code>. List replacement
+and individual expression edits cannot overlap in one batch. Removing outputs
+and explicitly setting their released coordinates is order-independent.
+All outputs share one resolved input snapshot and one transaction. Failure of
+any expression leaves the applied model unchanged. Cycles, duplicate axes and
+competing writers are rejected. Looper scans fixed shared variables and input
+parameters through the same UUID addresses, including parallel workers.
+RAYpy <code>configure_formula_controller(..., additional_outputs=[...])</code> uses the
+same list; omit it to preserve existing outputs. RML uses guarded
+<code>formula outputsFormat="1"</code> with stable <code>output</code> children; old single-output
+controllers remain importable without migration of their addresses.</p>
+<h2 id="synchronized-energy-table-outputs">Synchronized energy-table outputs<a class="headerlink" href="#synchronized-energy-table-outputs" title="Permanent link">&para;</a></h2>
+<p><code>energyTable</code> accepts optional <code>additionalOutputs</code>, with stable <code>id</code>,
+<code>ownerKind</code> (element/group), <code>ownerUuid</code>, <code>axis</code>, optional <code>positionUnit</code> and
+<code>positions: {pointId: value}</code>. All outputs share the primary <code>calibration.points</code>
+energy grid; every output must cover exactly those IDs. New point IDs should be
+specified explicitly when supplying columns in the same request. Omission
+retains columns; <code>[]</code> releases axes at their current effective positions.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"energyTable"</span><span class="p">,</span><span class="nt">"controllerUuid"</span><span class="p">:</span><span class="s2">"m3-table"</span><span class="p">,</span><span class="nt">"additionalOutputs"</span><span class="p">:[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"m3-z"</span><span class="p">,</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"element"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"m3-id"</span><span class="p">,</span><span class="nt">"axis"</span><span class="p">:</span><span class="s2">"slide-z"</span><span class="p">,</span><span class="nt">"positionUnit"</span><span class="p">:</span><span class="s2">"um"</span><span class="p">,</span><span class="nt">"positions"</span><span class="p">:{</span><span class="nt">"low"</span><span class="p">:</span><span class="mi">-2</span><span class="p">,</span><span class="nt">"middle"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">"high"</span><span class="p">:</span><span class="mi">6</span><span class="p">}}</span>
+<span class="p">]}</span>
+</code></pre></div>
+<p>The response includes the complete <code>calibration</code> and <code>additionalOutputs</code> in
+native units. Complete calibration JSON uses <code>outputsFormat: 1</code> alongside
+<code>additionalOutputs</code>; supplying this list both inside and outside calibration
+is rejected. Legacy points/units and omitted point-ID retention still work.
+Primary parameter IDs stay unchanged; extra numeric cells use
+<code>output.&lt;output-id&gt;.table.&lt;point-id&gt;.position</code>. Generic <code>get</code>/<code>set</code> exposes the
+list as JSON text <code>additionalOutputs</code>. Full table/list replacement must not
+overlap the respective individual cell edits. Released coordinate assignments
+are order-independent. RAYpy adds <code>additional_outputs</code> to the existing
+<code>configure_energy_table</code> helper; <code>get_energy_table</code> reads all columns.
+All outputs are interpolated from the same energy, with no extrapolation.
+Missing/nonfinite values, incompatible units, travel violations and cycles
+reject the full transaction or worker snapshot. Presets, ScanPlanner, worker
+protocol and existing CLI operations use the same canonical references.</p>
+<h2 id="general-table-parameter-inputs">General table parameter inputs<a class="headerlink" href="#general-table-parameter-inputs" title="Permanent link">&para;</a></h2>
+<p><code>tableController</code> accepts the same targets, output columns and calibration as
+<code>energyTable</code>, with optional <code>input: {ownerKind, ownerUuid, parameterId}</code> and
+<code>inputUnit</code>. General calibration points are <code>{id, input, position}</code>; their
+unit is stored independently of the compatible reference unit. The returned
+type is <code>parameter-table-v1</code>; existing energy requests keep energy-table-v1.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"tableController"</span><span class="p">,</span><span class="nt">"controllerUuid"</span><span class="p">:</span><span class="s2">"m3-table"</span><span class="p">,</span><span class="nt">"input"</span><span class="p">:{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"controller"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"sx700-id"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"cff"</span><span class="p">},</span><span class="nt">"inputUnit"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="nt">"calibration"</span><span class="p">:{</span><span class="nt">"positionUnit"</span><span class="p">:</span><span class="s2">"rad"</span><span class="p">,</span><span class="nt">"points"</span><span class="p">:[{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"low"</span><span class="p">,</span><span class="nt">"input"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"position"</span><span class="p">:</span><span class="mi">0</span><span class="p">},{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"high"</span><span class="p">,</span><span class="nt">"input"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nt">"position"</span><span class="p">:</span><span class="mf">0.001</span><span class="p">}]}}</span>
+</code></pre></div>
+<p>The full calibration JSON stores <code>inputsFormat=1</code>, the input reference and
+inputUnit, plus optional synchronized outputs. Bind inside calibration or beside
+it, not both. Omitted fields preserve the current binding; changing grid units
+requires explicit calibration values. Negative/zero values are valid outside
+energy dimensions. Source values/readouts are resolved after their declared
+producers; feedback and unavailable inputs reject atomically. Input-point
+aliases <code>table.&lt;id&gt;.input</code> canonicalize to the existing <code>table.&lt;id&gt;.energy</code>
+address, with the grid's actual unit. Presets and workers use the same resolver.</p>
+<p>RAYpy adds <code>configure_table_controller(input_reference=..., points=...,
+input_unit=..., ...)</code> and <code>get_table_controller</code>. Existing energy helper calls
+remain compatible. An explicit energy source selection plus an energy-unit
+calibration can switch a parameter table back without changing its UUID or
+output identities. A source scan targets the original referenced parameter;
+computed/owned values retain the existing read-only and controller-input rules.</p>
+<h3 id="rml-packages-and-linked-input-files">RML packages and linked input files<a class="headerlink" href="#rml-packages-and-linked-input-files" title="Permanent link">&para;</a></h3>
+<p>Load and save also accept <code>.rmlz</code> <a href="RmlPackages.html">RML packages</a>. <code>model</code> operation
+<code>save</code> writes a package when the destination suffix is <code>.rmlz</code>, retaining the
+normal snapshot semantics: the active model and its UUID/path bindings are not
+changed. A <code>.rml</code> destination materializes managed imported resources beside the
+snapshot. The existing RAYpy <code>load</code>, <code>save</code> and <code>save_model_snapshot</code> methods use
+the same paths. Package format 1 does not change model API version 1.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

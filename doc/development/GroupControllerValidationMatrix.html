@@ -1,0 +1,3769 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for RAY-UI, ray tracing for synchrotron beamlines">
+      
+      
+      
+        <link rel="canonical" href="https://hz-b.github.io/ray-installers/doc/development/GroupControllerValidationMatrix.html">
+      
+      
+        <link rel="prev" href="ModelCommandProtocol.html">
+      
+      
+        <link rel="next" href="SurfaceScattering.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Group/controller validation matrix - RAY-UI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#optical-group-and-controller-validation-matrix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RAY-UI Documentation" class="md-header__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAY-UI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Group/controller validation matrix
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RAY-UI Documentation" class="md-nav__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAY-UI Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ParameterEditingAndGroups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and optical groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GeometryContract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared geometry contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlInteroperabilityPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML component exchange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlPackages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML packages and linked files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponentDocumentsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component exchange roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlTopologyAndConfigurationsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LooperPresetFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Looper preset format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelCommandProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="GroupControllerValidationMatrix.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reference-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference levels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit and coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new-deterministic-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New deterministic bench
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New deterministic bench">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-coupled-spectral-grid-and-cold-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V1: coupled spectral grid and cold replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-source-energy-versus-fixed-and-linked-controller-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V2: source energy versus fixed and linked controller reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v3-physical-error-with-interiortrailing-monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V3: physical error with interior/trailing monitors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v4-sampling-invariance-clipping-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V4: sampling invariance, clipping and recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numerical-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerical contracts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-the-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce the audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-independent-benchmark-pimpale-reciprocal-geometry-and-group4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated independent benchmark: Pimpale, reciprocal geometry and group4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automated independent benchmark: Pimpale, reciprocal geometry and group4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#published-numerical-anchor-and-17-mm-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Published numerical anchor and 17-mm design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-path-reversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit path reversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#match-against-actual-group4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Match against actual group4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-acceptance-and-failure-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native acceptance and failure controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-reference-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent-reference execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-deviation-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-deviation extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed-deviation extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-deviation-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-deviation execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-incidence-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-incidence extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed-incidence extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-incidence-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-incidence execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-blaze-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-blaze acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free-angle-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Free-angle validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayerprofile-optimization-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer/profile optimization validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controller-connection-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller connection overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rml-20-consolidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML 2.0 consolidation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RML 2.0 consolidation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rml-parameter-chapters-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML parameter chapters (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#light-source-chapters-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light-source chapters (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#energy-calibration-tables-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy calibration tables (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration-file-exchange-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration file exchange (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scalar-formula-controllers-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scalar formula controllers (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-formula-inputs-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula inputs (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#general-standalone-surface-motion-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General standalone surface motion (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motorized-native-misalignment-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motorized native misalignment (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-sphere-member-coverage-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Sphere member coverage (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curved-sx700-grating-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved SX700 grating extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Curved SX700 grating extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unified-longitudinal-vls-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unified longitudinal VLS validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standalone-curved-grating-normalsurface-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standalone curved-grating normal/surface presentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-toroid-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Toroid groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-cylinder-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Cylinder groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual Cylinder groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-formula-outputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula outputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronized-energy-table-outputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronized energy-table outputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#general-table-parameter-inputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General table parameter inputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-ellipsoid-groups-and-explicit-subtypes-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Ellipsoid groups and explicit subtypes (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curved-ellipsoid-display-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved Ellipsoid display (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ellipsoid-misalignment-reference-retirement-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ellipsoid misalignment reference retirement (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-hyperboloid-groups-and-shared-curved-display-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Hyperboloid groups and shared curved display (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paraboloid-groups-curved-display-and-motion-reference-correction-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paraboloid groups, curved display and Motion-reference correction (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plane-crystal-manual-groups-and-darwin-parity-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plane Crystal manual groups and DARWIN parity (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cylindrical-crystal-manual-groups-and-cylcrys-parity-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cylindrical Crystal manual groups and CYLCRYS parity (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-geometry-interchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared geometry interchange
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#360-degree-cylindrical-crystal-manual-groups-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        360-degree cylindrical crystal manual groups (2026-12-11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SurfaceScattering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface errors and edge diffraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="FieldPropagationInUrad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field propagation in urad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UndulatorSourceParameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Undulator Source parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RayDirectionsAndTheWignerDistribution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray generation and the Wigner distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and Schematic View
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry and Schematic View
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplateGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate carrier geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplatePatternPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate zone-pattern plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PolynomialOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedPolynomialOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ThirdOrderOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedThirdOrderOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CylindricalCrystalShellGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystal geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedCylindricalCrystalShell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystals in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MonocapillaryGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedMonocapillary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TubeCutawayView.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tube cutaway view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reference-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference levels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit and coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new-deterministic-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New deterministic bench
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="New deterministic bench">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-coupled-spectral-grid-and-cold-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V1: coupled spectral grid and cold replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-source-energy-versus-fixed-and-linked-controller-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V2: source energy versus fixed and linked controller reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v3-physical-error-with-interiortrailing-monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V3: physical error with interior/trailing monitors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v4-sampling-invariance-clipping-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V4: sampling invariance, clipping and recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numerical-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerical contracts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-the-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce the audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-independent-benchmark-pimpale-reciprocal-geometry-and-group4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated independent benchmark: Pimpale, reciprocal geometry and group4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automated independent benchmark: Pimpale, reciprocal geometry and group4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#published-numerical-anchor-and-17-mm-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Published numerical anchor and 17-mm design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-path-reversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit path reversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#match-against-actual-group4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Match against actual group4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-acceptance-and-failure-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native acceptance and failure controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-reference-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent-reference execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-deviation-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-deviation extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed-deviation extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-deviation-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-deviation execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-incidence-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-incidence extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixed-incidence extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-incidence-execution-checkpoint-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-incidence execution checkpoint (2026-11-26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-blaze-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-blaze acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free-angle-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Free-angle validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multilayerprofile-optimization-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multilayer/profile optimization validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controller-connection-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller connection overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rml-20-consolidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML 2.0 consolidation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RML 2.0 consolidation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rml-parameter-chapters-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML parameter chapters (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#light-source-chapters-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light-source chapters (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#energy-calibration-tables-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy calibration tables (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration-file-exchange-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration file exchange (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scalar-formula-controllers-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scalar formula controllers (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-formula-inputs-2026-12-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula inputs (2026-12-05)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#general-standalone-surface-motion-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General standalone surface motion (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motorized-native-misalignment-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motorized native misalignment (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-sphere-member-coverage-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Sphere member coverage (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curved-sx700-grating-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved SX700 grating extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Curved SX700 grating extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unified-longitudinal-vls-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unified longitudinal VLS validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standalone-curved-grating-normalsurface-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standalone curved-grating normal/surface presentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-toroid-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Toroid groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-cylinder-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Cylinder groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual Cylinder groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-formula-outputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple formula outputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronized-energy-table-outputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronized energy-table outputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#general-table-parameter-inputs-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General table parameter inputs (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-ellipsoid-groups-and-explicit-subtypes-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Ellipsoid groups and explicit subtypes (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curved-ellipsoid-display-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved Ellipsoid display (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ellipsoid-misalignment-reference-retirement-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ellipsoid misalignment reference retirement (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-hyperboloid-groups-and-shared-curved-display-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Hyperboloid groups and shared curved display (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paraboloid-groups-curved-display-and-motion-reference-correction-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paraboloid groups, curved display and Motion-reference correction (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plane-crystal-manual-groups-and-darwin-parity-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plane Crystal manual groups and DARWIN parity (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cylindrical-crystal-manual-groups-and-cylcrys-parity-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cylindrical Crystal manual groups and CYLCRYS parity (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-geometry-interchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared geometry interchange
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#360-degree-cylindrical-crystal-manual-groups-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        360-degree cylindrical crystal manual groups (2026-12-11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="optical-group-and-controller-validation-matrix">Optical group and controller validation matrix<a class="headerlink" href="#optical-group-and-controller-validation-matrix" title="Permanent link">&para;</a></h1>
+<p>This checkpoint audits the grouped mono in both <strong>mirror → grating (MG)</strong> and
+<strong>grating → mirror (GM)</strong> order. It separates implemented assertions, the domain
+actually exercised, and the independent literature-reference comparison. The order
+is the declared member sequence; tests never determine it by probing or sorting.</p>
+<h2 id="reference-levels">Reference levels<a class="headerlink" href="#reference-levels" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A — algebraic checks:</strong> explicit basis vectors, plane intersections,
+  specular reflection and the signed grating equation. These check each Raycore
+  hit, direction and path correction against a separate calculation. The new
+  oracle does not call production ray/frame conversion helpers or use their
+  predicted hit/outgoing direction. It does use the resolved mechanical surface
+  frames and the configured RAY wavelength convention, so it is not an external
+  physical benchmark of the complete mechanical/controller model.</li>
+<li><strong>B — independent implementation paths inside RAY-UI:</strong> standalone versus
+  grouped tracing, nominal motor angles versus <code>pgmfoc</code>, analytical frame
+  composition, production RML cold loads, and UI/CLI/Python/worker agreement.
+  These provide regression and consistency evidence and share code/constants.</li>
+<li><strong>C — independent literature-based benchmark:</strong> an externally specified
+  model can be evaluated in a separate reference calculation; measured data are
+  not a prerequisite for software validation. Pimpale's published geometry and
+  numerical table anchor such a reference for MG. A separate 65-digit generator,
+  explicit reciprocal configuration and actual Raycore comparisons now cover
+  MG, GM, the saved group4 mount and its reverse path.
+  Experimental validation of a manufactured assembly is a further, optional level.</li>
+</ul>
+<p>A green automated run establishes A/B coverage and the selected C benchmarks
+within the following domain. It makes no claim of experimental validation.</p>
+<h2 id="audit-and-coverage">Audit and coverage<a class="headerlink" href="#audit-and-coverage" title="Permanent link">&para;</a></h2>
+<p>The Before column records gaps found before this change. V1–V4 identify the
+new <code>group_validation_suite.json</code> cases; each has an MG and GM variant.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Before</th>
+<th>MG coverage after extension</th>
+<th>GM coverage after extension</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G01</td>
+<td>Sequential propagation, manual order 0/+1/−1</td>
+<td>Both covered</td>
+<td><code>group_trace_suite</code></td>
+<td><code>group_trace_suite</code></td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>Energy, cff and order changes with real hits at every point</td>
+<td>Transmission/angle checks existed; no uniform per-hit/cold-replay grid</td>
+<td>V1-MG</td>
+<td>V1-GM</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>Requested cff and prescribed output beta are reached</td>
+<td>Unequal scan coverage</td>
+<td>V1/V2: nominal cff and actual matched-energy output direction</td>
+<td>Same</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>Following elements reference the group anchor, independently of optical hits</td>
+<td>Basic checks existed; scan grid not explicit</td>
+<td>V1–V4: absolute exit origin/axes and two downstream detector positions</td>
+<td>Same</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G05</td>
+<td>Static pivots, local rotations, surface offsets and placement order stay fixed</td>
+<td>Both had basic checks</td>
+<td>Exact mounting checks in V1–V4; TR/RT motion cases</td>
+<td>Same</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G06</td>
+<td>Nonzero azimuth and nonzero group alpha in coupled mode</td>
+<td>MG only</td>
+<td>Existing azimuth case; new azimuth+RT case</td>
+<td>New azimuth and azimuth+RT cases</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G07</td>
+<td>Coupled negative diffraction order and cff below one</td>
+<td>MG only</td>
+<td>Existing negative-order case</td>
+<td>New negative-order case</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G08</td>
+<td>VLS, local line density and beam walk in coupled mode</td>
+<td>MG only</td>
+<td>Existing VLS case</td>
+<td>New VLS case</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G09</td>
+<td>Auto energy follows source; fixed reference holds nominal motors</td>
+<td>Generic API tests primarily GM</td>
+<td>V2-MG plus CLI/RAYpy-MG</td>
+<td>V2-GM plus CLI/RAYpy-GM</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Linked <code>scanEnergy</code> sets photons and nominal energy together</td>
+<td>Worker/API end-to-end checks primarily GM</td>
+<td>V1/V2 and CLI/RAYpy-MG</td>
+<td>V1/V2 and CLI/RAYpy-GM</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>True misalignment moves physical rays without compensation or moving nominal references</td>
+<td>Both covered, MG sampling less complete</td>
+<td>Existing six-component rigid test + V3-MG</td>
+<td>Existing six-component rigid test + V3-GM</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>Interior/trailing ImagePlanes sample without changing propagation/path</td>
+<td>Both had samples; uniform scan/negative-control checks missing</td>
+<td>V3/V4-MG, real two-monitor comparison</td>
+<td>V3/V4-GM, real two-monitor comparison</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>Physical aperture misses are retained; disabled calibration restores rays</td>
+<td>No symmetric deterministic loss/recovery test</td>
+<td>V4-MG</td>
+<td>V4-GM</td>
+<td>A</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>RML preserves input state, surface/beam frames and real rays</td>
+<td>Both had geometry tests; no uniform cold per-point trace grid</td>
+<td>V1-MG and V3/V4 cold loads</td>
+<td>V1-GM and V3/V4 cold loads</td>
+<td>A/B</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>Controllers follow across another group and a standalone element</td>
+<td>GM fixture only</td>
+<td>New <code>independent_motion_suite</code> MG case</td>
+<td>Existing GM case</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>Invalid cff/order, competing writers, cycles and stale UUIDs fail safely</td>
+<td>General checks existed; interface fixture primarily GM</td>
+<td>Motion/independent-motion tests and CLI/RAYpy-MG</td>
+<td>Same tests and CLI/RAYpy-GM</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>Looper/preset/worker and CLI/Python agree on controller inputs</td>
+<td>End-to-end API/worker fixture primarily GM</td>
+<td>Parameterized real CLI/RAYpy run with MG baseline</td>
+<td>Same run with GM baseline</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G18</td>
+<td>Main-window creation, editing and reopen workflow</td>
+<td>Both represented through workflow/editor cases</td>
+<td>Existing neutral-mount and workflow/editor suites</td>
+<td>Existing controller/editor suites</td>
+<td>B/UI</td>
+</tr>
+<tr>
+<td>G19</td>
+<td>Independent literature-based benchmark with stated numerical precision</td>
+<td>Existing Pimpale tests reuse our design helper</td>
+<td><code>pimpale_reference_suite</code>: published Table I geometry, 17-mm 3/8/13-degree design and reciprocal group4 path</td>
+<td>Explicit reciprocal Pimpale configurations and independent saved-group4 spectral/mount calculation</td>
+<td>C — automated, selected planar domain</td>
+</tr>
+</tbody>
+</table>
+<p>Shared prerequisites remain covered by <code>suite.json</code>, <code>group_reference_suite</code>
+and <code>parameter_access_suite</code>: rotated frame composition, empty/sampling-only
+groups, an anchor independent of its members, standalone/legacy SX700
+compatibility, and Crystal/RZP snapshots. They apply independently of mono order.</p>
+<p>This is an intentionally selected interaction matrix, not the Cartesian product
+of every mode, energy, order, azimuth and mounting. In particular, the existing
+3°/8°/13° Pimpale sweep with the 200-mm mirror and 50,000 rays is an MG test;
+it is not reused as a GM physical reference. Existing legacy MG energy tests
+at 80/100/150 eV retain their separate domain.</p>
+<h2 id="new-deterministic-bench">New deterministic bench<a class="headerlink" href="#new-deterministic-bench" title="Permanent link">&para;</a></h2>
+<p>V1–V4 take the saved local mount from the frozen neutral group3 fixture (MG)
+and the existing group4 fixture (GM). The MG test applies the already established
+mirror surface-offset correction to <strong>−17 mm only in memory</strong>, then initializes
+the cff controller. It does not rewrite the user's group3 file. These are two
+explicitly ordered assemblies, not one assembly rotated and automatically
+reordered. Their saved anchor offsets differ and are retained.</p>
+<p>For algebraic ray checks, an ideal chief ray enters the group directly. Upstream
+curved optics are excluded from this bench so their state/noise cannot change
+the input between a warm and cold comparison. Two standalone geometric slits
+at 500 mm and then 300 mm after the group replace the original downstream tail
+only in memory. Their opening is 1,000 mm and Fraunhofer diffraction is explicitly
+off. Optical reflectivity is 100% and slope errors are disabled to isolate
+geometry. Original mono apertures remain unchanged.</p>
+<p>The export used by CLI/RAYpy retains the original full beamline, including the
+upstream optic and downstream tail, with 16 rays for integration checks. Both
+baselines store explicit UUIDs/controllers through the production snapshot
+writer. The user/source fixtures remain unchanged.</p>
+<h3 id="v1-coupled-spectral-grid-and-cold-replay">V1: coupled spectral grid and cold replay<a class="headerlink" href="#v1-coupled-spectral-grid-and-cold-replay" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Energies: <strong>98, 100, 102, 100 eV</strong>.</li>
+<li>cff targets: <strong>2.25 and 2.5</strong>; positive diffraction orders: <strong>1 and 2</strong>.</li>
+<li>Grid assignments are applied sequentially through the production parameter
+  transaction. Every point is traced warm and after a full-precision cold RML
+  load. The final point restores the fixture's original cff/order and 100 eV.</li>
+<li>Check actual hits/directions/paths at both optics and both downstream planes,
+  cff, matched-energy exit direction, exact mounting retention, fixed downstream
+  frames, cold surface/reference frames and return-to-start without drift.</li>
+</ul>
+<p>Manual zero order, negative coupled order/cff below one, VLS and azimuth/RT
+interactions are covered by the separately extended motion/trace suites.</p>
+<h3 id="v2-source-energy-versus-fixed-and-linked-controller-reference">V2: source energy versus fixed and linked controller reference<a class="headerlink" href="#v2-source-energy-versus-fixed-and-linked-controller-reference" title="Permanent link">&para;</a></h3>
+<p>At a fixed <strong>100 eV reference</strong>, vary actual source energy over
+<strong>98/100/102/100 eV</strong>. Nominal motor states must remain identical; actual rays
+must follow the grating equation at the actual photon energy and show the
+expected spectral deviation. Repeat through <code>scanEnergy</code>: the fixed reference
+then takes the point's energy and the aligned physical chief again meets the
+prescribed output direction. Following-element references stay fixed in both
+cases.</p>
+<h3 id="v3-physical-error-with-interiortrailing-monitors">V3: physical error with interior/trailing monitors<a class="headerlink" href="#v3-physical-error-with-interiortrailing-monitors" title="Permanent link">&para;</a></h3>
+<p>At <strong>98/100/102 eV</strong>, insert a sampling plane after each optical member.
+Apply group dy = <strong>0.0123456789 mm</strong>, Rx = <strong>0.0017°</strong>, Ry = <strong>−0.0023°</strong>.
+Nominal motors must equal the aligned solution, while actual hits and outgoing
+rays change. Each physical sample/path is checked separately, including after
+cold load. Existing rigid-transform tests additionally exercise dx/dz/Rz and
+check the common displacement through an explicit Euler-vector calculation.</p>
+<h3 id="v4-sampling-invariance-clipping-and-recovery">V4: sampling invariance, clipping and recovery<a class="headerlink" href="#v4-sampling-invariance-clipping-and-recovery" title="Permanent link">&para;</a></h3>
+<p>Compare otherwise identical assemblies with and without both ImagePlanes,
+including the final excess path. Apply <strong>dx = 1,000 mm</strong> as an intentional
+out-of-aperture negative control. The independent rectangle check must predict
+loss and Raycore must propagate no chief beyond the missed optic. Disable the
+error while retaining its stored value: original rays and references must be
+recovered. Cold loading is checked for the active miss too.</p>
+<h2 id="numerical-contracts">Numerical contracts<a class="headerlink" href="#numerical-contracts" title="Permanent link">&para;</a></h2>
+<p>The new oracle works in world coordinates using scalar dot products. At each
+surface it projects the real incoming ray onto the actual plane, checks the
+original rectangular aperture, then computes reflection/diffraction. It compares
+against the corresponding Raycore result, not a stored copy of that result.</p>
+<p>The raw path quantity is excess travel over nominal reference travel. Its
+nominal correction is independently intersected from the previous <strong>propagated
+reference frame</strong> against the nominal surface. In particular, a trailing monitor
+uses the group's anchor-based prescribed exit, not the last optical hit.
+Sampling never advances the propagated physical ray or accumulated path.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Required maximum absolute difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical world-space hit/position</td>
+<td>1e−7 mm</td>
+</tr>
+<tr>
+<td>Direction component</td>
+<td>1e−9</td>
+</tr>
+<tr>
+<td>Excess optical path</td>
+<td>1e−7 mm</td>
+</tr>
+<tr>
+<td>Local surface residual</td>
+<td>1e−8 mm</td>
+</tr>
+<tr>
+<td>Fixed/absolute nominal reference frame</td>
+<td>1e−9 in matrix/position components</td>
+</tr>
+<tr>
+<td>Warm/cold physical direction</td>
+<td>1e−10</td>
+</tr>
+<tr>
+<td>Nominal cff</td>
+<td>1e−8</td>
+</tr>
+<tr>
+<td>Static mounting input doubles and placement order</td>
+<td>Exact equality</td>
+</tr>
+</tbody>
+</table>
+<p>Tolerances are declared before evaluating the new cases; no numerical golden
+files are regenerated during a test run. Each successful case emits measurements and per-point
+local hits/cff values in JSON. V1–V4 remain level A/B and keep their external-
+reference flag false. The separate literature cases report
+<code>referenceType=independent-literature-analytic</code>; the top-level summary requires
+their success before reporting literature acceptance.</p>
+<h2 id="reproduce-the-audit">Reproduce the audit<a class="headerlink" href="#reproduce-the-audit" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test/scripting/run_group_controller_validation.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ray-ui<span class="w"> </span>/path/to/Ray-UI<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--python-raypy<span class="w"> </span>/path/to/python-with-raypy-dependencies<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>/path/to/validation<span class="w"> </span>--full
+</code></pre></div>
+<p>Without <code>--full</code>, the runner selects the geometry/controller/model cases plus
+both-order CLI/RAYpy integrations. With <code>--full</code>, it includes the existing UI,
+load, appearance and Looper suites too. It writes <code>summary.json</code>, <code>results.json</code>,
+per-suite logs, normalized MG/GM full-beamline snapshots, V1–V4 observations, and the independent Pimpale report/observations.
+It verifies SHA-256 hashes of the source RML fixtures and restores the temporary
+macOS window-restoration preference. Failed cases or skipped selected checks
+cannot produce a green automated summary. External acceptance is a separate
+literature benchmark result. Experimental validation is explicitly not asserted.</p>
+<h2 id="execution-checkpoint-2026-11-26">Execution checkpoint (2026-11-26)<a class="headerlink" href="#execution-checkpoint-2026-11-26" title="Permanent link">&para;</a></h2>
+<p>The arm64 Qt Release build passed. The final full run completed <strong>134 cases in
+29 suites</strong>, with no failures and no skipped cases: 118 C++/Qt cases plus
+five CLI and three RAYpy cases for each optical order. All four protected
+source-fixture hashes were unchanged.</p>
+<p>Across V1–V4, maximum numerical differences were approximately 9.1e−12 mm in
+position, 6.3e−16 in direction and 7.5e−12 mm in excess path. Nominal downstream
+reference matrices remained unchanged. These are internal numerical agreement
+figures, not physical measurement uncertainties or external acceptance limits.</p>
+<p>The full audit also exposed two existing native-UI test readiness assumptions.
+Context-menu tests now show/activate their owner window. Appearance tests wait
+up to two seconds for observable palette propagation rather than assuming it
+has completed after 80 ms. They do not set plot colors from test code; the
+original exact color and unchanged plot/scale checks remain in place. No
+production geometry/controller/appearance behavior or numerical tolerance was
+changed for this checkpoint.</p>
+<p>The report set is <code>group-controller-validation-verified</code> in the task artifact
+directory (<code>summary.json</code>, <code>results.json</code>, observations and interface logs).
+This was the A/B checkpoint before the independent literature extension below.</p>
+<h2 id="automated-independent-benchmark-pimpale-reciprocal-geometry-and-group4">Automated independent benchmark: Pimpale, reciprocal geometry and group4<a class="headerlink" href="#automated-independent-benchmark-pimpale-reciprocal-geometry-and-group4" title="Permanent link">&para;</a></h2>
+<p><code>test/scripting/pimpale_reference.py</code> uses only the Python standard library,
+65-significant-digit Decimal arithmetic, Taylor trigonometry, Gaussian
+elimination and scalar bisection. It imports no RAY-UI/Raycore code and runs no
+production executable. It never reads saved motor angles or derived world
+frames. Its reviewed decimal-string output is checked into
+<code>fixtures/pimpale_reference.json</code>; <code>--check</code> regenerates it in memory and rejects
+any difference. Tests never overwrite the reference.</p>
+<p>The published source is Pimpale et al., <em>Applied Optics</em> 30, 1591–1594 (1991),
+<a href="https://opg.optica.org/ao/abstract.cfm?uri=ao-30-13-1591">DOI 10.1364/AO.30.001591</a>.
+The geometric closure is also available in the open derivation in
+<a href="https://journals.iucr.org/s/issues/2025/01/00/tv5072/index.html">PGMweb, section 2, equation (8)</a>.
+The original paper's abstract/Table I are used; access to its complete equations
+is not assumed. In grazing-mirror-angle notation, the closure is</p>
+<div class="highlight"><pre><span></span><code>B = zA sin(2 theta) - 2 v cos(theta)^2 + 2 R cos(theta).
+</code></pre></div>
+<p>Here B is the full incoming-to-grating height (Pimpale's <strong>2b</strong>), zA the mirror
+axis longitudinal position relative to the grating, v its height above the
+grating, and R the normal surface-to-axis radius. Three independently specified
+design angles give three linear equations for zA, v and R.</p>
+<h3 id="published-numerical-anchor-and-17-mm-design">Published numerical anchor and 17-mm design<a class="headerlink" href="#published-numerical-anchor-and-17-mm-design" title="Permanent link">&para;</a></h3>
+<p>The generator checks <strong>Table I, first row</strong>: b=12 mm, angles 3.5/6/9.5 degrees,
+printed <code>(X0−L, R, H)=(0.031,24.462,36.461) mm</code>. Independently calculated values
+are approximately <code>(0.030987825,24.462646544,36.461573885) mm</code>. The limit is one
+last printed unit, <strong>0.001 mm</strong>, to allow the table's apparent truncation.
+This is a source-precision check, separate from much tighter numerical Raycore
+comparison tolerances. Other published rows are not silently treated as verified.</p>
+<p>For B=17 mm, angles 3/8/13 degrees, the independent solve gives
+<code>zA=-0.0428873316043066 mm</code>, <code>R=17.5422354174011 mm</code>, and
+<code>v=9.04071591386229 mm</code>. The mirror patch stays at a fixed local z offset of
+−115 mm, with its original <strong>200-mm length</strong>. Both optical sequences are tested
+at <strong>21 points from 3 to 13 degrees in 0.5-degree steps</strong>, with forward
+<code>(cff,m)=(2/3,-1)</code> and <code>(2.25,+1)</code> plus their reverse counterparts. The published
+24-mm-height assembly has five additional points in each order and a fixed
+−150-mm patch offset on the same 200-mm mirror.</p>
+<p>The three design points are exact; intermediate spot walk is independently
+computed and retained. The intersection displacement on a <em>tilted grating</em>
+differs from the intercept displacement on the plane at height B. In this grid,
+maximum grating-surface longitudinal walk is about <strong>5.50 micrometres</strong> at
+cff=2/3 and <strong>10.72 micrometres</strong> at cff=2.25. Corresponding vertical exit-line
+walk is about 0.455 and 1.536 micrometres. These physical predictions are not
+numerical comparison tolerances, and no zero-walk assumption is imposed between
+the three design points.</p>
+<h3 id="explicit-path-reversal">Explicit path reversal<a class="headerlink" href="#explicit-path-reversal" title="Permanent link">&para;</a></h3>
+<p>Use physical coordinates with incoming +z, the grating anchor at <code>(0,B,Z0)</code>.
+Reverse propagation and apply a proper Rx(pi) rotation, then redefine each
+local surface frame by Ry(pi). In this convention:</p>
+<div class="highlight"><pre><span></span><code>point'     = (x, B - y + walk, 2 Z0 - z)
+direction' = (-kx, ky, kz)      # -Rx(pi) times the original direction
+qMirror'   = -qMirror
+qGrating'  = -qGrating
+m'         = -m
+cff'       = 1/cff
+axisZ'     = -axisZ
+surfaceOffsetZ' = -surfaceOffsetZ
+</code></pre></div>
+<p>The diffraction-order sign change follows the deliberately reversed <strong>local
+tangential axis</strong>. It is not a universal rule for reversing a physical grating.
+The signed equation tested is <code>kOut.z = kIn.z - m lambda rho</code> in surface axes,
+with wavelength and density converted to common units.</p>
+<p>For non-design angles the reversed input follows the actual forward output
+line. Its small <code>walk</code> is represented as a translation of the reference
+coordinate origin/group anchor relative to the fixed ideal source. The member
+mounts stay rigid. This benchmark does <strong>not</strong> claim that a fixed laboratory
+source exactly retraces every off-design forward path. At design angles walk
+is zero. The generator explicitly asserts equality of reversed hit points and
+reversed ray directions to better than 1e−50 before exporting the data.</p>
+<h3 id="match-against-actual-group4">Match against actual group4<a class="headerlink" href="#match-against-actual-group4" title="Permanent link">&para;</a></h3>
+<p>The generator reads only group4's raw anchor, mechanical axis/offset inputs,
+order, constant line density, cff and apertures. Unsupported mounting/optical
+variants are rejected. Saved motor values and world-pose metadata are ignored.
+Native tests check the source SHA-256, exact saved member mounting, and the
+unchanged group anchor/orientation. The test does not replace group4 with the
+Pimpale optimum.</p>
+<p>The distinction is explicit in the reference metadata:</p>
+<table>
+<thead>
+<tr>
+<th>Mount quantity</th>
+<th>Exact 17-mm Pimpale design, reversed</th>
+<th>Saved group4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mirror pivot distance from grating</td>
+<td>9.040715914 mm</td>
+<td>8.5 mm</td>
+</tr>
+<tr>
+<td>Normal radius</td>
+<td>17.542235417 mm</td>
+<td>17 mm</td>
+</tr>
+<tr>
+<td>Longitudinal pivot position</td>
+<td>+0.042887332 mm</td>
+<td>0 mm</td>
+</tr>
+<tr>
+<td>Mirror patch local z</td>
+<td>+115 mm</td>
+<td>+115 mm</td>
+</tr>
+</tbody>
+</table>
+<p>A separate scalar grating/cff calculation predicts the operating pitches and
+all surface frames, chief-ray hits and outgoing directions for <strong>80/100/150 eV,
+cff=1.5/2.25 and order=1/2</strong> (12 points). In particular, the saved nominal
+100-eV/cff=1.5/order=1 state gives mirror pitch ≈0.175654050 rad and grating
+pitch ≈−0.140172309 rad. Its physical exit height is ≈16.995974798 mm. Over this
+grid the physical exit height spans about 16.975381–16.999511 mm. The small
+mount-dependent height variation is expected for the saved approximate mount;
+the prescribed anchor-based output frame remains unchanged.</p>
+<p>An additional MG case reverses <strong>these actual group4 rays and mounts</strong>, including
+the calculated launch-line position, cff reciprocal and signed order. It checks
+12 more points, rather than merely comparing group4 to a different Pimpale
+assembly. All source RML files are read-only throughout.</p>
+<h3 id="native-acceptance-and-failure-controls">Native acceptance and failure controls<a class="headerlink" href="#native-acceptance-and-failure-controls" title="Permanent link">&para;</a></h3>
+<p><code>pimpale_reference_suite.json</code> has <strong>eight cases, 118 sample states and 826 real
+Raycore traces</strong>. Every state is tested manually, with all three PGM strategies
+from intentionally stale motor seeds, and after cold production RML loads
+for each controller strategy. The
+expected data never come from <code>calcPimpale</code>, <code>GroupMotionSolver</code> or
+<code>GroupGeometryResolver</code>. Production geometry/controllers are only the system
+under test. The native comparisons include physical wavelength, surface
+origin/axes, effective motor pitches, local/world hits, incoming/outgoing
+vectors, actual cff, ray identity/energy, aperture survival and the fixed
+anchor-based output reference.</p>
+<p>The independent data specify wavelength. Photon energy is converted using the
+application's selected hc convention solely to represent the same wavelength;
+reported nominal energies use the declared NIST value 1239.841984332002622 eV nm.
+Thus historical/NIST preferences cannot silently change this geometry benchmark.</p>
+<p>Numerical absolute limits are: surface/hit position <strong>1e−7 mm</strong>, surface axes
+<strong>1e−10</strong>, ray direction <strong>1e−9</strong>, effective motor pitch <strong>1e−10 rad</strong>, actual
+cff <strong>1e−9</strong>, design-point grating hit <strong>1e−7 mm</strong>. They are independent of the
+published table's source precision.</p>
+<p><code>run_pimpale_reference_regression.py</code> also requires failure for four deliberately
+corrupted copies: a 0.01-mm expected hit change, wrong diffraction-order sign,
+omitted reverse input-line walk, and a changed group4 axis input. Each must
+produce its specific expected diagnostic, not merely a nonzero process exit.
+Temporary files live in the report directory and cannot overwrite the golden
+reference or source fixtures. The shared validation runner always includes
+this suite and reports the literature result separately from experimental data.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test/scripting/pimpale_reference.py<span class="w"> </span>--check
+python3<span class="w"> </span>test/scripting/run_pimpale_reference_regression.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ray-ui<span class="w"> </span>/path/to/Ray-UI<span class="w"> </span>--output-dir<span class="w"> </span>/path/to/pimpale-report
+</code></pre></div>
+<h2 id="independent-reference-execution-checkpoint-2026-11-26">Independent-reference execution checkpoint (2026-11-26)<a class="headerlink" href="#independent-reference-execution-checkpoint-2026-11-26" title="Permanent link">&para;</a></h2>
+<p>The Release build and full validation completed successfully: <strong>147 passing
+checks in 30 suites, zero skipped cases</strong>. This includes reference
+reproducibility, eight literature/Raycore cases and four expected-failure
+controls, in addition to all prior UI/Looper/CLI/RAYpy matrix checks. The eight
+native reference cases executed <strong>118 states and 354 real traces</strong>. Maximum
+absolute independent-reference differences were approximately <strong>9.9e−12 mm</strong>
+for hits, <strong>4.3e−15</strong> for ray direction and <strong>2.7e−15 rad</strong> for motor pitch.
+All protected RML hashes and golden-reference bytes were unchanged.</p>
+<p>Artifacts are in <code>group-controller-pimpale-full</code> in the task artifact directory:
+<code>summary.json</code>, <code>results.json</code>, and <code>independent-pimpale/report.json</code>, observations
+and expected-failure diagnostics. The top-level literature acceptance now
+passes; experimental validation remains outside this software benchmark.</p>
+<h2 id="fixed-deviation-extension">Fixed-deviation extension<a class="headerlink" href="#fixed-deviation-extension" title="Permanent link">&para;</a></h2>
+<p><code>fixed_deviation_suite</code> adds both optical orders with 90 live/cold grid traces
+per order: 155/160/165 degrees, 98/100/102 eV and +/-1/+/-2 orders. A separate
+scalar grating-equation solution predicts both operating pitches. It also
+checks mode-only geometry preservation, final-mode batch order independence,
+read-only calculated cff, invalid/unreachable target rollback, exact target RML
+precision, fixed reference energy, freeze and true misalignment.</p>
+<p><code>fixed_deviation_ui_suite</code> exercises each order's actual editor, delayed preview,
+right-click Apply-and-add flow, degree-valued presets, ScanPlanner/worker
+transport and real one-/two-worker exports. CLI and RAYpy suites now exercise
+the new mode as well; Python-generated fixed-deviation scans use two workers.</p>
+<p>The eight independent literature cases replay the <strong>same unchanged</strong> expected
+rays, surfaces and motor values in manual, cff, fixed-deviation and both cold
+controller replays: <strong>118 states / 590 Raycore traces</strong>. Fixed-deviation targets
+are calculated solely from the golden incident/outgoing vectors; no production
+solver generates a new expected result. The existing independent-reference
+reproducibility and failure controls remain mandatory.</p>
+<h3 id="fixed-deviation-execution-checkpoint-2026-11-26">Fixed-deviation execution checkpoint (2026-11-26)<a class="headerlink" href="#fixed-deviation-execution-checkpoint-2026-11-26" title="Permanent link">&para;</a></h3>
+<p>Release build and the final full run passed <strong>157 checks in 32 suites</strong>, none
+skipped. Both orders passed 90 live/cold grid traces each, including zero order;
+all four native editor/worker cases, 12 CLI and eight RAYpy checks passed. The
+unchanged independent dataset passed all <strong>590</strong> manual/controller/cold traces
+and its required failure controls. Maximum fixed-deviation differences were
+approximately 1.8e−15 rad in optical deviation, 2.8e−17 rad in motor pitch and
+2.2e−11 mm in world-space hits. The public Python example also completed a real
+two-worker scan with <code>--mode fixed-deviation --deviation-deg 160 --run</code>.</p>
+<p>All original RML hashes and golden-reference bytes were unchanged. The native
+window-restoration preference was restored. Artifacts are in
+<code>fixed-deviation-verified</code> and <code>fixed-deviation-example</code> in the task artifact
+directory; reports include final summary/results, independent-reference results,
+worker CSV comparisons and native controller captures.</p>
+<h2 id="fixed-incidence-extension">Fixed-incidence extension<a class="headerlink" href="#fixed-incidence-extension" title="Permanent link">&para;</a></h2>
+<p><code>fixed_incidence_suite</code> uses the same deterministic two-order bench with normal
+alpha targets <strong>75/75.5/76 degrees</strong>, energies <strong>98/100/102 eV</strong> and signed orders
+<strong>0/+1/+2/-1/-2</strong>. It independently solves
+<code>cos(betaGrazing) = cos(alphaGrazing) - m*lambda*rho</code>, checks both motor pitches,
+real hits/directions/path, unchanged mounting/output references and 90 live/cold
+grid traces per order. Mode-only and explicit-target transitions across all
+three modes, read-only derived outputs, rollback, horizon rejection, exact RML,
+fixed-energy/freeze and true-error semantics are checked separately.</p>
+<p>Four native editor/worker cases cover right-click insertion, degree-valued
+presets, planner/worker transport, actual one-/two-worker comparisons and the
+calculated cff readout while disabled. CLI and RAYpy checks include the third
+mode, saved strategy/target precision, real rays and two-worker scans.</p>
+<p>The unchanged 65-digit independent literature dataset is replayed in manual,
+cff, fixed-deviation and fixed-incidence modes, with cold replay for each
+controller: <strong>118 states / 826 real Raycore traces</strong>. Incidence targets are
+calculated only from golden incoming vectors and surface normals; no expected
+surface, ray or motor value is regenerated by production code.</p>
+<h3 id="fixed-incidence-execution-checkpoint-2026-11-26">Fixed-incidence execution checkpoint (2026-11-26)<a class="headerlink" href="#fixed-incidence-execution-checkpoint-2026-11-26" title="Permanent link">&para;</a></h3>
+<p>The final Release build and complete run passed <strong>167 checks in 34 suites</strong>, no
+skips. Both optical orders passed 90 incidence grid traces each, including zero
+order, and all four editor/worker cases. Real interface suites passed <strong>14 CLI
+and 10 RAYpy checks</strong>. The eight independent literature cases passed <strong>826</strong>
+manual/controller/cold traces without modifying the golden data. Maximum
+fixed-incidence grid differences were about 6.7e−16 rad in the optical target,
+2.3e−16 rad in motor pitch and 5.5e−12 mm in world-space hits.</p>
+<p>All protected source RML hashes remained unchanged. The published Python example
+also completed a real two-worker fixed-incidence scan. Artifacts:
+<code>fixed-incidence-verified</code> (summary/results, native captures, physical-reference
+and worker/interface reports) and <code>fixed-incidence-example</code>. The temporary
+macOS window-restoration preference was restored.</p>
+<h2 id="on-blaze-acceptance">On-blaze acceptance<a class="headerlink" href="#on-blaze-acceptance" title="Permanent link">&para;</a></h2>
+<p><code>on_blaze_suite.json</code> compares both member orders against independent scalar
+normal-angle equations from <a href="https://xdb.lbl.gov/Section4/Sec_4-3.pdf">X-Ray Data Booklet 4.3</a>.
+The grid uses signed facets ±3/±3.5/±4 degrees, energies 98/100/102 eV and orders
+±1/±2, with live/cold Raycore traces for every state. Checks include unchanged
+mounting/output frames, calculated optical readouts, physical facet precision,
+mode transitions, freeze, true misalignment and transactional rejection of
+zero order, wrong facet sign and horizon settings. The existing Pimpale golden
+file remains unchanged; it continues to validate the previous three modes.</p>
+<p><code>on_blaze_ui_suite.json</code> covers the actual editor/context-menu flow and serial
+versus parallel native workers in both orders, scanning the physical element
+facet angle together with controller energy/order and an external follower.
+CLI/RAYpy integration tests cover mode 3, readonly calculated targets, physical
+element ownership, saved snapshots, actual rays and two-worker typed presets.</p>
+<p>On-blaze VLS coverage also shifts the grating surface origin and checks an energy
+beyond the centre-density horizon that remains reachable with the local
+line density at the hit. Both orders pass live/cold actual Raycore traces.</p>
+<p>On-blaze acceptance result: <strong>177 checks in 36 suites</strong>, zero skipped; all source
+fixture hashes unchanged. This includes 16 CLI and 12 RAYpy checks across the
+two orders, all native editor/serial/parallel-worker cases, and the unchanged
+826-trace independent Pimpale benchmark. The public on-blaze Python example
+also completed its two-worker energy scan. Reports: <code>on-blaze-final/summary.json</code>
+and <code>on-blaze-example</code> in the task artifact directory.</p>
+<h2 id="free-angle-validation">Free-angle validation<a class="headerlink" href="#free-angle-validation" title="Permanent link">&para;</a></h2>
+<p><code>free_angles_suite.json</code> covers both angular laws and both member orders against
+independent scalar equations at grazing angle pairs (2/3/4°, 8/10/12°), signed
+orders ±1/±2 with the angle pair reversed for negative orders, live/cold RML and
+actual Raycore rays. There are 144 grid observations per optical order. Checks
+also cover independent versus linked source energy, final-mode ownership,
+release/freeze, nominal output/mounting preservation, true misalignment, VLS
+energy at the independently computed surface hit, competing source owners,
+cross-group energy/motor cycles, fixed-reference cycle breaking, and atomic
+failure rollback across controller/source/world frames.</p>
+<p><code>free_angles_ui_suite.json</code> exercises the native editor/context menus and two
+real scan-worker counts for both angular laws and optical orders. Mixed angular,
+order and external-follower-offset scans compare exported rays for serial versus
+parallel execution and retain source/controller precision. CLI and Python tests
+cover both new modes, source ownership and actual ray/worker execution. Existing
+Pimpale and older-mode suites are retained unchanged.</p>
+<p>Free-angle acceptance result: <strong>193 unique checks across 38 suites</strong>, no skipped
+cases. A complete run was followed by targeted native UI/model/parameter reruns;
+<code>free-angles-final/verified-results.json</code> preserves superseded attempts and raw-log
+provenance, and <code>verified-summary.json</code> records the final binary SHA256 and source
+fixture hashes. All source fixtures are unchanged. The tests include 20 CLI and
+16 RAYpy checks, both optical orders, the unchanged 826-trace Pimpale benchmark,
+and successful public two-worker examples for both angular parameterizations.
+The final source UI checks verify an initially fixed reference, the Calculated
+energy indicator, owned source/auto controls, presentation refreshes, and release
+back to the normal source sheet. Native debounce tests activate/focus the actual
+Element/Group page; menu tests scroll the target into view. Source controls are
+reacquired after sheet reconstruction rather than retaining stale widget pointers.</p>
+<h2 id="multilayerprofile-optimization-validation">Multilayer/profile optimization validation<a class="headerlink" href="#multilayerprofile-optimization-validation" title="Permanent link">&para;</a></h2>
+<p><code>optimized_suite.json</code> runs both mirror→grating and grating→mirror with a
+12-layer Cr/C benchmark at 1980, 2000 and 2020 eV, live and cold-loaded. It
+compares nominal incidence with the electromagnetic optimum, independent
+fixed-angle evaluations on either side, the existing 2000 eV efficiency
+benchmark, and the actual per-ray Raycore TE throughput. A separate laminar
+case checks both s and p polarization. No reference outputs are regenerated.</p>
+<p>Additional checks cover unchanged mounting/prescribed output, true misalignment,
+freeze on disable, exact RML settings, invalid order/tolerance rollback, material
+thickness cache invalidation, preservation of all optical-constant tables, and
+cached/missing requests while another thread owns the tracing core.
+<code>optimized_ui_suite.json</code> covers native preview, readonly derived values,
+right-click Apply-and-loop, precision, invalid drafts and identical serial versus
+parallel worker ray exports for energy/search-window/order/follower scans in both
+orders. CLI and RAYpy regressions include optimizer mode/settings, saved state,
+actual traces and two-worker energy/window/layer-thickness presets.</p>
+<p>The numerical efficiency benchmark validates the existing backend integration;
+it is not a new independent experimental validation of a multilayer stack.
+The separate independent Pimpale geometry reference remains unchanged.</p>
+<p>Supplementary standalone check: the two older 12-layer JSON golden cases have
+existing phase/optimized-angle expectation mismatches. The October dev binary
+and this feature binary produce identical actual numeric values (phase
+-58.5972°, optimized alpha 87.42679382402109°, TE 0.0405507, phase -88.7671°).
+Their reports are retained separately in <code>optimized-standalone-comparison</code>; no
+legacy golden files were rewritten or counted as passing.</p>
+<p>Multilayer/profile acceptance result: <strong>203 unique checks across 40 suites</strong>,
+none skipped, with all protected fixture hashes unchanged. The complete matrix
+was followed by targeted final-build optimizer/model/native-worker and parameter
+editing reruns. The earlier native debounce failure was a missing Qt active-window
+setup; the test now activates its actual window and scrolls the input into view.
+<code>optimized-final/verified-summary.json</code> and <code>verified-results.json</code> retain the
+original full-run result, superseded attempts, final logs and both binary hashes.
+The four CLI/Python integrations passed (22 CLI and 18 RAYpy checks across the
+two orders), as did the unchanged independent Pimpale benchmark. Both public
+optimization examples completed with two workers. Supplementary legacy standalone
+golden discrepancies remain documented separately and were not counted as passing.
+The final arm64 Qt Release build passed; no reference data was regenerated.</p>
+<h2 id="controller-connection-overview">Controller connection overview<a class="headerlink" href="#controller-connection-overview" title="Permanent link">&para;</a></h2>
+<p><code>controller_graph_suite.json</code> and <code>controller_graph_ui_suite.json</code> cover MG
+and GM with an SX700 controller plus a downstream standalone Toroid M3a.
+The model checks unique original-axis nodes, both coordinated SX700 outputs,
+source versus PGM-reference energy inputs, axis-follow inputs, disabled saved
+bindings, and free-angle source ownership without a false feedback edge.
+Repeated projection, external geometry context and selection leave the RML
+snapshot, dirty state and canonical Looper addresses unchanged; cold RML reload
+retains controller UUIDs and bindings.</p>
+<p>Native Mac checks use actual scene clicks, shared Motion/geometry selection,
+external M3 highlighting, owner navigation without losing geometry context,
+exact-controller dialogs for enabled and disabled bindings, Cancel with no
+model writes, cancellation of pending-draft navigation, refresh and undocking.
+The existing group-axis-reference, controller-connection and live-geometry
+suites remain the regression checks for parameter scroll positions, nested
+references, controller dialogs and the original geometry/trace contracts.
+These are UI/model consistency checks (level B), with no new optical oracle.</p>
+<p>The native controller-overview cases also exercise exclusive Diagram/List
+switching, a shared canonical axis selection across both views and Motion /
+Group geometry, saved local view preference, exact list-card editing,
+unchanged Apply, Add/Cancel without model writes, and confirmed removal with
+dependent-controller disclosure and retained operating positions. The shared
+editor exists once and appears in its dialog, not as duplicated inline forms.</p>
+<h2 id="rml-20-consolidation">RML 2.0 consolidation<a class="headerlink" href="#rml-20-consolidation" title="Permanent link">&para;</a></h2>
+<p><code>rml_format_suite.json</code> covers MG/GM, uniform group/motion format 1, historical
+development import, file and memory replay, exact motion/controller/reference
+identity, physical and outgoing frames, intentionally empty axis references,
+full surface rotations and extended group orientation/output azimuths. Version
+checks include major/minor integer ordering, equivalent trailing-zero versions,
+malformed/overflow/future document versions, unknown component versions,
+duplicate version entries and preservation of the already loaded model on
+version rejection. <code>rml_format_ui_suite.json</code> verifies that file/stream preflight
+preserves the open beamline, reference path and pending controller dialog draft.
+Historical fixtures remain unchanged; current-format tests assert RML 2.0
+subformat 1 while genuine historical fixtures retain their 1.x document version.</p>
+<p>RML 2.0 validation checkpoint: <strong>239 current cases across 64 suites</strong>, all
+passing with none skipped, including actual Raycore traces, CLI/RAYpy and
+parallel workers for both orders. The final interface results include targeted
+reruns with corrected fixture helpers for typed owner UUIDs. The arm64 Qt
+Release build passed. Existing regression sources and both local user fixtures
+remained unchanged; no optical golden references were regenerated.</p>
+<h3 id="rml-parameter-chapters-2026-12-05">RML parameter chapters (2026-12-05)<a class="headerlink" href="#rml-parameter-chapters-2026-12-05" title="Permanent link">&para;</a></h3>
+<p>Optical objects export <code>&lt;placement&gt;</code> and <code>&lt;opticalSurfaceProperties&gt;</code>; groups
+export their own <code>&lt;placement&gt;</code> before their ordered child owners. Motion stays
+central. <code>rml_format_suite</code> checks chapter ownership, unchanged section metadata,
+flat RML 2.0 and legacy import, disk/memory replay, full-precision values,
+geometry, UUIDs, controller bindings and explicit empty axis-reference lists.
+Malformed/duplicate/unknown chapters are rejected in preflight;
+<code>rml_format_ui_suite</code> verifies that file and stream rejection retain the open
+model and a pending controller draft.</p>
+<p>The 50-suite geometry/controller/interface matrix was followed by targeted final
+model, native UI and source regressions: <strong>261 cases in 62 suites passed</strong>, with
+no skips. Coverage includes both optical orders, independent Pimpale references,
+nested/moving groups, external Toroid energy following, CLI, RAYpy and two-worker
+Looper scans. The two chapter-aware corruption adapters were corrected and
+rerun: removing a required field now removes it from its actual XML parent.
+No physical golden values were changed.</p>
+<p>The stricter full-snapshot comparison exposed two uninitialized display-only
+manual electron-beam emittance values. They now start at zero; all four dipole
+physics tests and 31 source-parameter golden checks pass. Both local user RML
+files passed three independent chaptered/flat/legacy roundtrip runs, including
+perturbed mounting; their source bytes remained unchanged.</p>
+<h3 id="light-source-chapters-2026-12-05">Light-source chapters (2026-12-05)<a class="headerlink" href="#light-source-chapters-2026-12-05" title="Permanent link">&para;</a></h3>
+<p>All 16 source types now use Placement and Optical Source Properties in the UI
+and <code>&lt;placement&gt;</code> / <code>&lt;opticalSourceProperties&gt;</code> in RML. Source size/divergence,
+energy, spectra, polarization, timing, accelerator and device inputs remain
+source properties. Existing alignment inputs and calculated global source/exit
+frames belong to Placement. Model parameter order and addresses are unchanged;
+Motion remains central.</p>
+<p><code>source_sections_suite</code> and <code>source_sections_ui_suite</code> cover all 16 types,
+including concrete chapter assignments, old flat files, owner-local metadata,
+geometry and manual input preservation, malformed chapter rejection, Yes/No
+visibility, explicit enabled/nonzero and disabled/retained alignment errors,
+and native frame placement without surface Reference angles. The legacy
+Wiggler's total-power mode avoids its unrelated expensive spectral quadrature
+in these structural tests. Both suites are included in the common validation
+runner (the native suite under <code>--full</code>). No physical goldens were updated.</p>
+<p>Validation: <strong>139 cases in 17 suites passed</strong>, no skips. This includes all 31
+existing source parameter goldens, dipole physics, legacy RML load tests, group
+and parameter-access regressions, native parameter editing/Looper checks, and
+CLI/RAYpy with saved energy scans and parallel workers for both SX700 orders.
+The final source layout was also inspected in native Qt. User RML files were
+not modified.</p>
+<h3 id="energy-calibration-tables-2026-12-05">Energy calibration tables (2026-12-05)<a class="headerlink" href="#energy-calibration-tables-2026-12-05" title="Permanent link">&para;</a></h3>
+<p><code>energy_table_suite</code> exercises the existing Toroid M3a Pitch and a supported
+Plane Mirror translation for both premirror → grating and grating → postmirror.
+Independent interpolation anchors cover unequal spans and decreasing positions.
+Real Raycore results are compared with explicitly set manual motor states and
+cold RML replay. Neutral tables preserve pre-existing geometry and bindings.
+Coverage includes units, stable point addresses, invalid/removed point targets,
+malformed RML, limits, source/SX700 energy selection, failed transactions and
+disconnect retaining the current position.</p>
+<p><code>energy_table_ui_suite</code> tests native draft/Apply/Cancel, direct editing, knot
+identity, paste/import recovery and shared Looper targets. The interface script
+<code>run_energy_table_interfaces.py</code> covers atomic CLI creation/update, RAYpy helpers,
+energy/knot scans, saved scan RMLs and two parallel workers for both orders and
+both axis kinds. Out-of-range jobs must fail without modifying their baseline.
+All three paths are included in <code>run_group_controller_validation.py</code> (native
+dialog cases under <code>--full</code>). No physical golden reference is regenerated.</p>
+<p>Validation checkpoint: <strong>55 cases across 21 targeted suites passed</strong>, no skips,
+including native macOS dialogs, both SX700 orders, real Raycore traces and
+CLI/RAYpy two-worker scans for rotation and translation. The arm64 Qt Release
+build and Python syntax checks passed. Native menu tests now scroll their target
+into view and close synthetic popups as a real menu click would. Existing user
+RML fixtures retain their SHA-256 hashes; no optical golden values were changed.</p>
+<h3 id="calibration-file-exchange-2026-12-05">Calibration file exchange (2026-12-05)<a class="headerlink" href="#calibration-file-exchange-2026-12-05" title="Permanent link">&para;</a></h3>
+<p><code>energy_table_suite</code> now includes 34 dedicated file-format checks: CSV/TSV/JSON
+roundtrips for rotations/translations, exact native JSON doubles and stable IDs,
+compatible header units, historical files, quoting/BOM/comments/newlines,
+locale independence and rejected malformed data/versions/policies. The native
+UI suite exports all three formats via QFileDialog paths, imports JSON, checks
+TSV clipboard exchange and failed-import isolation, and confirms that exporting
+a draft neither applies nor discards its pending changes. Both SX700 orders
+retain the original geometry/controller checks. The OS-native file picker is
+replaced by Qt's picker only during those automated file-dialog interactions.</p>
+<h3 id="scalar-formula-controllers-2026-12-05">Scalar formula controllers (2026-12-05)<a class="headerlink" href="#scalar-formula-controllers-2026-12-05" title="Permanent link">&para;</a></h3>
+<p><code>formula_math_suite</code> compares supported arithmetic/functions against independently
+evaluated CPython references, including unary/power precedence and domain errors,
+plus dimensional validity, typed angles and rejected unsupported syntax.
+<code>formula_suite</code> tests both SX700 orders with original Toroid M3a Pitch and a
+supported Plane Mirror translation. Neutral templates preserve geometry; actual
+Raycore position/direction/path/Stokes agree with explicit manual motor settings
+and cold RML replay over an energy sweep. Source/SX700/axis inputs, stable
+coefficient scans, bulk-edit conflicts, invalid units/definitions, malformed RML,
+feedback rejection and disconnect freezing are covered.</p>
+<p><code>formula_ui_suite</code> exercises native template selection, editing, unit/domain
+diagnostics, Apply/Cancel, reopened definitions and explicit translation rebinds.
+<code>run_formula_interfaces.py</code> covers CLI/RAYpy configuration, same-UUID input changes,
+coefficient/energy scans through two workers, saved RML, exclusive ownership,
+rollback and failed-job isolation. All are part of the shared validation runner.</p>
+<p>Validation checkpoint: <strong>99 cases across 21 targeted suites passed</strong>,
+including 47 Python-math/unit cases and real Raycore/CLI/RAYpy two-worker
+checks for both optical orders and axis kinds. Neutral mounting, physical
+translation distance, travel-limit rollback, RML replay and existing controller
+links remain covered. Native compatibility checks passed after isolating file
+picker tests from background application launches and correcting the synthetic
+submenu test to keep its parent open. The arm64 Qt Release build, Python syntax
+checks and whitespace checks passed. All three local user RML files retain their
+SHA-256 hashes; no physical golden references were regenerated.</p>
+<h3 id="multiple-formula-inputs-2026-12-05">Multiple formula inputs (2026-12-05)<a class="headerlink" href="#multiple-formula-inputs-2026-12-05" title="Permanent link">&para;</a></h3>
+<p><code>formula_inputs_suite</code> checks both SX700 orders with simultaneous source energy,
+controlled grating pitch, calculated diffraction angle, group anchor coordinate
+and controller cff target. Expected positions are calculated independently and
+real rays are compared with manual settings and cold RML reloads. Additional
+checks cover cross-controller aliases, source unit propagation, read-only bound
+variables, fixed-variable Looper addresses, missing/invalid references, self and
+geometry feedback, static targets without false dependencies, producer mode
+changes introducing a cycle, strict RML input versions and disconnect/freeze.</p>
+<p><code>formula_ui_suite</code> exercises the four-column table, the actual owner/parameter
+picker, multiple rows, fixed/linked state, template initialization, invalid units,
+Apply/Cancel and preserved UUIDs on native macOS. <code>run_formula_inputs_interfaces.py</code>
+checks atomic CLI edits, malformed requests/rollback, RML reference precision,
+RAYpy multiple-input and legacy definitions, and two-worker Looper coefficient +
+energy scans for Pitch and translation in both optical orders. Automatic legacy
+display values without dependency providers remain explicitly unavailable;
+they are never read from stale UI or trace caches.</p>
+<h3 id="general-standalone-surface-motion-2026-12-06">General standalone surface motion (2026-12-06)<a class="headerlink" href="#general-standalone-surface-motion-2026-12-06" title="Permanent link">&para;</a></h3>
+<p><code>surface_motion_suite</code> checks axes and cold RML for all 19 standalone optical
+classes beyond the established plane adapters. Real, deterministic finite ray
+bundles cover Sphere, Cylinder, Cone, Paraboloid, Hyperboloid, Ellipsoid,
+Elliptical Toroid, Toroid, Crystal, Monocapillary, Slit, Aperture and Foil.
+Each exercised body receives three translations and three rotations with displaced
+pivots. Tests compare against the pre-feature neutral trace and independently
+constructed legacy R*T misalignment mounts, including world hits/directions,
+reference path offsets, ray IDs, intensity and circular polarization. Full Stokes
+values are required for neutral/cold replay and inverse-joint closure; the known
+paraxial legacy Q/U difference is recorded explicitly instead of changing golden
+references. Unpolarized input isolates crystal dichroism from that basis issue.
+Additional checks cover a parallel tangent with retained mechanical/output frames,
+native axis identities, constant formula ownership, coefficient scans, disconnect
+freezing and unchanged existing SX700 bindings/order.</p>
+<p><code>surface_motion_ui_suite</code> opens native parameter panels for Toroid, Sphere,
+Ellipsoid and Slit, creates an additional axis through Axis properties, and
+checks controller Apply/Cancel and neutral geometry. The existing formula input
+interface regression also accepts non-pitch rotational targets by consulting
+their axis definition, allowing the same CLI/RAYpy and two-worker Looper checks
+on the new surface fixtures. Other diffractive/profile variants currently have
+axis/RML coverage through the common kernel bridge; not every intrinsic optical
+configuration has an independent physical benchmark.</p>
+<p>Validation checkpoint: <strong>58 cases passed</strong> (43 model cases, seven native macOS
+UI cases and eight CLI/RAYpy/parallel-Looper cases). The arm64 Qt Release build,
+Python syntax and whitespace checks passed. The three local user RML files
+retain their SHA-256 hashes. No physical golden references were regenerated.</p>
+<h3 id="motorized-native-misalignment-2026-12-06">Motorized native misalignment (2026-12-06)<a class="headerlink" href="#motorized-native-misalignment-2026-12-06" title="Permanent link">&para;</a></h3>
+<p><code>misalignment_motion_suite</code> covers all six native components with simultaneous
+residual rotations/translations, Toroid, Sphere, Plane Mirror, Ellipsoid in both
+reference conventions, Foil, both SX700 orders and an existing pivoted Toroid
+joint. Transfer and subsequent scans are checked against the unchanged native
+kernel, including world hits/directions, paths and full Stokes values. Cold RML,
+residual No, dormant inputs, duplicate/invalid bindings, existing formula inputs,
+controller ownership, disconnect/freeze and shared Looper parameter access are
+covered. Saving from the evaluation thread and concurrently from another thread
+must reproduce authoritative residual/motor inputs; an edit made during evaluation
+must survive scope restoration without changing the current kernel coordinate.</p>
+<p><code>misalignment_motion_ui_suite</code> exercises the real legacy parameter context menu,
+conversion dialog, cancellation and geometry-preserving Apply on macOS. Existing
+surface-axis and Toroid controller UI suites remain green. The shared validation
+runner includes CLI/RAYpy and two-worker Looper checks for native rotation targets
+on Toroid, Sphere and Foil, plus a native Sphere translation target.</p>
+<p>Validation checkpoint: <strong>61 cases passed</strong> (46 model, seven native macOS UI and
+eight CLI/RAYpy/parallel-Looper cases). The feature-worktree arm64 Qt Release
+build passed. Native UI checks were rerun successfully after the worktree access
+was granted. All three local user RML files retain their SHA-256 hashes. No golden
+references were changed.</p>
+<p>Motion Add checkpoint (2026-12-06): <strong>21 targeted cases passed</strong>: nine native-stage
+model cases, two group-axis-reference model cases, six native macOS misalignment
+UI cases and four ordinary surface-axis UI cases. New UI cases cover direction
+selection from Add, dormant residuals with a zero motor, duplicate blocking,
+Apply/Cancel, direct group references and nested member references from a parent.
+Each new axis is checked against the original physical rays and cold RML replay;
+existing controller bindings and optical order are retained. The arm64 Release
+build and whitespace check passed. The three local user RML files are unchanged.</p>
+<h2 id="manual-sphere-member-coverage-2026-12-06">Manual Sphere member coverage (2026-12-06)<a class="headerlink" href="#manual-sphere-member-coverage-2026-12-06" title="Permanent link">&para;</a></h2>
+<p>This extends generic manual-group coverage, not the planar SX700 physical
+reference domain. <code>sphere_group_suite.json</code> checks both Sphere/Plane Mirror
+orders, interior/trailing passive sampling, signed and Auto radii, displaced
+hits and native residual errors. Per case, a nine-ray polarized bundle compares
+<code>SPHERE_FRAME</code> with the original standalone <code>SPHERE</code> interaction for hit, direction,
+path and all Stokes components. The pure nominal resolver is checked against the
+same kernel, including its signed quadratic branch and convex-normal convention.
+Misses, invalid radii, backward hits and finite-aperture losses are explicit cases.</p>
+<p>Actual production-renderer comparisons establish preserved physical geometry/rays
+on conversion and after disk RML cold load. Existing pitch-controller bindings,
+custom translation-axis UUIDs, group aliases and a Looper-style isolated candidate
+assignment are retained. The native <code>sphere_group_ui_suite.json</code> verifies group
+Geometry and creation from a bound Sphere, while keeping SX700 setup unavailable.</p>
+<p>The sphere cases additionally check safe container removal with retained element
+axis/controller identities. Dissolution of automatic curvature rejects atomically
+when pitch would change the design; a representable fixed-radius sphere dissolves
+with its world surface and radius retained. Native moving-sphere creation retains
+existing nonzero pitch/translation states and the downstream reference.</p>
+<h2 id="curved-sx700-grating-extension">Curved SX700 grating extension<a class="headerlink" href="#curved-sx700-grating-extension" title="Permanent link">&para;</a></h2>
+<p><code>curved_grating_suite.json</code> extends the mount/controller domain to <strong>Spherical
+Grating</strong> and <strong>Toroidal Grating</strong>, with a Plane Mirror, for <strong>both MG and GM</strong>.
+The existing planar literature benchmark is not relabelled as a curved physical
+benchmark. These additions provide level B kernel/transport agreement and local
+geometry/diffraction checks; they do not establish an independent external
+benchmark for curved focusing or efficiency.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Added coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curvature and diffraction</td>
+<td>Nine polarized off-axis rays against original SPGRAT/TOGRAT entry points; real renderer chief against local sphere/toroid reference solve</td>
+</tr>
+<tr>
+<td>Strategies</td>
+<td>cff, fixed incidence/deviation, on-blaze, free alpha/beta and free beta/deviation; both grating families and orders</td>
+</tr>
+<tr>
+<td>VLS semantics</td>
+<td>All six longitudinal coefficients z¹…z⁶ for every curvature, off-vertex hit and local ruling projection</td>
+</tr>
+<tr>
+<td>Additional branches</td>
+<td>Negative diffraction order, negative meridional radius, cff below one</td>
+</tr>
+<tr>
+<td>Boundary/identity</td>
+<td>Prescribed fixed exit, member sequence, grating UUID, PGM bindings and external grating-axis follower</td>
+</tr>
+<tr>
+<td>Persistence/scan</td>
+<td>Three scan points per case through shared parameter transactions and actual cold RML file loads, with real traces</td>
+</tr>
+<tr>
+<td>Native workflow</td>
+<td>Geometry and controller editor; general multiselection grouping preserves world frames/rays; SX700 setup preview, Cancel and Apply in one dialog</td>
+</tr>
+<tr>
+<td>Public interfaces</td>
+<td>CLI/RAYpy save/load/trace plus actual two-worker energy/cff/order scans; run_curved_grating_interfaces.py</td>
+</tr>
+</tbody>
+</table>
+<p>Kernel comparison tolerances: 0.0003 mm for hit/path, 1e-7 for direction, 1e-6
+for Stokes. The toroidal standalone entry retains its original 1e-4 iteration
+tolerance; the group entry uses 1e-8. Nominal/renderer chief comparisons use 1e-5
+mm and 1e-7 direction; curved controller target errors stay below 2e-8.
+Finite Stokes are required explicitly. Optical transport uses ideal reflectivity
+and no slope noise; this is not a coating/efficiency accuracy claim.</p>
+<p>Curved multilayer/profile optimization is intentionally unavailable until the
+search accounts for the footprint-dependent tangent/ruling projection. Invalid
+radius/domain, backward hits and non-propagating orders fail explicitly. Existing
+Plane Grating optimization, standalone curved kernels and RML inputs retain
+their geometry/material behavior and remain covered by their regression suites.
+The shared ideal 100% parameter writer corrects a legacy curved-grating defect:
+this mode now bypasses the profile solver just as Plane Grating does; finite unit
+intensity and finite Stokes are explicitly required in polarized bundle tests.</p>
+<h3 id="unified-longitudinal-vls-validation">Unified longitudinal VLS validation<a class="headerlink" href="#unified-longitudinal-vls-validation" title="Permanent link">&para;</a></h3>
+<p><code>grating_vls_suite.json</code> checks Plane, Spherical and Toroidal Grating against an
+explicit six-power density polynomial independent of the production evaluator.
+Plane Grating is tested in RAY and normal-coefficient conventions. Each coefficient
+is excited separately (+1% density at z=+2 mm), followed by a combined case and a
+constant-spacing negative control retaining the stored coefficients. Rays at
+z=−2/+2 mm and x=−1/0/+1 mm check the sign/power and absence of x-density terms.
+The density factor is recovered from actual Raycore diffraction, corrected for
+the local tangent/ruling projection. Both standalone and explicit surface-frame
+entry paths run before and after each of eight real cold RML file roundtrips;
+192 ray comparisons per convention/curvature case. RML must retain all six IDs
+under <code>opticalSurfaceProperties</code> and their exact double values.</p>
+<p><code>grating_vls_ui_suite.json</code> verifies the six editable fields, z-power labels and
+constant-spacing disabling in the native Parameter View. The curved SX700 matrix
+uses the same longitudinal definition in both member orders and all six supported
+strategies. The interface runner additionally edits coefficients 4–6 through
+RAYpy and verifies they survive actual parallel Looper worker RML files.</p>
+<p>The former curved x¹…x³ semantics are intentionally removed without compatibility
+conversion. Coating/multilayer thickness gradients may still depend on x; these
+are distinct physical parameters and are unchanged.</p>
+<h3 id="standalone-curved-grating-normalsurface-presentation">Standalone curved-grating normal/surface presentation<a class="headerlink" href="#standalone-curved-grating-normalsurface-presentation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elements / mounts</td>
+<td>Spherical and Toroidal Grating, constant incidence and constant deviation</td>
+</tr>
+<tr>
+<td>Existing files</td>
+<td>Remove display metadata to emulate old files; preserve canonical angles, Auto flags, curvature, frames and actual standalone Raycore rays</td>
+</tr>
+<tr>
+<td>Display / persistence</td>
+<td>Repeated normal/surface switching and cold RML reload; no duplicate numeric grazing parameters in XML</td>
+</tr>
+<tr>
+<td>Input equivalence</td>
+<td>Normal and grazing assignments through shared parameter transactions produce identical canonical values, frames and Raycore results</td>
+</tr>
+<tr>
+<td>Native editing</td>
+<td>macOS enum visibility, shared Auto/read-only state, delayed grazing input and automatic diffraction angle update</td>
+</tr>
+</tbody>
+</table>
+<p>Suites: curved_angle_reference_suite.json and curved_angle_reference_ui_suite.json.
+The existing VLS, curved SX700/replacement and general surface-motion suites
+remain regression guards for unchanged grouped and standalone transport.</p>
+<h2 id="manual-toroid-groups">Manual Toroid groups<a class="headerlink" href="#manual-toroid-groups" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optical order</td>
+<td>Toroid → Plane Mirror and Plane Mirror → Toroid, with passive interior and downstream ImagePlanes</td>
+</tr>
+<tr>
+<td>Actual curvature</td>
+<td>Positive, negative and mixed-sign radii, Auto radii, off-axis x/y hits and rotated surface frames</td>
+</tr>
+<tr>
+<td>Raycore oracle</td>
+<td>Nine polarized rays against original TOROID/ITERAT_TO2, same surface polarization basis; strict hit/direction/path/Stokes comparisons and finite-value checks</td>
+</tr>
+<tr>
+<td>Reference geometry</td>
+<td>Nominal chief hit and reflection agree with Raycore; no tangent-plane approximation</td>
+</tr>
+<tr>
+<td>Rejection</td>
+<td>Invalid/nonfinite radii, domains, backward and singular references; pure model queries preserve COMMON</td>
+</tr>
+<tr>
+<td>RML and identity</td>
+<td>Real cold disk replay, same ordered UUIDs, controller binding and group axis references; Looper addresses remain writable</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Controller pitch plus translation scan, unchanged rays on controller disconnect; nonzero state retained by native grouping, including M3 after both existing SX700 fixtures</td>
+</tr>
+<tr>
+<td>Dissolution</td>
+<td>Automatic-radius/placement conflicts reject atomically; fixed radii and representable world mounting survive</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Create from existing Toroid, static/moving cases, live Geometry, ordinary group insertion/replacement admission</td>
+</tr>
+<tr>
+<td>Interfaces</td>
+<td>CLI/RAYpy save/load/trace; actual two-worker pitch/translation scans preserve group sequence and bindings</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Existing Sphere group, standalone Toroid geometry/follower/general-motion, nested groups and grating replacement suites</td>
+</tr>
+</tbody>
+</table>
+<p>Suites: toroid_group_suite.json, toroid_group_ui_suite.json and
+run_toroid_group_interfaces.py. Standalone iteration tolerances and paraxial
+Stokes handling remain unchanged; group comparisons explicitly use a shared
+surface polarization frame. No external curved-mirror benchmark is claimed.</p>
+<h2 id="manual-cylinder-groups">Manual Cylinder groups<a class="headerlink" href="#manual-cylinder-groups" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orientations / order</td>
+<td>Meridional cylinder (axis x) and sagittal cylinder (axis z), each before/after a Plane Mirror, with interior/downstream passive ImagePlanes</td>
+</tr>
+<tr>
+<td>Curvature</td>
+<td>Signed/Auto radius, zero-radius plane convention, displaced x/y hits and rotated surface frames</td>
+</tr>
+<tr>
+<td>Raycore</td>
+<td>Nine polarized rays against original CYLINDER/QUAD in common surface basis; finite hit/direction/path/Stokes checks and pure nominal-chief agreement</td>
+</tr>
+<tr>
+<td>Invalid / branches</td>
+<td>Nonfinite/invalid curved radii, missed and backward/axial hits reject; signed-root and valid vertex-tangent-parallel curved hits match Raycore; no COMMON mutation</td>
+</tr>
+<tr>
+<td>Persistence / identity</td>
+<td>Cold disk RML reproduces actual traces, ordered UUIDs, controller binding and group-axis/Looper addresses</td>
+</tr>
+<tr>
+<td>Existing operation</td>
+<td>Native grouping preserves mounting, outgoing reference, nonzero pitch/slide, controller configuration and full optical paths</td>
+</tr>
+<tr>
+<td>Dissolution</td>
+<td>Automatic-radius/placement conflicts reject atomically; frozen representable surfaces keep radius and bending orientation</td>
+</tr>
+<tr>
+<td>Interfaces</td>
+<td>CLI/RAYpy save/load/trace plus two-worker pitch/slide scans in both orientations/orders, with reloaded sequence and bindings</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Existing Sphere/Toroid groups and standalone surface kernels, M3 followers, nested groups, shared parameter access and grating replacement</td>
+</tr>
+</tbody>
+</table>
+<p>Suites: cylinder_group_suite.json and cylinder_group_ui_suite.json. The shared
+run_toroid_group_interfaces.py uses --surface-type Cylinder [--short]; its default
+Toroid run is retained as a regression check. This validates original-Raycore
+agreement, not a new independent external optical benchmark or SX700 mirror role.</p>
+<h3 id="multiple-formula-outputs-2026-12-07">Multiple formula outputs (2026-12-07)<a class="headerlink" href="#multiple-formula-outputs-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>formula_outputs_suite</code> exercises premirror → grating and grating → postmirror
+with one M3 controller driving Pitch and a longitudinal translation, extended to a third
+group-stage output with reordered stable IDs and diagram edges. The M3 outputs are
+compared against manually set axes and cold RML replay using actual Raycore
+rays. Checks include stable output identities/addresses, shared energy and
+coefficient edits with unit conversion, duplicate/missing targets, disabled
+internal duplicate outputs, dimensional/domain/travel failures, all-or-none
+transactions, released-axis freeze, order-independent released-coordinate
+edits, downstream dependencies on nonprimary outputs, feedback cycles and
+strict unknown/malformed output RML rejection. Original SX700 bindings and
+member ordering are asserted unchanged.</p>
+<p><code>formula_ui_suite</code> additionally creates/reopens/removes an extra output through
+the native macOS dialog, checks unit diagnostics, draft-only changes, Apply,
+Cancel, stable IDs and released-coordinate retention. Screenshots include the
+multi-output editor. <code>run_formula_outputs_interfaces.py</code> checks CLI and RAYpy
+configuration, preservation on omitted fields, individual expression edits,
+atomic failures, stable RML identities, energy/coefficient scans through
+presets/ScanPlanner/two real isolated workers and a failed additional expression
+without changing live output positions. Existing scalar formula and multiple
+input suites remain regression coverage; SX700 physics and standalone placement
+contracts are unchanged.</p>
+<h3 id="synchronized-energy-table-outputs-2026-12-07">Synchronized energy-table outputs (2026-12-07)<a class="headerlink" href="#synchronized-energy-table-outputs-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>table_outputs_suite</code> covers both SX700 orders with original Toroid M3 Pitch
+plus translation, unequal shared energy intervals, endpoints/interpolation,
+independently calculated motor positions, actual polarized Raycore comparison
+against manual coordinates and cold RML replay. It checks row/output identities,
+three outputs including a group stage, reordered column addresses, graph edges,
+fresh downstream consumers, geometry feedback cycles, duplicate/missing targets,
+nonfinite/missing/unknown values, travel limits, malformed output RML,
+order-independent released-coordinate edits and all-axis freeze on disconnect.
+CSV/TSV/JSON round trips preserve units; missing columns reject without changes;
+JSON exchange version 2 guards old single-column readers. Existing single-output
+tables retain format/version 1 and parameter identities.</p>
+<p><code>energy_table_ui_suite</code> additionally edits synchronized columns in native macOS
+Qt, checks stable Looper contexts, adds/removes shared points, copies/pastes
+columns with mixed units, rejects incomplete import, and exercises Apply,
+reopen, Cancel and frozen output removal. <code>run_table_outputs_interfaces.py</code>
+covers CLI/RAYpy configuration, unit conversion, RML reload, atomic failures,
+primary address retention, and real two-worker energy/knot scans for both
+orders. Out-of-range workers leave the live complete table and both output
+positions unchanged. Existing energy-table, formula-output, parameter-access,
+controller-graph and standalone/group suites are regression guards.</p>
+<h3 id="general-table-parameter-inputs-2026-12-07">General table parameter inputs (2026-12-07)<a class="headerlink" href="#general-table-parameter-inputs-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>table_inputs_suite</code> checks both SX700 orders with original M3 Pitch and a
+translation driven by the freshly solved grating pitch. Independent linear
+values, actual Raycore/manual-coordinate comparison and cold RML replay guard
+geometry and identity. Cases cover Element/Group/Controller owners, rad/degree
+conversion, negative group coordinates, dimensionless cff, calculated optical
+inputs, missing/unsupported/self inputs, geometry feedback, common alias
+addresses, CSV/TSV/JSON exchange, graph input edges and malformed RML metadata.
+Existing single/multi-output energy tables remain regression guards.</p>
+<p><code>energy_table_ui_suite</code> selects a producer-driven grating axis through the real
+shared numeric picker, checks that incompatible grids cannot Apply, initializes
+explicitly, verifies input Looper navigation, Apply/reopen/Cancel and degree
+presentation. The unchanged formula UI suite exercises the same extracted picker.
+<code>run_table_inputs_interfaces.py</code> covers CLI/RAYpy binding and unit changes,
+stable point/output IDs, cold RML, atomic failures, actual two-worker cff/knot
+scans, failed-worker isolation and switching back through the legacy energy API.</p>
+<h3 id="manual-ellipsoid-groups-and-explicit-subtypes-2026-12-07">Manual Ellipsoid groups and explicit subtypes (2026-12-07)<a class="headerlink" href="#manual-ellipsoid-groups-and-explicit-subtypes-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>ellipsoid_group_suite</code> covers Plane Ellipse, Rotational Ellipsoid and Full
+Ellipsoid before/after a plane mirror, asymmetric/equal conjugates, x/y offsets,
+arbitrary azimuths, finite apertures and residual errors. Nine polarized rays
+per bundle are compared with the original ELLIPS/QUAD kernel, including hit,
+direction, path and Stokes values. Cold RML replay, passive ImagePlanes, fixed
+downstream frames, axis/controller/Looper identities and atomic dissolution
+of automatic designs are checked. Invalid/missed/backward intersections reject
+without modifying Raycore state. Native UI tests switch all subtypes, check the
+first Surface type row and live card/Schematic/Geometry titles, and group existing
+operated elements without changing their mounting. The shared curved-mirror
+interface runner accepts Ellipsoid for CLI, RAYpy and two-worker Looper traces.</p>
+<h3 id="curved-ellipsoid-display-2026-12-07">Curved Ellipsoid display (2026-12-07)<a class="headerlink" href="#curved-ellipsoid-display-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>ellipsoid_geometry_suite</code> checks 162 points from an independent parametric
+ellipsoid, gradient/finite-difference normals, all six cache-key coefficients,
+bounded mesh detail, clipped domains and invalid-shape diagnostics. Both views
+share the tangent-frame mesh, finite aperture and body. Original Raycore hit and
+reflection comparisons, unchanged RML/frames/trace results after drawing, and
+cold reload protect optical geometry. Native Light/Dark tests exercise picking,
+live shape changes, stable camera/zoom and the global schematic projections.</p>
+<h3 id="ellipsoid-misalignment-reference-retirement-2026-12-07">Ellipsoid misalignment reference retirement (2026-12-07)<a class="headerlink" href="#ellipsoid-misalignment-reference-retirement-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>ellipsoid_alignment_import_suite</code> tests all three subtypes with missing/0/1
+legacy selectors, enabled/dormant errors, flat RML 1.6 and grouped motors. The
+approved policy keeps all six numeric values unchanged and interprets them in
+the local surface frame; geometry preservation relative to the old curvature
+frame is intentionally not required. Imports warn, canonical saves explicitly
+record the surface reference, and reopening does not warn again. Unknown
+references reject. Nine polarized rays are compared with direct surface-frame
+interpretation; disabled residuals remain inactive before UI initialization.
+Native tests verify the removed selector and warning dialog without blocking
+programmatic loads. The interface runner imports actual old files through CLI,
+checks warning stderr/unchanged values, then replays them through RAYpy and
+parallel Looper workers with retained group/axis/controller identities.</p>
+<h3 id="manual-hyperboloid-groups-and-shared-curved-display-2026-12-07">Manual Hyperboloid groups and shared curved display (2026-12-07)<a class="headerlink" href="#manual-hyperboloid-groups-and-shared-curved-display-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>hyperboloid_group_suite</code> covers all three subtypes, both sheets and bending
+signs, both member orders, off-axis hits, azimuths, apertures, residual errors,
+pitch and slide. Nine polarized rays are compared with the standalone
+ELLIPS/QUAD kernel, including hit, direction, path and Stokes values. Cold RML
+replay preserves type/shape/order and controller, axis-reference and Looper
+identities. Invalid/behind-surface references reject without Raycore writes;
+dissolution retains the established atomic guard for automatic designs.</p>
+<p><code>hyperboloid_geometry_suite</code> uses an independent hyperboloid parametrization,
+analytic and numerical-gradient normals, finite mesh/domain checks, cache and
+detail limits. Standalone Raycore comparisons and read-only drawing protect
+geometry and traces. Extreme near-vertex apertures explicitly exercise clipped
+meshes and detail-limit diagnostics. Native group/display suites check exact
+subtype labels, the first Surface row, preserve-world grouping, Light/Dark
+meshes, live shape edits, picking and stable camera/zoom.</p>
+<p>The common curved-mirror interface runner accepts <code>--surface-type Hyperboloid</code>
+and checks real CLI, RAYpy and two-worker Looper traces in both orders. Existing
+Ellipsoid/group/motion regression suites protect the generalized quadric path.</p>
+<p>Validation on macOS/arm64: all 88 new Hyperboloid selftest cases and both real
+CLI/RAYpy/parallel-worker interface cases pass. The selected regression run has
+311 of 312 passing selftest cases. The remaining Paraboloid <code>translate-y</code>
+comparison reports a direction discrepancy of 8.0321036766139997e-09 against
+its existing 1e-10 limit. An isolated build of committed <code>03d5ce58</code>, with the
+original surface-motion suite and fixtures, reproduces exactly the same failure.
+No Paraboloid calculation, expected value or tolerance was changed here.</p>
+<h3 id="paraboloid-groups-curved-display-and-motion-reference-correction-2026-12-07">Paraboloid groups, curved display and Motion-reference correction (2026-12-07)<a class="headerlink" href="#paraboloid-groups-curved-display-and-motion-reference-correction-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>paraboloid_group_suite</code> covers all three subtypes, focusing/collimating, both
+member orders, multiple arm lengths, offsets, azimuths, finite apertures, native
+errors in both saved coordinate references, pitch/slide and second-surface
+acceptance. Nine polarized rays are compared with the standalone PARAB kernel;
+cold RML checks geometry, order, path and controller/Looper/axis identities.
+Invalid quadric signatures/behind-surface references reject without Raycore
+writes, and dissolution retains the automatic-design guard.</p>
+<p><code>paraboloid_geometry_suite</code> checks 648 independently parameterized points and
+gradient/finite-difference normals over 72 meshes, plus all three subtypes, both
+designs and different nominal/design angles against Raycore. Clipping, bounded
+detail/cache, read-only rendering and RML replay are checked. The native suites
+check first Surface type row, live labels, preserve-world grouping, Light/Dark
+meshes, picking and stable camera/zoom. CLI/RAYpy and two-worker Looper traces
+exercise both member orders.</p>
+<p>The Paraboloid failure recorded above is resolved by correcting the regression
+oracle's reference: legacy misalignment explicitly uses the same surface frame
+as the tested mechanical joints. Its tolerance remains 1e-10. Both actual
+saved error interpretations remain supported and unmodified in application data.
+<code>run_paraboloid_compatibility.py</code> generates 48 structured/flat legacy cases and
+compares RawRaysBeam against a previous executable. The incorrect sign in the
+old footprint tangent rotation is corrected separately; analytic shape/kernel
+checks protect the new footprint coordinates.</p>
+<p>Validation on macOS/arm64: all 433 selected selftest cases pass,
+including 136 Paraboloid model/native-UI cases, all 24 general surface-motion
+cases and the existing Hyperboloid/Ellipsoid/Sphere/Toroid/Cylinder/group suites.
+The two CLI/RAYpy/parallel-worker group cases pass. All 48 standalone compatibility
+comparisons with the previous executable have exactly zero difference in every
+RawRaysBeam field, for structured 2.0 and flat 1.6 inputs. The three private SX700
+fixtures are unchanged.</p>
+<h3 id="plane-crystal-manual-groups-and-darwin-parity-2026-12-07">Plane Crystal manual groups and DARWIN parity (2026-12-07)<a class="headerlink" href="#plane-crystal-manual-groups-and-darwin-parity-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>crystal_group_suite</code> has 49 cases. Its independent reference case checks 18
+coplanar analytic direction/asymmetry results, longitudinal-spacing equivalence,
+12 invalid-input/parallel/backward cases, no Raycore-state writes, Bragg-plane
+visualization and atomic dissolution with automatic placement. The remaining
+48 cases compare nine off-axis polarized rays each with the original standalone
+CRYSTAL/DARWIN interaction, using independent input/output frame transforms and
+identical random seeds for weighted state bookkeeping. They cover 8 keV and
+2283 eV (on either side of Bragg 45°), Entrance/Exit asymmetry, both member orders,
+translations/azimuths, residual errors, finite apertures, gradients and pitch/slide.
+Maximum kernel discrepancies: hit 1.77e-14 mm, direction 3.15e-16, path
+1.21e-13 mm and Stokes 3.39e-12. Existing strict tolerances are unchanged.</p>
+<p>The pure reference intersects the mechanical surface and uses the separately
+rotated lattice normal. With thetaB=asin(lambda/(2d)), signed offset delta and
+incidence gamma on the lattice plane, it uses b=-sin(thetaB-delta)/sin(thetaB+delta)
+and correction=(abs(b)-1)*(gamma-thetaB), followed by reflection at the normal
+rotated by delta+correction/2. Actual complex reflectivity/phase is calculated
+only by DARWIN. The runtime HVLAM wavelength constant is used, including the
+historical difference from the legacy design-angle helper.</p>
+<p>Each group case verifies passive ImagePlanes, the fixed downstream reference,
+manual incidence/exit-angle solving, full-precision optical-input persistence,
+cold RML trace/polarization replay and retained controller, exposed-axis and
+Looper addresses. Per-ray Bragg-domain/gradient failures reject before ASIN in
+the grouped kernel. The historical standalone entry is unchanged.</p>
+<p>Two native macOS cases check preserve-world grouping, Geometry and the correct
+normal/grazing exit-angle convention. The actual CLI/RAYpy/two-worker Looper
+interface runner passes both group orders. The standalone compatibility runner
+passes all 24 structured 2.0/flat 1.6 comparisons against build <code>03d5ce58</code>, with
+exactly zero difference in every RawRaysBeam field, for both energies, signed
+asymmetry and enabled/dormant errors.</p>
+<p>Validation on macOS/arm64: release build and all 400 selected selftests pass,
+including the 51 new Crystal model/native cases, existing standalone crystal
+polarization checks, all 24 general surface-motion cases and the existing curved
+group, nesting, spatial-frame and axis/controller suites. The two interface
+cases and 24 standalone compatibility cases pass separately. The three private
+SX700 RML fixtures retain their original SHA-256 hashes. Cylindrical Crystal
+and dedicated crystal-assembly controllers remain separate future work.</p>
+<h3 id="cylindrical-crystal-manual-groups-and-cylcrys-parity-2026-12-07">Cylindrical Crystal manual groups and CYLCRYS parity (2026-12-07)<a class="headerlink" href="#cylindrical-crystal-manual-groups-and-cylcrys-parity-2026-12-07" title="Permanent link">&para;</a></h3>
+<p><code>cylindrical_crystal_group_suite</code> passes 89 cases: six independent cylinder/lattice
+reference constructions, 24 invalid-input checks and read-only COMMON protection,
+automatic-curvature dissolution guards and a distinct full-cylinder reference
+kind, followed by 88 physical group cases. These cover longitudinal and
+sagittal bending, signed/zero radii, 8000/2283 eV, Entrance/Exit asymmetry, both
+member orders, off-axis hits, azimuths, elliptical apertures, gradients, residual
+errors, pitch and slide. Nine off-axis polarized rays per case are compared with
+the original standalone CYLCRYS/DARWIN kernel through independent frame transforms.
+Maximum discrepancies are hit 4.44e-13 mm, direction 3.52e-16, path 5.12e-13 mm
+and Stokes 4.24e-11; no tolerance was relaxed.</p>
+<p>Each physical case verifies fixed downstream frames, passive ImagePlanes, manual
+incidence/exit-angle solving, full-precision optical/shape RML replay and retained
+UUID/controller/group-axis/Looper identities. The group uses the existing signed
+CYLINDER/CYLCRYS optical-normal convention, separately from display derivatives,
+and the legacy CYLCRYS offset sign. Per-ray invalid energies/local lattice
+spacings and backward intersections reject without invalid numerical output.</p>
+<p>Four native macOS cases cover both bending directions and both orders, mounted
+and downstream frame preservation, Geometry and the normal/grazing angle display.
+The interface runner passes all four CLI/RAYpy/two-worker Looper cases (long/short,
+first/last). All 48 structured RML 2.0/flat RML 1.6 standalone comparisons against
+build <code>03d5ce58</code> have exactly zero difference in every RawRaysBeam field.</p>
+<p>The release build and all 493 selected selftests pass on macOS/arm64, including
+the 93 new cylindrical-crystal cases, all existing plane-crystal cases, curved
+groups, standalone surface Motion, nesting, spatial frames and controller/axis
+references. This build also fixes the remaining <code>standaloneMirror</code> identifier
+in removeGroup after its earlier rename to <code>standaloneSurface</code>. The three private
+SX700 fixtures remain untouched. No specialized crystal controller is introduced.</p>
+<h2 id="shared-geometry-interchange">Shared geometry interchange<a class="headerlink" href="#shared-geometry-interchange" title="Permanent link">&para;</a></h2>
+<p>Backends read the global <code>world*</code> readouts written into each owner's
+<code>placement</code> chapter; the RML format suites check their replay. A dedicated
+RAYX import check is pending until RAYX's importer reads chaptered parameters.
+See <a href="GeometryContract.html">Shared geometry contract</a>.</p>
+<h2 id="360-degree-cylindrical-crystal-manual-groups-2026-12-11">360-degree cylindrical crystal manual groups (2026-12-11)<a class="headerlink" href="#360-degree-cylindrical-crystal-manual-groups-2026-12-11" title="Permanent link">&para;</a></h2>
+<p>The full <code>Cylindrical Crystal</code> shell has a distinct axial-volume reference;
+open patches retain their existing cylinder/lattice law. The empty centre does
+not require a physical chief-ray wall hit. Positive axial propagation, radius,
+length and nominal Bragg inputs are checked without model/COMMON mutation.
+Drawing wall thickness is excluded from that optical reference.</p>
+<p><code>cylindrical_shell_group_suite.json</code> covers 23 cases: a pure-reference contract
+with 12 rejected invalid/backward inputs, and 22 physical group configurations.
+Both member orders exercise 6000/8000/12000 eV, three radii/lengths, azimuth,
+six residual errors, Entrance/Exit lattice offsets, d-spacing gradients, surface
+mounting, placement order and safe/unsafe dissolution. Per configuration, 144
+native/local probes cover the complete circumference at three axial stations and
+two detunings, comparing state, hit, direction, path and all Stokes components.
+Independent wall and crystal-normal calculations check the physical geometry.
+Maximum native/local differences are 1.29e-13 mm at the hit, 1.69e-16 in direction,
+1.14e-13 mm in path and 1.13e-11 in Stokes; tolerances are unchanged.</p>
+<p>Full renderer tests require actual wall contact, compare all global element
+frames and physical output rays before/after grouping, and replay from a cold
+RML file. Existing controller/axis scans, disconnect/freeze, group-axis aliases,
+container removal and Looper addresses remain covered. Axial/missed, out-of-length,
+backward and invalid-energy rays reject finitely in the local entry; the original
+standalone entry retains its behavior.</p>
+<p>Three native macOS UI cases cover both orders, live Geometry, the axial-reference
+presentation and grouping an existing moving pitch/slide without changing current
+positions, controller bindings or trace order. See <a href="GroupedCylindricalCrystalShell.html">full-cylinder groups</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

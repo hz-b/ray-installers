@@ -1,0 +1,2422 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for RAY-UI, ray tracing for synchrotron beamlines">
+      
+      
+      
+        <link rel="canonical" href="https://hz-b.github.io/ray-installers/doc/development/RmlInteroperabilityPlan.html">
+      
+      
+        <link rel="prev" href="GeometryContract.html">
+      
+      
+        <link rel="next" href="RmlComponents.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>SYNED and NeXus interoperability plan - RAY-UI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plan-rml-20-interoperability-with-syned-and-nexus" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RAY-UI Documentation" class="md-header__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAY-UI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SYNED and NeXus interoperability plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RAY-UI Documentation" class="md-nav__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAY-UI Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ParameterEditingAndGroups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and optical groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GeometryContract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared geometry contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RmlInteroperabilityPlan.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reviewed-versions-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviewed versions and evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rml-and-syned-common-ground-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML and SYNED: common ground and limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RML and SYNED: common ground and limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#placement-requires-a-consumer-specific-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placement requires a consumer-specific profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-and-physical-property-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit and physical-property dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vls-is-a-concrete-representability-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLS is a concrete representability limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-axes-and-nexus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion axes and NeXus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Motion axes and NeXus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposed-axis-export-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed axis export contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pivot-is-not-a-renamed-offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pivot is not a renamed offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#joint-order-and-complete-stage-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Joint order and complete stage order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basis-signs-and-zero-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basis, signs and zero references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nxpositioner-linkage-and-value-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NXpositioner linkage and value semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complete-frames-values-and-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete frames, values and identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adaptations-worth-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adaptations worth planning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-validation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned validation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-interoperability-step-when-this-work-resumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next interoperability step when this work resumes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#primary-external-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primary external sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML component exchange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlPackages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML packages and linked files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponentDocumentsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component exchange roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlTopologyAndConfigurationsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LooperPresetFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Looper preset format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelCommandProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupControllerValidationMatrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SurfaceScattering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface errors and edge diffraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="FieldPropagationInUrad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field propagation in urad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UndulatorSourceParameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Undulator Source parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RayDirectionsAndTheWignerDistribution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray generation and the Wigner distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and Schematic View
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry and Schematic View
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplateGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate carrier geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplatePatternPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate zone-pattern plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PolynomialOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedPolynomialOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ThirdOrderOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedThirdOrderOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CylindricalCrystalShellGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystal geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedCylindricalCrystalShell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystals in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MonocapillaryGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedMonocapillary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TubeCutawayView.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tube cutaway view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reviewed-versions-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviewed versions and evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rml-and-syned-common-ground-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RML and SYNED: common ground and limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RML and SYNED: common ground and limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#placement-requires-a-consumer-specific-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placement requires a consumer-specific profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-and-physical-property-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit and physical-property dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vls-is-a-concrete-representability-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLS is a concrete representability limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-axes-and-nexus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion axes and NeXus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Motion axes and NeXus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposed-axis-export-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed axis export contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pivot-is-not-a-renamed-offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pivot is not a renamed offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#joint-order-and-complete-stage-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Joint order and complete stage order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basis-signs-and-zero-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basis, signs and zero references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nxpositioner-linkage-and-value-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NXpositioner linkage and value semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complete-frames-values-and-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete frames, values and identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adaptations-worth-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adaptations worth planning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-validation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned validation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-interoperability-step-when-this-work-resumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next interoperability step when this work resumes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#primary-external-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primary external sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="plan-rml-20-interoperability-with-syned-and-nexus">Plan: RML 2.0 interoperability with SYNED and NeXus<a class="headerlink" href="#plan-rml-20-interoperability-with-syned-and-nexus" title="Permanent link">&para;</a></h1>
+<p><strong>Status: comparison and implementation plan only, 2026-12-10.</strong> No adapter,
+additional XML syntax, parameter migration or tracing behavior is implemented by
+this document. RML 2.0 remains the authoritative editable document. The
+<a href="RmlFormat.html">format reference</a>, <a href="GeometryContract.html">geometry contract</a> and
+<a href="RmlTopologyAndConfigurationsPlan.html">configuration/routing plan</a> remain in force.
+The deferred raypyng importer changes are outside this task.</p>
+<h2 id="reviewed-versions-and-evidence">Reviewed versions and evidence<a class="headerlink" href="#reviewed-versions-and-evidence" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Reviewed baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAY-UI</td>
+<td>Initial optical/format review: <code>a5b9607fc1d0973becbb2a85b67f9c4401644036</code>. Detailed Motion mapping reviewed against <code>9817f06e22c12de0bc8fa54c04714d2b57a1931d</code>, including Cone group support.</td>
+</tr>
+<tr>
+<td>SYNED</td>
+<td>Upstream <code>master</code> resolved to <a href="https://github.com/oasys-kit/syned/tree/d2ca951c6972d4b5aa4781c1091dfc67806d7057"><code>d2ca951c6972d4b5aa4781c1091dfc67806d7057</code></a>. The source links below use this immutable revision.</td>
+</tr>
+<tr>
+<td>NeXus</td>
+<td>Definition sources on <code>main</code> resolved to <a href="https://github.com/nexusformat/definitions/tree/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1"><code>3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1</code></a>, checked against the online manual labelled v2026.01.</td>
+</tr>
+</tbody>
+</table>
+<p>This review covers SYNED's common model, not every SHADOW4/OASYS subclass, and
+NeXus transformation/positioner semantics, not conformance to a complete NeXus
+application definition. Matching a field name does not establish interoperability.
+Upstream updates need a new review and explicit adapter support versions.</p>
+<p>Local implementation evidence in the RAY-UI checkout:</p>
+<ul>
+<li>Spatial composition: <code>src/Ray-UI/ModelFunctions/spatialgeometry.cpp</code>.</li>
+<li>Frame/stage adapters: <code>src/Ray-UI/ModelFunctions/spatialadapters.cpp</code>.</li>
+<li>Motion composition: <code>src/Ray-UI/ModelFunctions/motionaxes.cpp</code>.</li>
+<li>Native alignment coordinates: <code>src/Ray-UI/ModelFunctions/misalignmentmotion.cpp</code>.</li>
+<li>VLS conversion: <code>src/Ray-UI/OpticalElements/gratingelement.cpp</code>.</li>
+</ul>
+<p>These are repository paths; the published documentation does not expose the
+private source tree.</p>
+<h2 id="recommended-direction">Recommended direction<a class="headerlink" href="#recommended-direction" title="Permanent link">&para;</a></h2>
+<p>Keep RML's ownership, persistent identities, editable geometry, reference beam
+boundaries and control laws. Align terminology and mathematical contracts with
+SYNED and NeXus, then build explicit adapters with declared fidelity. Neither
+replacing XML with JSON/HDF5 nor renaming parameters would provide that contract.</p>
+<p>Three responsibilities must remain separate:</p>
+<table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>RML today</th>
+<th>External mapping goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optical description and propagation sequence</td>
+<td>Object properties and depth-first object order.</td>
+<td>SYNED common optical objects and a validated sequential placement profile.</td>
+</tr>
+<tr>
+<td>Mechanical dependency</td>
+<td>Group parentage, mounting, ordered joints, surface mounting and alignment stages.</td>
+<td>NeXus transformation dependencies and resolved physical frames.</td>
+</tr>
+<tr>
+<td>Control/data dependency</td>
+<td>Central controllers, parameter inputs and axis outputs.</td>
+<td>Retain RML laws; export evaluated coordinates and provenance. Do not turn controller inputs into mechanical parents.</td>
+</tr>
+</tbody>
+</table>
+<p>An exposed group axis is a reference to an existing motor. It is not another
+joint. A mechanical group is not an optical branching rule. These distinctions
+also remain necessary for the separately planned switches and beam routes.</p>
+<h2 id="rml-and-syned-common-ground-and-limits">RML and SYNED: common ground and limits<a class="headerlink" href="#rml-and-syned-common-ground-and-limits" title="Permanent link">&para;</a></h2>
+<p>SYNED's <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/beamline_element.py">BeamlineElement</a> separates its optical element from its
+coordinates. Its <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/beamline.py">Beamline</a> contains a source and an ordered element
+list. This gives a useful common optical model; it does not by itself encode
+RML's full editable assembly/control model.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>RML 2.0 now</th>
+<th>SYNED common model and consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical properties versus placement</td>
+<td>Separate property and placement chapters; some existing properties still have RAY-specific meanings.</td>
+<td>Separate optical object and coordinate object. Adopt the conceptual separation, without claiming that every current RML parameter is already neutral.</td>
+</tr>
+<tr>
+<td>Shape versus interaction</td>
+<td>Stored element families combine roles and curvature; internal surface descriptions support display and selected optical adapters.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/shape.py">Surface and boundary shapes</a> are separate from mirror/grating/etc. roles. Plan a semantic role/shape dictionary; no immediate type-string migration.</td>
+</tr>
+<tr>
+<td>Boundaries</td>
+<td>Dimensions can describe a body, opening, stop, patch or display thickness.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/absorbers/slit.py">Slit</a> describes a transmitting opening; <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/absorbers/filter.py">Filter</a> adds material attenuation. Select the physical boundary, not whichever width field appears first.</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Group-local rigid poses, stage offsets and freshly derived global frames; legacy beam-relative standalone inputs.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/element_coordinates.py">ElementCoordinates</a> uses continuation-plane distances and radial/azimuthal angles. General rigid placement is not a direct field copy.</td>
+</tr>
+<tr>
+<td>Groups/order</td>
+<td>Nested mechanical assemblies; optical groups retain consecutive trace leaves.</td>
+<td>Reviewed common Beamline representation is a source plus element list. Flattening may preserve a particular evaluated setup, not its editable mechanics.</td>
+</tr>
+<tr>
+<td>Diffraction order</td>
+<td>Grating order can be supplied by an active PGM controller.</td>
+<td>The reviewed common <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/gratings/grating.py">Grating/GratingVLS</a> has no order field. A consumer profile must bind the effective order explicitly; matching ruling and placement alone is insufficient.</td>
+</tr>
+<tr>
+<td>Materials</td>
+<td>Substrate/coating/layer inputs and engine-specific calculation choices coexist.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/mirrors/mirror.py">Mirror</a> has coating fields; multi-layer and optical-constant interpretation need explicit support profiles. A material name alone does not ensure the same efficiency.</td>
+</tr>
+<tr>
+<td>Crystals</td>
+<td>Lattice, Miller indices, surface and native diffraction settings.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/crystals/crystal.py">Crystal</a> has material, Miller indices, diffraction geometry, asymmetry and thickness. Compare physical meanings and units before mapping enums.</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Both photon-generation parameters and accelerator models, plus central sampling count.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/storage_ring/light_source.py">LightSource</a> combines an electron beam and magnetic structure. A generic RML photon source is not automatically equivalent.</td>
+</tr>
+<tr>
+<td>Identity/control</td>
+<td>UUIDs, axis IDs, aliases, independent controllers and Looper addresses.</td>
+<td>Those RML contracts are not fields of the reviewed common Beamline model. Preserve them in RML and report their omission/freezing in optical exports.</td>
+</tr>
+<tr>
+<td>Persistence/extensions</td>
+<td>Versioned XML, components/packages and opaque simulation blocks.</td>
+<td><a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/syned_object.py">Serialization</a> and <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/util/json_tools.py">loading</a> reconstruct named Python classes and supported keys. Do not assume arbitrary RML extension data will survive a SYNED load/save cycle.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="placement-requires-a-consumer-specific-profile">Placement requires a consumer-specific profile<a class="headerlink" href="#placement-requires-a-consumer-specific-profile" title="Permanent link">&para;</a></h3>
+<p>The coordinate support metadata identifies <code>p</code> and <code>q</code> with continuation planes,
+normal-referenced radial angles and radians. <code>angle_radial_out=None</code> inherits the
+incident radial angle. <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/element_coordinates.py">Coordinate definitions</a></p>
+<p>Our adapter must define those planes and the target consumer's surface bases
+before writing values. In particular:</p>
+<ul>
+<li>Do not copy both RML predecessor distance and image distance into adjacent
+  <code>p</code>/<code>q</code> fields without accounting for the shared gap. For compatible collinear
+  references, a 300 mm gap can be split as <code>q_i=0</code>, <code>p_(i+1)=0.3 m</code>; it must not
+  accidentally become 600 mm. This example is not a general placement formula.</li>
+<li>RML ImagePlanes sample rays without advancing the physical propagation frame.
+  A target screen/continuation plane needs its own behavior check.</li>
+<li>A group's prescribed exit originates at its anchor and can differ from its
+  last physical hit. Neither this frame nor the next element's placement may be
+  replaced by an inferred surface-to-surface reference.</li>
+<li>Use actual input/output directions, oriented normals and the selected
+  diffraction branch. Grazing angles, signed diffraction angles, group alpha
+  and motor pitch do not become interchangeable because of similar names.</li>
+<li>SYNED's common coordinate class does not specify every global/local basis
+  needed by our adapter. Do not silently adopt a particular tracing engine's
+  axes as a universal SYNED convention.</li>
+</ul>
+<p>First target only configurations reconstructible by the chosen consumer profile.
+Reject other placements, or label an explicitly requested approximation. Do not
+invent extra optical surfaces to conceal a placement mismatch.</p>
+<h3 id="unit-and-physical-property-dictionary">Unit and physical-property dictionary<a class="headerlink" href="#unit-and-physical-property-dictionary" title="Permanent link">&para;</a></h3>
+<p>Plan an adapter-side semantic descriptor containing physical quantity, dimension,
+unit, local basis (including groove/density directions), sign, authority and
+optional engine scope. Keep it independent
+of UI headings and Qt widgets. Existing parameter IDs and runtime addresses stay
+unchanged. No second authoritative copy of radii, poses or optical properties is
+introduced.</p>
+<p>Examples to resolve in that dictionary:</p>
+<table>
+<thead>
+<tr>
+<th>RML quantity</th>
+<th>Proposed boundary conversion / check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance/radius in mm</td>
+<td>Multiply by <code>1e-3</code> where the target field requires m; retain signed-curvature and convexity meaning.</td>
+</tr>
+<tr>
+<td>Coating/foil material thickness in nm</td>
+<td>Multiply by <code>1e-9</code> for m. Never substitute the mm drawing thickness.</td>
+</tr>
+<tr>
+<td>Angle in deg, rad or native error mrad</td>
+<td>Convert by declared quantity/unit. Do not infer units from UI labels or column position.</td>
+</tr>
+<tr>
+<td>Basis/direction vector</td>
+<td>Dimensionless unit vector, not a length. Clarify this explicitly in the shared geometry prose.</td>
+</tr>
+<tr>
+<td>Grating line density in lines/mm</td>
+<td>Multiply by <code>1e3</code> for lines/m.</td>
+</tr>
+<tr>
+<td>Electron beam moments</td>
+<td>Convert spatial and angular dimensions separately, including covariance terms. <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/storage_ring/electron_beam.py">Moment definitions</a></td>
+</tr>
+<tr>
+<td>Photon energy versus electron energy</td>
+<td>Keep eV photon settings separate from GeV accelerator settings; neither substitutes for the other.</td>
+</tr>
+<tr>
+<td>Auto/design/operating parameters</td>
+<td>Identify authoritative inputs versus evaluated outputs. A frozen export cannot recover an Auto relationship from its final number alone.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vls-is-a-concrete-representability-limit">VLS is a concrete representability limit<a class="headerlink" href="#vls-is-a-concrete-representability-limit" title="Permanent link">&para;</a></h3>
+<p>The reviewed <a href="https://github.com/oasys-kit/syned/blob/d2ca951c6972d4b5aa4781c1091dfc67806d7057/syned/beamline/optical_elements/gratings/grating.py">GratingVLS</a> has direct density coefficients through the
+quartic term. RML currently supports six longitudinal terms. Our conversion
+proposal, derived from the implemented RAY density law, is:</p>
+<div class="highlight"><pre><span></span><code>rho_mm(z_mm) = c0 + c1*z_mm + ... + c6*z_mm^6
+c0 = rho0
+cn = (n+1)*rho0*B(n+1)       for RAY's B convention, n=1..6
+cn = dn                     for the direct-density convention
+
+z_mm = s*1000*z_m           s = +1 or -1, from the verified longitudinal basis
+rho_m(z_m) = sum(an*z_m^n)
+an = s^n * 1000^(n+1) * cn
+</code></pre></div>
+<p>This is a proposed adapter calculation, not a new RML encoding. Even with correct
+units, an opposite longitudinal axis reverses odd terms. A polynomial fit over a
+limited footprint is not an exact conversion. Native quartic export must reject
+nonzero fifth/sixth terms; any future approximation needs explicit consent and
+an error report. A separate class/profile is needed to preserve all six terms.</p>
+<p>Arithmetic check: <code>rho0=1200 lines/mm</code>, <code>B2=1e-4 /mm</code> gives
+<code>c1=0.24 lines/mm^2</code>, hence <code>a0=1.2e6 lines/m</code>, <code>a1=2.4e5 lines/m^2</code> for <code>s=+1</code>.
+At <code>z=1 mm</code>, both expressions give <code>1200.24 lines/mm</code> after unit conversion.
+This verifies units only, not a target engine's diffraction implementation.</p>
+<h2 id="motion-axes-and-nexus">Motion axes and NeXus<a class="headerlink" href="#motion-axes-and-nexus" title="Permanent link">&para;</a></h2>
+<p>NeXus <a href="https://github.com/nexusformat/definitions/blob/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1/base_classes/NXtransformations.nxdl.xml">transformation definitions</a> supply axis direction,
+transformation type, units and geometric dependencies. Its <a href="https://manual.nexusformat.org/classes/base_classes/NXtransformations.html">manual</a>
+describes active homogeneous transforms and their composition. Our joint
+mathematics is compatible in principle; the frames and pivot interpretation
+require a deliberate mapping.</p>
+<table>
+<thead>
+<tr>
+<th>RML record/meaning</th>
+<th>Proposed NeXus interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual mechanical rotation/translation definition</td>
+<td>A transformation field with <code>rotation</code>/<code>translation</code> type and normalized direction.</td>
+</tr>
+<tr>
+<td>Per-owner stored joint order</td>
+<td>Construct explicit dependencies; HDF5 member order must not define mechanics.</td>
+</tr>
+<tr>
+<td>Stable owner UUID + axis ID</td>
+<td>Deterministic path mapping plus retained original identity metadata; display labels are not keys.</td>
+</tr>
+<tr>
+<td>Surface placement/offset and group ancestors</td>
+<td>Fixed transformation factors around the movable joints, in the existing order.</td>
+</tr>
+<tr>
+<td>Group axis reference</td>
+<td>Reference the existing motor field; do not generate another movable coordinate.</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Possible <a href="https://manual.nexusformat.org/classes/base_classes/NXpositioner.html">NXpositioner</a> soft-limit mapping, with matching units.</td>
+</tr>
+<tr>
+<td>Manual/default value versus solved output</td>
+<td>Export the evaluated simulation coordinate for geometry; retain the stored RML input separately.</td>
+</tr>
+<tr>
+<td>SX700/formula/table/linear controller</td>
+<td>Keep the control law in RML; a geometric dependency is not an energy/formula dependency.</td>
+</tr>
+<tr>
+<td>Native error-coordinate motor</td>
+<td>Compile at its real alignment stage; do not append it to the ordinary joint list.</td>
+</tr>
+<tr>
+<td>Prescribed group exit frame</td>
+<td>Separate nominal optical reference; do not attach following optics to the last actual surface automatically.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-axis-export-contract">Proposed axis export contract<a class="headerlink" href="#proposed-axis-export-contract" title="Permanent link">&para;</a></h3>
+<p>This section specifies the planned <strong>mechanical-chain</strong> profile, not new RML
+syntax or an implemented exporter. Its source is the resolved model at one
+explicit configuration/energy. Planned I/O stays optional and introduces no
+OASYS or mandatory Python dependency into the C++ model/tracer.
+Reuse <code>MotionAxes::definitions</code>, the solved
+<code>MotionAxisStates</code> and the spatial stage adapters; do not derive mechanics from
+Motion-table row text or flatten global readouts and then apply joints again.</p>
+<p>The proposed interchange units are <strong>m</strong> and <strong>rad</strong>. An ordinary motor remains
+one physical coordinate even when several fixed helper transformations are
+needed to describe it. <a href="https://github.com/nexusformat/definitions/blob/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1/base_classes/NXtransformations.nxdl.xml">NeXus transformation fields</a></p>
+<table>
+<thead>
+<tr>
+<th>Current RML model field</th>
+<th>Planned export rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MotionAxis {group, elementUuid, name}</code></td>
+<td>Stable identity tuple <code>(ownerKind, ownerUuid, axisId)</code>. Use deterministic paths such as <code>/entry/instrument/e_&lt;uuid&gt;/transformations/joint_&lt;axisId&gt;</code>; <code>g_&lt;uuid&gt;</code> distinguishes groups. Labels and group aliases never form keys.</td>
+</tr>
+<tr>
+<td><code>MotionAxisDefinition.kind</code></td>
+<td>Set the real motor field's <code>transformation_type</code> from Rotation/Translation.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>Dimensionless unit vector in the frame established by preceding stages/joints, converted by the declared basis profile. Keep the existing direction and coordinate sign by default.</td>
+</tr>
+<tr>
+<td><code>pivot</code></td>
+<td>Rotation: expand into the three-factor construction below. Translation: ignore the stored pivot exactly as the RML resolver does.</td>
+</tr>
+<tr>
+<td><code>ElementDriveState::position()</code></td>
+<td>Use the solved coordinate. Its unit is rad for rotations and mm for translations, despite the historical member name <code>pitchRadians</code>. Convert translations to m.</td>
+</tr>
+<tr>
+<td>Definition order for one owner</td>
+<td>Append dependencies in exactly that order, excluding axes whose <code>alignmentParameter</code> selects a native error stage.</td>
+</tr>
+<tr>
+<td><code>alignmentParameter</code></td>
+<td>Place this coordinate at its native alignment stage. It is not an ordinary extra mounting joint; see the stage rules below.</td>
+</tr>
+<tr>
+<td><code>limited</code>, <code>minimum</code>, <code>maximum</code></td>
+<td>Optional NXpositioner soft limits, transformed with the same unit/sign conversion as that motor's coordinate. Omit limits when <code>limited=false</code>.</td>
+</tr>
+<tr>
+<td><code>label</code>, <code>GroupAxisReference</code></td>
+<td>Descriptive metadata or references to the original motor field. A parent-group alias must not create another coordinate or another positioner.</td>
+</tr>
+<tr>
+<td>Implicit element <code>pitch</code></td>
+<td>Materialize the existing local +x rotation if the model supplies it implicitly. A group has only its declared joints.</td>
+</tr>
+</tbody>
+</table>
+<p>Proposed path prefixes <code>joint_</code> and <code>fixed_</code> keep real coordinates and generated
+helper names distinct. Write all dependency pointers as absolute canonical HDF5
+paths (or the explicit root terminator <code>.</code>). This also keeps a hard-linked motor
+value's dependency correct when accessed through NXpositioner. Short names in
+the tables below abbreviate those paths. Retain the original identity tuple and
+export-profile version in clearly identified <code>rml_*</code> provenance attributes. These are proposed
+RML adapter extensions, not standard NeXus field names. Renaming a component or
+changing a group alias must not change its paths or target identity.</p>
+<h3 id="pivot-is-not-a-renamed-offset">Pivot is not a renamed offset<a class="headerlink" href="#pivot-is-not-a-renamed-offset" title="Permanent link">&para;</a></h3>
+<p>RML rotates about an external point <code>p</code> using:</p>
+<div class="highlight"><pre><span></span><code>J(q) = T(p) * R(q) * T(-p)
+     = [ R(q), p - R(q)*p ; 0, 1 ]
+</code></pre></div>
+<p>The published NeXus axis matrix uses a translation column <code>o</code> for a rotation,
+not automatically <code>p-R*p</code>. <a href="https://github.com/nexusformat/definitions/blob/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1/base_classes/NXtransformations.nxdl.xml">Transformation matrix definition</a>
+Consequently, assigning <code>offset=p</code> to one rotation field would move the origin
+even at zero angle. That is not our joint.</p>
+<p>A proposed exact bridge uses three factors, all with zero NeXus <code>offset</code>:</p>
+<div class="highlight"><pre><span></span><code>base &lt;- to_pivot &lt;- motor_rotation &lt;- from_pivot &lt;- component frame
+
+node            transform       depends_on
+------------------------------------------------
+to_pivot        T(p)            base
+motor_rotation  R(q)            to_pivot
+from_pivot      T(-p)           motor_rotation
+component       ...             from_pivot
+</code></pre></div>
+<p>Here arrows indicate dependency references, not multiplication order. Composing
+from the base gives <code>T(p)*R(q)*T(-p)</code>. For zero <code>p</code>, omit the two static factors.
+The two helper fields are fixed translations, not additional motors. Reusing an
+already rebased mechanical frame is possible later, but must give the same full
+matrix and must not apply a second pivot compensation.</p>
+<p>Independent geometric example, in mm: for <code>p={0,17,0}</code>, positive <code>Rx(pi/2)</code> leaves
+<code>p</code> fixed and maps the surface origin to <code>{0,17,-17}</code>. At zero angle the whole
+joint is identity. These are future bridge acceptance cases, not changes to the
+SX700 mounting model.</p>
+<p>For that example the proposed NeXus factors are:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Value / units</th>
+<th>Vector</th>
+<th><code>depends_on</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixed_pitch_to_pivot</code></td>
+<td>translation</td>
+<td><code>0.017 m</code></td>
+<td><code>{0,1,0}</code></td>
+<td>Owner's preceding stage</td>
+</tr>
+<tr>
+<td><code>joint_pitch</code></td>
+<td>rotation</td>
+<td><code>pi/2 rad</code></td>
+<td><code>{1,0,0}</code></td>
+<td><code>fixed_pitch_to_pivot</code></td>
+</tr>
+<tr>
+<td><code>fixed_pitch_from_pivot</code></td>
+<td>translation</td>
+<td><code>0.017 m</code></td>
+<td><code>{0,-1,0}</code></td>
+<td><code>joint_pitch</code></td>
+</tr>
+</tbody>
+</table>
+<p>All three <code>offset</code> attributes are omitted or explicitly zero. For a general
+nonzero pivot first obtain <code>p_N</code> in m using the basis conversion below, then use
+translations of magnitude <code>norm(p_N)</code> along <code>+p_N/norm(p_N)</code> and
+<code>-p_N/norm(p_N)</code>. Attach the following stage to the final factor; the positioner
+and aliases point to <code>joint_pitch</code>. The component's physical-frame entry point
+is the last factor of its complete placement/joints/surface/error chain. Fixed
+helpers have no controller and are not offered as motors.</p>
+<h3 id="joint-order-and-complete-stage-order">Joint order and complete stage order<a class="headerlink" href="#joint-order-and-complete-stage-order" title="Permanent link">&para;</a></h3>
+<p>Use active local-to-parent matrices on column vectors. The current RML resolver
+post-multiplies ordinary joints: for stored definitions <code>[A,B]</code>,
+<code>M = J_A * J_B</code>. Joint B's direction and pivot are in the frame carried by A.
+This describes a serial mechanism; applying <code>M</code> to a point algebraically applies
+the rightmost factor first. Do not reverse the stored list to compensate for
+that notation.</p>
+<p>For zero-pivot joints the NeXus construction is <code>A.depends_on=base</code>,
+<code>B.depends_on=A</code>, and <code>component.depends_on=B</code>. For expanded joints, the first
+factor of B depends on <code>leaf(A)</code> and B's real motor depends on its own
+<code>to_pivot</code> helper. Here <code>leaf</code> includes the trailing <code>from_pivot</code> factor. After
+the final joint, append the existing surface/error factors before setting the
+component's entry point. The reconstructed joint product is <code>base*J_A*J_B</code>.
+File member order, optical trace order and the direction in which a reader walks
+the dependency pointers are not substitutes for this matrix rule.
+<a href="https://manual.nexusformat.org/classes/base_classes/NXtransformations.html">NeXus composition rule</a></p>
+<p>A numeric acceptance example, starting from identity:</p>
+<table>
+<thead>
+<tr>
+<th>RML joint list</th>
+<th>Product</th>
+<th>Transformed origin, in mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Rx(+pi/2), Tz(+10)]</code></td>
+<td><code>Rx*Tz</code></td>
+<td><code>{0,-10,0}</code></td>
+</tr>
+<tr>
+<td><code>[Tz(+10), Rx(+pi/2)]</code></td>
+<td><code>Tz*Rx</code></td>
+<td><code>{0,0,10}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first translation direction follows the rotating stage. Its direction is
+not a fixed world-z vector. Both cases must survive shuffling the stored NeXus
+fields without changing their dependency pointers.</p>
+<p>For each spatial node, compile the exact existing product:</p>
+<div class="highlight"><pre><span></span><code>W_physical = W_parent * P * E_before * J_1 * ... * J_n * S * E_after
+</code></pre></div>
+<p><code>P</code> is placement, <code>S</code> is surface mounting, and only the error factor selected by
+the current stage adapter is active. The parent's resolved physical reference
+is the one selected by the spatial tree; do not invent a different attachment
+point from its name or the previous optical element.</p>
+<ul>
+<li>Placement TranslationThenRotation is <code>T * Rz * Ry * Rx</code>;
+  RotationThenTranslation is <code>Rz * Ry * Rx * T</code>. Current member surface mounting
+  is the fixed <code>S = T_surface * Rz_surface * Ry_surface * Rx_surface</code>; it does not
+  acquire another copy of the member's placement-order setting.</li>
+<li>A standalone Plane Mirror currently places its native error stage before
+  Motion. A grouped surface uses its established surface/error stage. A group's
+  true misalignment is converted from its specified reference basis before its
+  joints. Reuse these adapters; a common-looking set of six fields is not proof
+  of identical ordering.</li>
+<li>A motor bound to a native error parameter replaces/augments that coordinate
+  at its native stage. For example, the common local native error product is
+  <code>Rz(ez+qz) * Ry(ey+qy) * Rx(ex+qx) * T(exyz+qxyz)</code> after unit conversion.
+  Fixed residual calibration and the corresponding motor factor may be split
+  at each coordinate, but all fixed errors must not be collected at the end of
+  all motors. Disabled residual error contributes zero; a commanded native
+  error motor still contributes its solved displacement.</li>
+<li>Local native rotation-error parameters are mrad; their motor coordinates are
+  already rad. Convert only the residual parameter by <code>1e-3</code>, never the motor
+  a second time. An unsupported legacy stage selects evaluated-frame export
+  or produces a mechanical-chain diagnostic; it must not be guessed.</li>
+</ul>
+<h3 id="basis-signs-and-zero-references">Basis, signs and zero references<a class="headerlink" href="#basis-signs-and-zero-references" title="Permanent link">&para;</a></h3>
+<p>Let <code>C</code> be the export profile's verified proper orthogonal basis conversion from
+RML components to NeXus components, with <code>det(C)=+1</code>, and let <code>lambda=1e-3</code> convert
+mm to m. For the first mechanical-chain profile:</p>
+<div class="highlight"><pre><span></span><code>H = diag(lambda*C, 1)         M_N = H * M_R * inverse(H)
+p_N = lambda*C*p_R            d_N = C*d_R
+q_N = q_R                    rotation, in rad
+q_N = lambda*q_R             translation, in m
+</code></pre></div>
+<p><code>H</code> is a mathematical change of units/basis, not an exported scale joint.
+This conjugation assumes both local and parent coordinate components use the
+profile conversion. Alternatively, convert every length to m, keep the internal
+local basis orientations and place only the proper rotation <code>C</code> in one explicit
+root frame. Do not also conjugate those local rotations by <code>C</code>. The chosen profile must
+state which construction it uses and declare its laboratory basis. An identity
+conversion is permitted only after confirming the axes actually agree with the
+consumer convention. A reflected/left-handed conversion is outside the first
+profile; it needs separate axial-vector and handedness tests.</p>
+<p>Changing a motor direction merely to obtain a familiar display sign is excluded
+from the default profile. If a later consumer explicitly requires direction
+<code>d'_N = s*C*d_R</code>, with <code>s</code> either +1 or -1, use <code>q'_N = s*k*q_R</code>, where <code>k</code> is
+1 for rotation and <code>lambda</code> for translation. Apply the same conversion to both
+limits and sort them again: <code>[-0.01,+0.03] rad</code> becomes <code>[-0.03,+0.01] rad</code> for
+<code>s=-1</code>. Keep the motor's identity and record the sign mapping.</p>
+<p>Concrete sign checks for identity <code>C</code>:</p>
+<ul>
+<li>Positive rotation about +x sends local +y towards +z. Positive translation
+  follows the declared axis direction.</li>
+<li>Group-placement alpha is already compiled as <code>Rx(-alpha)</code>; member static Rx
+  and an ordinary Motion pitch use their own signed rotations. Do not copy a
+  group alpha into a positive pitch coordinate or apply its minus sign twice.</li>
+<li>Switching an optical-angle editor between <strong>to normal</strong> and <strong>to surface</strong>
+  must not change a motor value, axis direction or physical exported matrix.</li>
+<li>The current Motion zero is neutral: <code>J(0)=I</code>, even for an external pivot.
+  An existing operating-zero rebase is already represented by the mount and
+  coordinate values. Do not add a second zero correction inferred from an
+  optical angle. Residual misalignment may still make the full owner frame
+  non-identity at motor zero.</li>
+</ul>
+<h3 id="nxpositioner-linkage-and-value-semantics">NXpositioner linkage and value semantics<a class="headerlink" href="#nxpositioner-linkage-and-value-semantics" title="Permanent link">&para;</a></h3>
+<p>The proposed profile creates one NXpositioner per original motor. Both the
+geometric field and positioner refer to one evaluated coordinate; neither is a
+second writable authority. The following field meanings come from
+<a href="https://github.com/nexusformat/definitions/blob/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1/base_classes/NXpositioner.nxdl.xml">NXpositioner</a>; the simulation/provenance policy is ours.</p>
+<table>
+<thead>
+<tr>
+<th>Positioner field</th>
+<th>Proposed simulation export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>description</code></td>
+<td>Stable mnemonic plus human-readable owner/axis label. Record group aliases separately.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>A hard link to the real transformation field, using a one-element numeric array for a snapshot so it also fits the positioner field's rank. Clearly mark the value as simulated.</td>
+</tr>
+<tr>
+<td><code>target_value</code></td>
+<td>The solved commanded value in the same units. It equals <code>value</code> under our ideal kinematic assumption. A dormant manual fallback under an enabled controller is not this target.</td>
+</tr>
+<tr>
+<td><code>soft_limit_min/max</code></td>
+<td>Export only configured limits, with unit/sign conversion and reordered endpoints. These remain model limits, not verified hardware interlocks.</td>
+</tr>
+<tr>
+<td><code>raw_value</code>, measured tolerances, speed/ramp data</td>
+<td>Omit where the RML model has no corresponding information. Never invent encoder readings or motor dynamics.</td>
+</tr>
+<tr>
+<td><code>controller_record</code></td>
+<td>Omit unless a future explicit hardware mapping supplies it. A RML SX700/formula/table controller UUID is not an EPICS/Tango device record.</td>
+</tr>
+</tbody>
+</table>
+<p>The reviewed NXpositioner definition leaves the detailed reference-point meaning
+of its own <code>depends_on</code> field as a TODO. Do not use it as our authoritative
+kinematic chain or as an alias link. The component's transformation entry point
+and the linked <code>value</code> field provide the explicit geometry/motor association
+in this first profile. Check updated NeXus definitions before implementing it.</p>
+<p>An optional <code>rml_*</code> provenance record may identify stored manual fallback values,
+controller UUIDs and the source RML revision. Preserve those only as labelled
+source metadata; a generic NeXus reader is not expected to execute the laws or
+reconstruct the editable RML model from them. For energy scans use an explicitly
+indexed set of evaluated states; do not manufacture a clock for NXlog.</p>
+<h3 id="complete-frames-values-and-identity">Complete frames, values and identity<a class="headerlink" href="#complete-frames-values-and-identity" title="Permanent link">&para;</a></h3>
+<p>The proposed exported mechanical product must reconstruct the existing product,
+including ancestor motion, placement order, surface mounting and the correct
+alignment stage. A standalone Plane Mirror's established error stage and a
+grouped member's stage are not generally interchangeable. Translation joints
+ignore RML's stored pivot; mapping it to an extra offset would change geometry.
+Implicit element pitch must be resolved as the existing x joint, while groups
+must not acquire an invented default pitch.</p>
+<p>A root placed relative to a preceding beam also needs the optical resolver's
+current incoming/reference frame. That is not evidence that the hardware is
+mounted on the preceding optic. Export this base at a declared operating state;
+re-export if energy or upstream optical references change. A mechanical-chain
+profile can preserve the joints relative to that base without claiming to
+reimplement the optical resolver or predict every downstream beam reference.</p>
+<p>The motor identity maps to <code>motor_rotation</code>, not the trailing helper frame. This
+keeps aliases and future selection links attached to the real coordinate. Use
+explicit dependency paths; detect missing targets/cycles and keep the original
+UUID/axis mapping independent of editable names.</p>
+<p>Use the existing model's evaluated coordinates, not dormant manual values under
+an enabled controller. RML has no measured encoder state. NeXus
+<a href="https://manual.nexusformat.org/classes/base_classes/NXpositioner.html">NXpositioner</a> distinguishes target and best-known values; document
+that our values are simulated, and do not invent hardware readbacks or use its
+hardware <code>controller_record</code> for a RML law UUID. <a href="https://manual.nexusformat.org/classes/base_classes/NXlog.html">NXlog</a> represents time
+series: an energy scan must not be relabelled as a time trajectory.</p>
+<p>Keep physical element frames and nominal/prescribed beam references identifiable.
+<a href="https://github.com/nexusformat/definitions/blob/3b20fbcc0c77eecaf2245c94f8be88eb781a1cc1/base_classes/NXcoordinate_system.nxdl.xml">NeXus coordinate systems</a> offer explicit basis descriptions; our
+export profile must declare its root convention rather than assume that every
+RAY global frame is the default laboratory basis. Positions carry length units;
+basis vectors are dimensionless. A consumer lacking the selected coordinate
+profile needs a tested basis conversion, not an implicit fallback.</p>
+<p>Two future NeXus export levels should be distinguished:</p>
+<ul>
+<li><strong>Evaluated frames:</strong> geometry at one energy/configuration, with explicit loss
+  of motion editability. Use this when a legacy adapter cannot supply a trusted
+  joint decomposition. Do not also apply exported motion to these baked frames.</li>
+<li><strong>Mechanical chain:</strong> the full staged product plus current evaluated values.
+  This requires stage-aware coverage and neutral-position tests. It still does
+  not transfer RML controller behavior merely by containing axis fields.</li>
+</ul>
+<h2 id="adaptations-worth-planning">Adaptations worth planning<a class="headerlink" href="#adaptations-worth-planning" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Proposal</th>
+<th>Compatibility boundary / completion condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Publish quantity, basis, normal, curvature and angle semantics for a small common optical profile.</td>
+<td>Documentation and explicit adapter metadata first; no changed legacy units, signs or UUIDs.</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Specify the distinction between mechanical, optical-reference and controller dependencies.</td>
+<td>Keep current RML trace order and the fixed group output contract. No new <code>depends_on</code> field is required in RML.</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Define fidelity reporting per exported owner/property.</td>
+<td>Distinguish exact, unit/basis-converted, evaluated/frozen, omitted and unsupported data; never advertise a frozen setup as an editable roundtrip.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Establish independent matrix, surface and optical-reference fixtures.</td>
+<td>Include external pivots and both SX700 orders before writing an adapter. Existing native tests remain the baseline.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Add read-only NeXus export of evaluated frames, then explicit mechanical chains.</td>
+<td>Validate units, dependencies and reconstructed matrices with an independent reader. No live hardware-control implication.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Add a limited SYNED optical snapshot exporter.</td>
+<td>Start with representable plane mirrors and simple apertures; add constant-density plane gratings after angle/normal/order verification. Freeze supported group state explicitly.</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Expand source, curved-surface, crystal, coating and VLS profiles individually.</td>
+<td>Compare actual shape/interaction conventions and target consumer capability. Restrict VLS degree rather than silently dropping terms.</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Design reverse import and identity/provenance handling.</td>
+<td>Import external instances with new core identities where appropriate; do not infer original controllers, Auto links or groups.</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>Consider neutral core type/shape records and moving proven RAY-specific options into simulation sections.</td>
+<td>Requires a complete parameter audit and explicit migration/version decision, not a mass reassignment by UI section.</td>
+</tr>
+</tbody>
+</table>
+<p>SYNED's standard source representation needs its own subprofile. An
+<code>EmptyLightSource</code> may be useful for an explicitly <strong>elements-only</strong> export, but
+must not be presented as a preserved photon source. Likewise, a single-material
+filter is not a substitute for a coated foil's full transmission/polarization
+model. Source sampling, ray weighting and optical algorithms remain separate
+from geometric equivalence.</p>
+<p>Keep authoritative physical state outside opaque engine data. If a future
+adapter stores provenance in an extension, that must not become a second writable
+radius, pose, axis value or controller binding. Ordinary SYNED importers are not
+required to retain such extensions. Existing RML component/package and simulation
+preservation guarantees remain separate from any external format's guarantees.</p>
+<p>Documentation, computed export profiles and adapters can be developed without
+changing RML 2.0 syntax. A mandatory new authority/reference model would need
+an explicit schema version and migration design after release. Do not reset the
+current group/motion format numbers or change parameter addresses for this plan.</p>
+<h2 id="planned-validation-matrix">Planned validation matrix<a class="headerlink" href="#planned-validation-matrix" title="Permanent link">&para;</a></h2>
+<p>These are required future checks, not tests introduced or claimed as passing by
+this planning task.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Units and basis</td>
+<td>Round-trip mm/m, nm/m and angle units; verify dimensionless directions and a non-identity root basis.</td>
+</tr>
+<tr>
+<td>Pivot at zero/nonzero rotation</td>
+<td>Full matrix equality, fixed pivot and moved origin; zero joint is identity.</td>
+</tr>
+<tr>
+<td>Noncommuting joint order</td>
+<td>Rotation/translation and reversed order give the intended distinct products; shuffled output storage order does not change dependencies.</td>
+</tr>
+<tr>
+<td>Signed coordinates and limits</td>
+<td>Verify positive x/y/z rotations/translations, reversed direction with opposite coordinate, sorted bounds and a non-identity proper root basis.</td>
+</tr>
+<tr>
+<td>Placement versus pitch</td>
+<td>Positive group alpha gives its existing negative Rx; normal/surface display changes leave motor coordinates and matrices unchanged.</td>
+</tr>
+<tr>
+<td>Positioner identity and values</td>
+<td>Transformation/value hard link, rank-one snapshot values, simulated provenance, solved target versus dormant manual fallback, missing readback/dynamics omitted.</td>
+</tr>
+<tr>
+<td>Pivot plus surface mounting</td>
+<td>The 17 mm/+90-degree example fixes its pivot and moves the origin to <code>{0,17,-17}</code> mm; nonzero surface offset moves exactly once.</td>
+</tr>
+<tr>
+<td>Native error motors</td>
+<td>Mixed residual and driven errors follow the native stage/order, respect disabled residuals and convert mrad/rad once.</td>
+</tr>
+<tr>
+<td>Nested group motion</td>
+<td>All descendants move once; local surfaces, real motor identities and aliases remain consistent.</td>
+</tr>
+<tr>
+<td>Surface mounting and residual errors</td>
+<td>Nonzero surface offset/rotation; standalone versus grouped stage; native error motor plus residual applied once.</td>
+</tr>
+<tr>
+<td>Evaluated versus stored axis</td>
+<td>Enabled SX700 plus external M3 follower; exported geometry uses solved settings and identifies frozen laws.</td>
+</tr>
+<tr>
+<td>Both SX700 orders</td>
+<td>Mirror→grating and grating→mirror; following optic retains the prescribed group reference even under true misalignment.</td>
+</tr>
+<tr>
+<td>Passive monitors</td>
+<td>An intervening ImagePlane cannot reset the next physical element's placement/propagating ray list.</td>
+</tr>
+<tr>
+<td>Continuation planes</td>
+<td>Detect doubled p/q gaps; reject geometry the selected SYNED placement profile cannot reconstruct.</td>
+</tr>
+<tr>
+<td>VLS</td>
+<td>Constant plus quartic cases, longitudinal reversal, nonzero fifth/sixth terms rejected for the quartic profile.</td>
+</tr>
+<tr>
+<td>Surface family/branch</td>
+<td>Match aperture, sag, oriented optical normal and selected hit branch; include signed curvature and subtype distinctions.</td>
+</tr>
+<tr>
+<td>Identity and opaque contents</td>
+<td>Renaming/reordering presentation does not retarget motors; native RML load/save keeps UUIDs, controller/Looper addresses and simulation payloads.</td>
+</tr>
+<tr>
+<td>Negative/import cases</td>
+<td>Unsupported classes, invalid units, dependency cycles, unavailable frames and missing material/source semantics produce a report, not guessed defaults.</td>
+</tr>
+</tbody>
+</table>
+<p>Proposed rigid-frame fixtures should compare rotations around <code>1e-11</code> in matrix
+entries and translations around <code>1e-7 mm</code> for ordinary beamline scales; set the
+final tolerances from existing native precision and scale tests. Shape and ray
+checks need their own error budgets. Equality of dictionaries or a successful
+JSON/HDF5 load is not evidence that the physical system matches. Cross-engine
+flux agreement additionally requires the same interaction model and material
+data, beyond this geometric contract.</p>
+<h2 id="next-interoperability-step-when-this-work-resumes">Next interoperability step when this work resumes<a class="headerlink" href="#next-interoperability-step-when-this-work-resumes" title="Permanent link">&para;</a></h2>
+<p>The detailed NeXus axis mapping above is a planning decision. No exporter,
+importer, new schema field or test fixture is introduced here. This work remains
+deferred while optical-group member coverage continues. Cone is complete at the
+reviewed RAY-UI revision; a subsequent change also adds Elliptical Toroid as a
+manual member with its own Raycore, RML and identity validation. Neither addition
+implements this NeXus plan, expands SX700 mirror roles or reactivates deferred
+visualization work.</p>
+<p>When interoperability resumes, prepare the P0 semantic descriptors and P1
+independent mathematical fixtures from the matrix above. Start with Plane Mirror,
+a simple aperture, a constant-density Plane Grating and the two-joint external
+pivot. Verify both SX700 orders and the external M3 follower as capability cases,
+then implement evaluated frames before mechanical chains. No direct import into
+hardware control or reconstruction of unknown controller laws is implied.</p>
+<h2 id="primary-external-sources">Primary external sources<a class="headerlink" href="#primary-external-sources" title="Permanent link">&para;</a></h2>
+<p>All SYNED source links below refer to the reviewed revision; the NeXus source
+link is similarly pinned. Manual links describe the published documentation and
+may advance independently of the source revision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

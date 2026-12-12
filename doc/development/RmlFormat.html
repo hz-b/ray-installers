@@ -1,0 +1,3259 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for RAY-UI, ray tracing for synchrotron beamlines">
+      
+      
+      
+        <link rel="canonical" href="https://hz-b.github.io/ray-installers/doc/development/RmlFormat.html">
+      
+      
+        <link rel="prev" href="ParameterEditingAndGroups.html">
+      
+      
+        <link rel="next" href="GeometryContract.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RML 2.0 file format - RAY-UI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rml-20-file-format-groups-and-motion" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RAY-UI Documentation" class="md-header__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAY-UI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RML 2.0 file format
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RAY-UI Documentation" class="md-nav__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAY-UI Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ParameterEditingAndGroups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and optical groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RmlFormat.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#document-envelope-and-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document envelope and versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trace settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-client-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and client addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometry-for-rayx-and-other-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Geometry for RAYX and other backends
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-order-and-parameter-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity, order and parameter ownership
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identity, order and parameter ownership">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-chapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter chapters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-engine-specific-simulation-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional engine-specific simulation sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#values-and-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values and metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-group-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The group tree
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The group tree">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optical-groups-and-parent-assemblies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optical groups and parent assemblies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-placement-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group placement fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrices-and-fixed-output-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrices and fixed output reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#member-mounting-versus-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Member mounting versus motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Member mounting versus motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derived-global-frames-are-readouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived global frames are readouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-central-motion-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central motion block
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The central motion block">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stable-axis-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stable axis addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axis-geometry-and-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axis geometry and order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-misalignment-axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native misalignment axes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-axis-references-and-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group axis references and aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controllers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linear-energy-and-axis-followers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear energy and axis followers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sx700-controllers-and-optical-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SX700 controllers and optical targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-an-sx700-followed-by-an-external-m3-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: an SX700 followed by an external M3 motor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formula-controllers-with-multiple-inputsoutputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formula controllers with multiple inputs/outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tables-and-synchronized-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables and synchronized columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-loadable-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete loadable example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapting-a-parserwriter-such-as-raypyng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adapting a parser/writer such as raypyng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adapting a parser/writer such as raypyng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-two-connected-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep two connected models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-standard-library-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal standard-library traversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-addresses-are-not-literal-xml-parameter-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime addresses are not literal XML parameter IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-round-trip-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and round-trip checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-selectors-routing-sources-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned selectors, routing, sources and storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-component-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent component documents
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GeometryContract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared geometry contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlInteroperabilityPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML component exchange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlPackages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML packages and linked files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponentDocumentsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component exchange roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlTopologyAndConfigurationsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LooperPresetFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Looper preset format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelCommandProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupControllerValidationMatrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SurfaceScattering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface errors and edge diffraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="FieldPropagationInUrad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field propagation in urad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UndulatorSourceParameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Undulator Source parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RayDirectionsAndTheWignerDistribution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray generation and the Wigner distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and Schematic View
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry and Schematic View
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplateGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate carrier geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplatePatternPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate zone-pattern plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PolynomialOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedPolynomialOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ThirdOrderOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedThirdOrderOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CylindricalCrystalShellGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystal geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedCylindricalCrystalShell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystals in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MonocapillaryGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedMonocapillary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TubeCutawayView.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tube cutaway view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#document-envelope-and-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document envelope and versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trace settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-client-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and client addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometry-for-rayx-and-other-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Geometry for RAYX and other backends
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-order-and-parameter-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity, order and parameter ownership
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identity, order and parameter ownership">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-chapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter chapters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-engine-specific-simulation-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional engine-specific simulation sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#values-and-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values and metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-group-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The group tree
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The group tree">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optical-groups-and-parent-assemblies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optical groups and parent assemblies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-placement-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group placement fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrices-and-fixed-output-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrices and fixed output reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#member-mounting-versus-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Member mounting versus motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Member mounting versus motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derived-global-frames-are-readouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived global frames are readouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-central-motion-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central motion block
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The central motion block">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stable-axis-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stable axis addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axis-geometry-and-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axis geometry and order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#native-misalignment-axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native misalignment axes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-axis-references-and-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group axis references and aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controllers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linear-energy-and-axis-followers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear energy and axis followers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sx700-controllers-and-optical-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SX700 controllers and optical targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-an-sx700-followed-by-an-external-m3-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: an SX700 followed by an external M3 motor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formula-controllers-with-multiple-inputsoutputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formula controllers with multiple inputs/outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tables-and-synchronized-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables and synchronized columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-loadable-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete loadable example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapting-a-parserwriter-such-as-raypyng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adapting a parser/writer such as raypyng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adapting a parser/writer such as raypyng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-two-connected-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep two connected models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-standard-library-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal standard-library traversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-addresses-are-not-literal-xml-parameter-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime addresses are not literal XML parameter IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-round-trip-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and round-trip checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-selectors-routing-sources-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned selectors, routing, sources and storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#independent-component-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent component documents
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rml-20-file-format-groups-and-motion">RML 2.0 file format: groups and motion<a class="headerlink" href="#rml-20-file-format-groups-and-motion" title="Permanent link">&para;</a></h1>
+<p>This is the XML interchange reference for the current RAY-UI development format.
+It is intended for programs that read or write RML independently of the Qt user
+interface, such as raypyng and rayx. It describes the implemented format, not a
+proposed schema.</p>
+<p>The main changes from RML 1.x:</p>
+<ul>
+<li>Parameter chapters: each object and group stores its parameters in chapters
+  instead of one flat list. <code>placement</code> holds position, mounting and the derived
+  global frames; <code>opticalSurfaceProperties</code> or <code>opticalSourceProperties</code> hold
+  the optical properties. See <a href="#parameter-chapters">Parameter chapters</a>.</li>
+<li>Optional simulation extensions: owners may retain separate, opaque
+  engine-specific sections without changing their physical parameters. See
+  <a href="#optional-engine-specific-simulation-sections">Simulation sections</a>.</li>
+<li>Groups: ownership and static mounting are stored in the beamline tree, and
+  groups can be nested.</li>
+<li>Motion: motion coordinates and controllers are stored once in
+  <code>&lt;beamline&gt;&lt;motion&gt;</code>. A group is useful without a controller; a controller can
+  also drive standalone elements and axes in different groups.</li>
+<li>Trace settings: the number of rays is stored once in <code>&lt;lab&gt;&lt;tracing&gt;</code>.</li>
+</ul>
+<p>For interactive editing see <a href="ParameterEditingAndGroups.html">Parameters and optical groups</a>.
+For the runtime parameter API and scans see <a href="ModelCommandProtocol.html">Model API</a>
+and <a href="LooperPresetFormat.html">Looper preset format</a>. RAYpy is RAY-UI's existing
+Python client; raypyng and rayx are external consumers for which this document
+supplies the file-format contract. How a tracing backend such as rayx reads
+element poses is described in <a href="GeometryContract.html">Shared geometry contract</a>.</p>
+<p>For the comparison with SYNED optical models and NeXus motion axes, see the
+<a href="RmlInteroperabilityPlan.html">interoperability plan</a>. It proposes future adapters
+and does not extend the implemented XML contract below.</p>
+<h2 id="document-envelope-and-versions">Document envelope and versions<a class="headerlink" href="#document-envelope-and-versions" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;lab&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>2.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;tracing&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"numberRays"</span><span class="nt">&gt;</span>20000<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/tracing&gt;</span>
+<span class="w">  </span><span class="nt">&lt;beamline&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Ordered object/group tree, then one optional motion block. --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/beamline&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- Existing UI metadata such as drawing may follow. --&gt;</span>
+<span class="nt">&lt;/lab&gt;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Current representation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document</td>
+<td><code>&lt;version&gt;2.0&lt;/version&gt;</code></td>
+<td>Version is element text, not an attribute on <code>lab</code>.</td>
+</tr>
+<tr>
+<td>Each group</td>
+<td><code>formatVersion="1"</code></td>
+<td>The current mechanical group contract, interpreted in RML 2.0.</td>
+</tr>
+<tr>
+<td>Central motion</td>
+<td><code>&lt;motion formatVersion="1"&gt;</code></td>
+<td>The current axis/reference/controller contract, interpreted in RML 2.0.</td>
+</tr>
+<tr>
+<td>Formula inputs/extra outputs, table extra outputs</td>
+<td>Optional <code>inputsFormat="1"</code> / <code>outputsFormat="1"</code></td>
+<td>Local extension markers; not new document versions.</td>
+</tr>
+</tbody>
+</table>
+<p>The writer uses unqualified element names without an XML namespace; use this
+form for interchange.</p>
+<p>A document is saved as a plain <code>.rml</code> file. To pass it on together with its
+linked input files, RAY-UI can wrap the same XML in an
+<a href="RmlPackages.html">RML package</a> (<code>.rmlz</code>, a ZIP archive). Package format 1 is
+separate from document version 2.0; it does not change geometry, motion or
+parameter addressing.</p>
+<p>For a beamline document there must be exactly one <code>beamline</code>. The alternative
+<a href="RmlComponents.html">component document</a> contains one element/group under
+<code>component</code> instead; it is installed through the component importer. A beamline
+may contain at most one <code>motion</code>, as a
+<strong>direct child</strong>, never inside an object or group. Current writers emit motion
+when groups or stored motion/controller state exist. A 2.0 document containing
+any group requires the central motion block, even <code>&lt;motion formatVersion="1"/&gt;</code>
+for an empty group with no axes. Grouped optics still require their explicit
+member states as described below.</p>
+<p>Read the document version <strong>before</strong> interpreting a group or motion version.
+RML 1.x also used <code>formatVersion="1"</code>, with different semantics. Parse version
+components as integers, not decimal numbers: 1.16 is later than 1.6. Historical
+pre-release group versions 1–11 and motion versions 1–3 are import formats;
+current writers must not copy their version numbers into a 2.0 document.</p>
+<p>RAY-UI accepts the supported legacy document family through 1.16 (and the old
+unversioned/0.0 path). Unsupported versions, including 2.1 or a newer major
+version, are rejected rather than guessed. Changing only a legacy file's
+<code>version</code> to 2.0 is <strong>not</strong> a migration. Normalizing it through RAY-UI's loader
+and writer is the supported conversion path. Internal decoder projections to
+old group/motion version numbers are implementation details, not the public XML.</p>
+<p>There is currently no normative XSD shipped for this contract. The importer,
+writer and format regression tests are the executable reference.</p>
+<h2 id="trace-settings">Trace settings<a class="headerlink" href="#trace-settings" title="Permanent link">&para;</a></h2>
+<p>Numerical sampling is document-wide, independent of the light-source model.
+The current writer always emits one <strong>direct child of <code>lab</code></strong>, alongside
+<code>beamline</code> (never inside it):</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;tracing&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"numberRays"</span><span class="nt">&gt;</span>20000<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/tracing&gt;</span>
+</code></pre></div>
+<p><code>tracing</code> has no attributes and contains exactly one scalar <code>param</code> with
+<code>id="numberRays"</code>. It has no physical unit. Its value must be finite, integral
+and between 0 and 2147483647 inclusive. The interactive editor accepts positive
+counts; zero is retained for source-file/runtime states with no available rays.
+Malformed counts, duplicate tracing blocks or duplicate/unknown fields reject
+before changing the open document. This setting does not change ray geometry,
+source distributions, motion bindings or the document version.</p>
+<p>The GUI edits <strong>Number of Rays</strong> beside the global <strong>Trace</strong> button. It commits
+after a short typing pause; saving or tracing also flushes a pending valid edit.
+The source's parameter page no longer shows this field. A <strong>Source File</strong> defines
+its own effective count from the file: the toolbar shows <strong>From file: N</strong> and is
+read-only. Its persisted count is an effective snapshot, not a way to truncate
+the file. The 50000-ray sampling limit for its average energy is independent of
+the full file ray count.</p>
+<h3 id="compatibility-and-client-addresses">Compatibility and client addresses<a class="headerlink" href="#compatibility-and-client-addresses" title="Permanent link">&para;</a></h3>
+<p>If <code>tracing</code> is absent, RAY-UI imports the historical source-local <code>numberRays</code>
+parameter, whether it was direct or inside <code>opticalSourceProperties</code>. If neither
+representation exists, the default is 20000. If both representations exist,
+<strong><code>tracing</code> wins</strong>. Saving emits only the central field, never another count in
+the source. A source-free document can also store trace settings.</p>
+<p>Existing runtime addresses remain valid compatibility aliases to the <strong>same
+central value</strong>, not separate source-owned counts:</p>
+<div class="highlight"><pre><span></span><code>getparam "Source" "numberRays"
+setparam "Source" "numberRays" "10000"
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"ownerKind"</span><span class="p">:</span><span class="s2">"element"</span><span class="p">,</span><span class="nt">"ownerUuid"</span><span class="p">:</span><span class="s2">"source-uuid"</span><span class="p">,</span><span class="nt">"parameterId"</span><span class="p">:</span><span class="s2">"numberRays"</span><span class="p">}</span>
+</code></pre></div>
+<p>RAYpy's existing <code>get_param</code>, <code>set_param</code>, typed model calls, and legacy/typed
+Looper columns therefore keep working. The alias descriptor uses <code>sectionId</code>
+<code>tracing</code>. Right-click the toolbar editor to <strong>Add to Looper…</strong>; the preset keeps
+the source UUID/<code>numberRays</code> address, and each worker serializes its own count
+under <code>lab/tracing</code>. Scans do not change the interactive document's count.
+The Looper displays <strong>Tracing → Number of Rays</strong> in parameter cards, column
+selection, previews and the Run Table, including imported presets. These display
+labels do not change the stored source name/UUID or <code>numberRays</code> key.
+Source-file aliases are read-only. There is no new runtime owner kind; without
+a source, configure the count through the toolbar or RML.</p>
+<p>For raypyng, read/edit the central node independently of owner-local source
+parameters. For example, on a current-format document:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="n">tree</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"beamline.rml"</span><span class="p">)</span>
+<span class="n">lab</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">getroot</span><span class="p">()</span>
+<span class="n">tracing</span> <span class="o">=</span> <span class="n">lab</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"tracing"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">tracing</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Import a legacy document through RAY-UI before editing"</span><span class="p">)</span>
+<span class="n">count</span> <span class="o">=</span> <span class="n">tracing</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"param[@id='numberRays']"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing central numberRays"</span><span class="p">)</span>
+<span class="n">count</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"10000"</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"sampling.rml"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="geometry-for-rayx-and-other-backends">Geometry for RAYX and other backends<a class="headerlink" href="#geometry-for-rayx-and-other-backends" title="Permanent link">&para;</a></h2>
+<p>All geometry is stored in the <code>beamline</code> tree. A tracing backend reads each
+object's global <code>world*</code> readouts (see
+<a href="#derived-global-frames-are-readouts">Derived global frames are readouts</a>) in
+depth-first object order and treats groups as structure, without composing a
+group frame onto its members. The rules, the optional local-frame computation
+and the changes still needed in RAYX's importer are in
+<a href="GeometryContract.html">Shared geometry contract</a>.</p>
+<p>Development builds from 2026-12-08 also wrote a <code>lab/geometry</code> block. RAY-UI
+ignores it on reading and no longer writes it.</p>
+<h2 id="identity-order-and-parameter-ownership">Identity, order and parameter ownership<a class="headerlink" href="#identity-order-and-parameter-ownership" title="Permanent link">&para;</a></h2>
+<p>An <code>object</code> has <code>uuid</code>, <code>name</code> and <code>type</code>; a <code>group</code> has its own <code>uuid</code> and <code>name</code>.
+Treat UUIDs as opaque stable keys. Names are editable labels and must not be used
+as foreign keys. A source and an ImagePlane are also <code>object</code> nodes; motion calls
+their owner kind <code>element</code>, not <code>object</code>.</p>
+<p>Preserve identity when renaming, regrouping or reparenting. If copying an entire
+subtree as a new independent instance, generate new identities and rewrite every
+reference into that copied subtree, including controller parameter inputs and
+saved external scan addresses where applicable.</p>
+<p>The <strong>depth-first order of object leaves in the XML tree is the trace order</strong>.
+Groups do not enable nonsequential tracing or reorder themselves by geometry.
+Do not sort children by name, type, UUID or position. An ImagePlane samples the
+rays but does not advance the propagating beam reference like a real optic.</p>
+<h3 id="parameter-chapters">Parameter chapters<a class="headerlink" href="#parameter-chapters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>Direct parameter containers written in RML 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface object or ImagePlane</td>
+<td><code>placement</code>, <code>opticalSurfaceProperties</code></td>
+</tr>
+<tr>
+<td>Light source</td>
+<td><code>placement</code>, <code>opticalSourceProperties</code></td>
+</tr>
+<tr>
+<td>Group of either kind</td>
+<td><code>placement</code> only</td>
+</tr>
+<tr>
+<td>Axis, axis definition, controller</td>
+<td>Direct <code>param</code> children, plus their explicitly defined nested structures</td>
+</tr>
+</tbody>
+</table>
+<p>Objects and groups may additionally have one optional <code>simulation</code> block. It is
+separate from parameter chapters; see <a href="#optional-engine-specific-simulation-sections">Simulation sections</a>.</p>
+<p>A parameter belongs to its <strong>nearest model owner</strong>, not every ancestor. A group
+contains its own placement parameters and separately its members' parameters.
+Never search <code>.//param</code> to obtain a group's own parameters. Likewise, do not
+flatten a group's members into top-level objects when saving an edited file.</p>
+<p>The current reader also accepts owner-local direct <code>param</code> children and
+unambiguous flat/chaptered mixtures. New writers should use the chapters above.
+A parameter ID in two different chapters, or both flat and chaptered, is
+ambiguous and rejected. Some old element classes emit repeated readouts within
+the same chapter: preserve unfamiliar existing nodes instead of silently
+collapsing an entire owner into a dictionary.</p>
+<h3 id="optional-engine-specific-simulation-sections">Optional engine-specific simulation sections<a class="headerlink" href="#optional-engine-specific-simulation-sections" title="Permanent link">&para;</a></h3>
+<p>An <code>object</code> (surface, source or analysis plane) or <code>group</code> may have at most one
+<strong>direct</strong> <code>simulation</code> child, alongside its parameter chapters and, for groups,
+its member owners. This is an optional RML 2.0 extension envelope, not another
+parameter chapter or model owner. Existing files need no migration; the writer
+does not invent a block for owners that have none. An explicitly empty
+<code>&lt;simulation/&gt;</code> is retained.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;object</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"mirror-uuid"</span><span class="w"> </span><span class="na">name=</span><span class="s">"M3"</span><span class="w"> </span><span class="na">type=</span><span class="s">"Toroid"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;placement&gt;</span><span class="cm">&lt;!-- Existing placement parameters --&gt;</span><span class="nt">&lt;/placement&gt;</span>
+<span class="w">  </span><span class="nt">&lt;opticalSurfaceProperties&gt;</span><span class="cm">&lt;!-- Existing physical parameters --&gt;</span><span class="nt">&lt;/opticalSurfaceProperties&gt;</span>
+<span class="w">  </span><span class="nt">&lt;simulation&gt;</span>
+<span class="w">    </span><span class="nt">&lt;engine</span><span class="w"> </span><span class="na">id=</span><span class="s">"ray"</span><span class="w"> </span><span class="na">formatVersion=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;engine</span><span class="w"> </span><span class="na">id=</span><span class="s">"https://example.org/engines/vendor"</span><span class="w"> </span><span class="na">formatVersion=</span><span class="s">"3"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;vendor:settings</span><span class="w"> </span><span class="na">xmlns:vendor=</span><span class="s">"https://example.org/model"</span>
+<span class="w">                       </span><span class="na">method=</span><span class="s">"vendor-defined"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/engine&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/simulation&gt;</span>
+<span class="nt">&lt;/object&gt;</span>
+</code></pre></div>
+<p>This schematic example demonstrates storage only. <strong>All engine sections,
+including <code>id="ray"</code>, are currently opaque.</strong> No existing parameter is moved
+into them, no engine is selected or activated, and their contents do not affect
+tracing, geometry, motion, parameter derivation or controller availability.
+Defining engine-specific parameter semantics and a backend selector is later
+work. Physical dimensions/materials/source distributions remain in their current
+chapters; numerical choices may acquire an engine contract separately.</p>
+<p>Envelope rules:</p>
+<ul>
+<li>Direct element children of <code>simulation</code> must be unqualified <code>engine</code> nodes.
+  Comments, processing instructions and whitespace between them are allowed;
+  non-whitespace character data outside an engine is rejected.</li>
+<li>Each engine requires an exact, nonempty, trimmed <code>id</code>, unique within this
+  owner. IDs are case-sensitive opaque strings; readers must not infer executable
+  names, URLs to fetch or backend availability from them.</li>
+<li><code>formatVersion</code> is required and is a positive decimal integer without leading
+  zeroes. It versions that engine's payload contract, not the RML document or an
+  installed engine binary. Because no payload is interpreted yet, unknown engine
+  IDs and future payload versions are accepted and retained, including for RAY.</li>
+<li>Extra envelope/engine attributes and the complete engine child content are
+  retained. Engines may contain their own attributes, nested structures,
+  namespaces, repeated parameter names, comments, CDATA and mixed text. RML
+  does not validate or flatten those payloads into ordinary element parameters.</li>
+<li>Duplicate simulation blocks, duplicate/missing engine IDs and malformed engine
+  version strings reject during preflight, before replacing the open model.
+  The block is supported on RML 2.0 object/group owners, not on <code>lab</code>, <code>beamline</code>,
+  <code>tracing</code> or the central <code>motion</code> block.</li>
+</ul>
+<p>Preservation means the XML data is carried through load/save, model/scan snapshots,
+component exchange and RML packages. XML formatting, attribute order and equivalent
+namespace-declaration placement are not byte-for-byte contracts. Text, comments,
+CDATA, child order and namespaced content remain data. Writers must avoid inserting
+indentation into opaque mixed content; RAY-UI uses a DOM-to-stream writer that
+does not inject spacing and formats only the surrounding core RML. In-scope namespace bindings
+are retained when detaching an owner, including prefixes used only in QName-valued
+attributes. Generic chapter annotation, geometry-readout export, native parameter
+lookup and resource inspection must never descend into <code>simulation</code>. A vendor
+<code>object</code>, <code>group</code>, <code>motion</code> or <code>param</code> is vendor data, not a RAY-UI model node.</p>
+<p>UUID-like fields inside opaque payloads are <strong>not remapped</strong> when copying or
+importing a component. File-like strings are <strong>not rebased or automatically
+packaged</strong>. A future engine adapter must define explicit identity/resource fields
+before those operations can safely interpret them. At present, only the ordinary
+known RML Motion references and declared file parameters receive such treatment.</p>
+<p>Readers such as raypyng should carry the whole <code>simulation</code> subtree along with
+its owner and keep it separate from their ordinary parameter dictionary. Adding
+this envelope does not change owner UUIDs, parameter IDs, controller/Looper
+addresses, the depth-first trace sequence, or the shared global-frame contract.</p>
+<p><code>rml_simulation_suite.json</code> exercises both SX700 orders with a nested parent,
+source/standalone/grouped owners, native ray equivalence, cold namespace-aware
+loading and the disk serializer, isolated scan preparation, atomic malformed-input
+rejection, component UUID remapping and packaged/plain resource handling.
+<code>test/scripting/run_rml_simulation_regression.py</code> additionally exercises real
+legacy/model CLI saves, RAYpy snapshots and four Looper workers (two scan points
+for each SX700 order), checking the opaque payload in every saved file. It is
+included in <code>run_group_controller_validation.py</code>; it can also be run directly:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>test/scripting/run_rml_simulation_regression.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ray-ui<span class="w"> </span>/path/to/Ray-UI<span class="w"> </span>--output-dir<span class="w"> </span>/tmp/rml-simulation-checks
+</code></pre></div>
+<h3 id="values-and-metadata">Values and metadata<a class="headerlink" href="#values-and-metadata" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"anchorPosition"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="w"> </span><span class="na">section=</span><span class="s">"group-anchor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>17<span class="nt">&lt;/y&gt;&lt;z&gt;</span>10000<span class="nt">&lt;/z&gt;</span>
+<span class="nt">&lt;/param&gt;</span>
+</code></pre></div>
+<ul>
+<li>Numbers use the decimal point <code>.</code>; scientific notation is allowed. Geometry
+  and motion numbers must be finite. Write binary64 values with enough digits
+  to round-trip, normally 17 significant digits.</li>
+<li>Vectors are nested <code>x</code>, <code>y</code>, <code>z</code> elements. The UI's <code>{x, y, z}</code> notation is
+  <strong>not</strong> the XML representation. Rotation vectors below contain Euler angles,
+  not direction cosines or an axis-angle vector.</li>
+<li><code>id</code> is the stable machine key. <code>section</code> is presentation metadata, not an
+  extra owner, namespace or XML path. For example <code>surface-offset</code> can occur
+  inside the <code>placement</code> chapter. Preserve section overrides.</li>
+<li>Enum parameter values are numeric text, not their UI labels. An enum
+  <code>comment</code> can contain a readable/translated label; it is not the stored value.</li>
+<li>Object parameters can carry <code>auto="T|F"</code>, <code>enabled="T|F"</code>, <code>comment</code> and
+  <code>autoReference</code>. Preserve these attributes. <code>enabled="F"</code> is an editor/readout
+  state; it does not mean “delete this value” or “disable this optic”. A
+  controller's own <code>enabled</code> attribute, by contrast, activates its control law.</li>
+<li><code>autoReference</code> names the partner parameter for a supported automatic
+  relation, such as <code>designGrazingIncAngle</code>; it is not an axis/controller binding.
+  When setting a parameter with an Auto option, preserve or deliberately change
+  its Auto state instead of writing a value that the next calculation replaces.</li>
+<li>Do not infer units from the UI. New group angles mostly use <code>rad</code>, but
+  <code>anchorAzimuth</code> and <code>outputAzimuth</code> use <strong><code>deg</code></strong>. Legacy element angles may
+  use <code>°</code>, and native element misalignment rotations use <strong>mrad</strong>. Motion
+  rotations always use <strong>rad</strong>, translations <strong>mm</strong>. Motion/group parsers check
+  the expected unit string; omitting it is not a request for conversion.</li>
+</ul>
+<p>Common section IDs include <code>group-anchor</code>, <code>group-orientation</code>, <code>placement</code>,
+<code>mounting-rotation</code>, <code>surface-offset</code>, <code>misalignment</code>, <code>operating-rotation</code>,
+<code>optical-angles</code>, <code>global-frame</code>, <code>actual-frame</code>, <code>output-frame</code>, <code>reference-angles</code>
+and <code>control</code>. They do not determine parameter activity or trace behavior.</p>
+<h2 id="the-group-tree">The group tree<a class="headerlink" href="#the-group-tree" title="Permanent link">&para;</a></h2>
+<h3 id="optical-groups-and-parent-assemblies">Optical groups and parent assemblies<a class="headerlink" href="#optical-groups-and-parent-assemblies" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>beamline
+  object (source)
+  group kind="assembly" reference="preceding-beam"
+    group kind="optical" reference="parent-anchor"
+      object (mirror)
+      object (grating)
+    group kind="optical" reference="parent-anchor"
+      object (another optic)
+  object (following detector)
+  motion formatVersion="1"
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Required value/meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatVersion</code></td>
+<td><code>1</code> under document version 2.0.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>optical</code> for a leaf containing objects; <code>assembly</code> for a container of groups.</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td><code>preceding-beam</code> for a root group; <code>parent-anchor</code> for a nested group.</td>
+</tr>
+<tr>
+<td><code>uuid</code>, <code>name</code></td>
+<td>Persistent group identity and user-facing name.</td>
+</tr>
+</tbody>
+</table>
+<p>Current optical groups contain objects, not child groups. Assemblies contain
+child groups, not direct objects. Assemblies may themselves be nested. Empty
+optical groups can be retained; the group's anchor does not belong to a special
+“master” member and survives deletion of its last member. Parentage is encoded
+by XML nesting, not a second <code>parentUuid</code> attribute or membership list.</p>
+<p>Current manual optical membership supports <code>Plane Mirror</code>, <code>Plane Grating</code>,
+<code>Spherical Grating</code>, <code>Toroidal Grating</code>, <code>Sphere</code>, <code>Toroid</code>, <code>Cylinder</code>, <code>Cone</code>,
+<code>Elliptical Toroid</code>, <code>Ellipsoid</code>, <code>Hyperboloid</code>, <code>Paraboloid</code>, <code>Crystal</code>,
+<code>Cylindrical Crystal</code>, <code>Slit</code>, <code>Aperture</code>, <code>Foil</code>, <code>Zoneplate</code>,
+<code>Reflection Zoneplate</code>, <code>Experts Optics</code>, <code>Monocapillary</code> and ordinary <code>ImagePlane</code>.
+Cylindrical Crystal includes open patches and the 360-degree shell; the latter
+uses its axial design reference and native radial diffraction. Sources stay
+outside optical groups. These are stored type strings, which may differ from UI captions.
+For example the Ellipsoid/Hyperboloid/Paraboloid subtypes retain their base <code>type</code>
+and use <code>figureRotation</code> (0 rotational, 1 planar, 2 full); grouping does not rename
+them. A standalone object remains a standalone XML object: do not automatically
+wrap it in a one-member group as a supposed format upgrade.</p>
+<p>All object members of an optical group occupy a contiguous part of the trace
+sequence. A descendant group's placement is relative to the parent assembly's
+nominal operated frame, including commanded parent motion. Physical parent
+misalignment is propagated separately. It is not relative to the preceding
+sibling's last optical hit.</p>
+<h3 id="group-placement-fields">Group placement fields<a class="headerlink" href="#group-placement-fields" title="Permanent link">&para;</a></h3>
+<p>All fields below are direct <code>param</code> children of the group's <code>placement</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Shape / unit</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anchorPosition</code></td>
+<td>Vector / mm</td>
+<td>Yes</td>
+<td>Root: relative to the preceding outgoing beam frame. Nested: parent-local placement. <code>z</code> is the group's distance to preceding reference for a root group.</td>
+</tr>
+<tr>
+<td><code>anchorAzimuth</code></td>
+<td>Scalar / deg</td>
+<td>Yes</td>
+<td>Group placement rotation about reference z.</td>
+</tr>
+<tr>
+<td><code>anchorAlpha</code></td>
+<td>Scalar / rad</td>
+<td>Yes</td>
+<td>Group x tilt, with the <strong>minus sign</strong> in the placement matrix below.</td>
+</tr>
+<tr>
+<td><code>anchorTiltY</code></td>
+<td>Scalar / rad</td>
+<td>Yes</td>
+<td>Additional placement rotation about y; write zero when unused.</td>
+</tr>
+<tr>
+<td><code>outputBeta</code></td>
+<td>Scalar / rad</td>
+<td>Yes</td>
+<td>Prescribed output-frame rotation relative to group axes.</td>
+</tr>
+<tr>
+<td><code>outputAzimuth</code></td>
+<td>Scalar / deg</td>
+<td>No</td>
+<td>Output azimuth to undo; if absent, uses <code>anchorAzimuth</code>.</td>
+</tr>
+<tr>
+<td><code>misalignmentEnabled</code></td>
+<td>Scalar / no unit</td>
+<td>As a set</td>
+<td><code>0</code> or <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>misalignmentTranslation</code></td>
+<td>Vector / mm</td>
+<td>As a set</td>
+<td>Physical error in the group's incoming/reference basis.</td>
+</tr>
+<tr>
+<td><code>misalignmentRotation</code></td>
+<td>Vector / rad</td>
+<td>As a set</td>
+<td>Physical error rotation around the displaced anchor.</td>
+</tr>
+</tbody>
+</table>
+<p>Omit all three misalignment parameters for no configured error, or write all
+three. Zero/disabled values can be retained for later editing. Do not confuse
+<code>misalignmentEnabled=1</code> with the legacy <strong>element</strong> enum <code>alignmentError</code>, where
+<code>0</code> means Yes and <code>1</code> means No.</p>
+<h3 id="matrices-and-fixed-output-reference">Matrices and fixed output reference<a class="headerlink" href="#matrices-and-fixed-output-reference" title="Permanent link">&para;</a></h3>
+<p>Use column vectors and right-handed homogeneous transforms. <code>T(v)</code> translates;
+<code>Rx/Ry/Rz</code> use positive right-handed angles. Matrix products act on a point from
+right to left. Define <code>B</code> as the root's incoming beam frame, or the appropriate
+nominal operated parent frame for a nested group. Then:</p>
+<div class="highlight"><pre><span></span><code>A = B * T(anchorPosition)
+      * Rz(anchorAzimuth in radians) * Ry(anchorTiltY) * Rx(-anchorAlpha)
+
+E = A * Rx(outputBeta) * Rz(-outputAzimuth in radians)
+</code></pre></div>
+<p>For an <strong>optical</strong> group, <code>E</code> is the prescribed outgoing beam frame, with its
+origin at the nominal group anchor. It is independent of the member hit points,
+member drive positions and that group's own physical misalignment. Commanded
+ancestor motion can change the nominal anchor of a nested group. The actual
+outgoing chief ray can have a displacement/direction error relative to <code>E</code>.
+The following element is placed from this prescribed frame, not the last hit.</p>
+<p>With zero <code>anchorTiltY</code>, equal alpha and beta and the default output azimuth,
+the outgoing orientation equals the incoming orientation. With azimuth zero,
+alpha=beta=0 therefore means straight ahead, not backwards.</p>
+<p>An <strong>assembly</strong> is a mechanical container: it exposes the natural reference at
+its descendant sequence boundary, not a new independently imposed optical exit.
+Its placement fields are still serialized uniformly; do not model each assembly
+as an extra reflector or detector. Neither kind changes the ordered trace into
+a geometric search for the next surface.</p>
+<p>Group misalignment changes the actual mechanics after nominal controller
+calculation; controllers keep their nominal operating settings. The local error
+rotation is <code>Rz(error.z) * Ry(error.y) * Rx(error.x)</code>, expressed about the displaced
+anchor in the reference basis. Do not fold it into <code>anchorPosition</code>/orientation
+or recompute <code>outputBeta</code> from an error-affected ray.</p>
+<h2 id="member-mounting-versus-motion">Member mounting versus motion<a class="headerlink" href="#member-mounting-versus-motion" title="Permanent link">&para;</a></h2>
+<p>A grouped object's <code>placement</code> contains these additional required fields:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Shape / unit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupAxisPosition</code></td>
+<td>Vector / mm</td>
+<td>Mechanical pivot placement relative to its immediate group.</td>
+</tr>
+<tr>
+<td><code>groupAxisRotation</code></td>
+<td>Vector / rad</td>
+<td>Static Euler angles; <code>R = Rz(z) * Ry(y) * Rx(x)</code>.</td>
+</tr>
+<tr>
+<td><code>groupPlacementOrder</code></td>
+<td>Text</td>
+<td>Exactly <code>translation-rotation</code> or <code>rotation-translation</code>.</td>
+</tr>
+<tr>
+<td><code>groupSurfaceOffset</code></td>
+<td>Vector / mm</td>
+<td>Pivot-to-surface-origin vector, after motion.</td>
+</tr>
+<tr>
+<td><code>groupSurfaceRotation</code></td>
+<td>Vector / rad</td>
+<td>Fixed surface rotation about the displaced surface origin.</td>
+</tr>
+</tbody>
+</table>
+<p>Legacy positioning parameters such as <code>distancePreceding</code>, <code>azimuthalAngle</code> and
+<code>grazingIncAngle</code> may still be serialized on that object. They do <strong>not</strong> replace
+its group mounting or its motion coordinate. Keep them for round-trip and
+standalone compatibility; changing them is not how to move a grouped member.
+Optical properties such as radii, material, lattice spacing and grating VLS
+coefficients still belong to that object's optical properties.</p>
+<p>Ignoring physical misalignment for this equation:</p>
+<div class="highlight"><pre><span></span><code>P = T(groupAxisPosition) * R          for translation-rotation
+P = R * T(groupAxisPosition)          for rotation-translation
+S = T(groupSurfaceOffset) * Rz(surface.z) * Ry(surface.y) * Rx(surface.x)
+worldSurface = A * J_group * P * J_member * S
+</code></pre></div>
+<p><code>J_group</code> and <code>J_member</code> are the motion chains described below. An implicit
+member pitch is <code>Rx(q)</code>; positive operating pitch does <strong>not</strong> have the group's
+special <code>-anchorAlpha</code> sign. In <code>translation-rotation</code>, the pivot remains at the
+entered group-local position. In <code>rotation-translation</code>, its translation is
+expressed along the rotated axes. A surface offset follows the moving mounting
+frame, so an optic mounted away from its rotation axis really moves when driven.
+<code>groupSurfaceRotation</code> does not rotate the pivot-to-surface translation itself.</p>
+<h3 id="derived-global-frames-are-readouts">Derived global frames are readouts<a class="headerlink" href="#derived-global-frames-are-readouts" title="Permanent link">&para;</a></h3>
+<p>RAY-UI writes freshly derived vectors at full precision. They are useful for
+inspection/export but are not the authority from which to rebuild group placement.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter family</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group <code>worldPosition</code>, <code>worldXdirection/Ydirection/Zdirection</code></td>
+<td>Nominal group anchor and basis.</td>
+</tr>
+<tr>
+<td>Group <code>worldMechanicalPosition</code>, <code>worldMechanicalXdirection/Ydirection/Zdirection</code></td>
+<td>Actual mechanical group frame, including operating motion/errors.</td>
+</tr>
+<tr>
+<td>Object <code>worldPosition</code>, <code>worldXdirection/Ydirection/Zdirection</code></td>
+<td>Resolved physical element frame.</td>
+</tr>
+<tr>
+<td><code>worldBeamPosition</code>, <code>worldBeamXdirection/Ydirection/Zdirection</code></td>
+<td>Resolved outgoing reference frame; prescribed for optical groups.</td>
+</tr>
+<tr>
+<td>Object <code>alpha1</code>, <code>beta1</code> / rad</td>
+<td>Derived reference incidence/exit angles, where available.</td>
+</tr>
+</tbody>
+</table>
+<p>Each position/direction is a nested <code>x/y/z</code> vector. Basis vectors are matrix
+<strong>columns</strong> (the local unit axes expressed globally); do not read them as Euler
+angles. Unavailable readouts can be absent, for example when the reference beam
+is parallel to a member. Groups have no single optical surface/angle pair.
+Static placement and a prescribed group output can still be defined in such a
+state. Readers must not make all derived fields mandatory or retain stale values
+as new input after a mounting edit.</p>
+<h2 id="the-central-motion-block">The central motion block<a class="headerlink" href="#the-central-motion-block" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>motion
+  groupAxisReference   presentation alias -&gt; existing owner/axis
+  axisDefinition       an owner's actual joint geometry
+  axis                 a stored commanded coordinate
+  controller           a law with explicit axis/parameter bindings
+</code></pre></div>
+<p>These are four different records, not four representations of the same motor.
+Objects/groups do not contain duplicate motion definitions. A standalone surface
+can have motion without belonging to a group.</p>
+<h3 id="stable-axis-addresses">Stable axis addresses<a class="headerlink" href="#stable-axis-addresses" title="Permanent link">&para;</a></h3>
+<p>An axis identity is the tuple <strong><code>(ownerKind, ownerUuid, axis ID)</code></strong>. Owner kind is
+<code>element</code> or <code>group</code>. The axis ID is the <code>id</code> on <code>axisDefinition</code>, <code>name</code> on <code>axis</code>,
+and <code>axis</code> on a binding/reference. The strings are case-sensitive. An axis label
+is editable and is never the identifier.</p>
+<p>Most eligible elements have the implicit legacy <code>pitch</code> rotation about local x,
+at the origin. It need not have an explicit <code>axisDefinition</code>. Groups have no
+implicit pitch, and the ID <code>pitch</code> is reserved for an element axis (it cannot
+be used for a group-owned joint). New element mechanical chains must retain <code>pitch</code>; if represented
+explicitly, it must remain a rotation about <code>{1,0,0}</code> at pivot <code>{0,0,0}</code>.</p>
+<p><strong>Every member of an optical group needs an explicit <code>axis name="pitch"</code> state</strong>,
+including a passive ImagePlane member. Every explicit axis definition also needs
+its corresponding state. Do not omit zero states as an XML size optimization.
+The stored state is a command/default, not necessarily the effective value of an
+axis currently owned by an enabled controller.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"pitch"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"value"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0.001<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"angleDefinition"</span><span class="nt">&gt;</span>-1<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/axis&gt;</span>
+</code></pre></div>
+<p>For <code>pitch</code>, <code>angleDefinition</code> is required: <code>-1</code> inherits the display convention,
+<code>0</code> means to normal, <code>1</code> means to surface/grazing. It changes display only, not the
+sign, unit or mechanics of <code>value</code>. Other axes do not require this parameter.</p>
+<h3 id="axis-geometry-and-order">Axis geometry and order<a class="headerlink" href="#axis-geometry-and-order" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;axisDefinition</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"z-slide"</span>
+<span class="w">                </span><span class="na">label=</span><span class="s">"Longitudinal slide"</span><span class="w"> </span><span class="na">kind=</span><span class="s">"translation"</span><span class="w"> </span><span class="na">limited=</span><span class="s">"T"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"direction"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>1<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"pivot"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"minimum"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>-20<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"maximum"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>20<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/axisDefinition&gt;</span>
+<span class="nt">&lt;axis</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"z-slide"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"value"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>2<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/axis&gt;</span>
+</code></pre></div>
+<p><code>kind</code> is <code>rotation</code> or <code>translation</code>; <code>limited</code> must be <code>T</code> or <code>F</code>. Direction is
+a finite unit vector with no unit attribute; pivot is a finite mm vector. A
+limited axis requires finite <code>minimum &lt;= maximum</code>, in rad or mm respectively.
+Axis IDs match <code>[A-Za-z0-9_-]+</code>, unique per owner; labels must be nonempty.</p>
+<p><code>minimum</code> and <code>maximum</code> are the axis's <strong>mechanical travel range</strong>: the
+positions of its limit switches or end stops, expressed in the axis coordinate
+of <code>value</code>. They are design data of the mechanism, not the operational software
+limits of a control system, which are usually narrower and change during
+commissioning. RAY-UI rejects axis positions, controller and formula outputs
+and calibration points outside this range. <code>limited="F"</code> means no mechanical
+range is recorded, not that the axis is unbounded in reality. An axis without
+an explicit <code>axisDefinition</code>, such as an implicit <code>pitch</code>, has no recorded range.
+The state of a limit switch is runtime data and is not stored in RML.</p>
+<p>The <strong>order of <code>axisDefinition</code> records for one owner is mechanical order</strong>.
+Each direction/pivot is expressed in the frame after preceding joints. For a
+rotation its joint transform is <code>T(pivot) * R(direction,q) * T(-pivot)</code>; for a
+translation it is <code>T(q*direction)</code>. The chain is <code>J1 * J2 * ...</code> in stored order.
+Do not sort or reorder definitions while formatting a file. If adding a first
+extra mechanical joint to an element, also write its explicit <code>pitch</code> definition
+in the intended order, even though a lone pitch could previously be implicit.</p>
+<p>A group-owned joint uses <code>ownerKind="group"</code> with the group's UUID. It moves the
+common mechanical mounting; this does not create an alias to an element joint.</p>
+<h3 id="native-misalignment-axes">Native misalignment axes<a class="headerlink" href="#native-misalignment-axes" title="Permanent link">&para;</a></h3>
+<p>An axis can instead bind a native element error coordinate, for example:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;axisDefinition</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"alignment-yaw"</span>
+<span class="w">                </span><span class="na">label=</span><span class="s">"Alignment yaw"</span><span class="w"> </span><span class="na">kind=</span><span class="s">"rotation"</span><span class="w"> </span><span class="na">limited=</span><span class="s">"F"</span>
+<span class="w">                </span><span class="na">alignmentParameter=</span><span class="s">"rotationYerror"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"direction"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>1<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"pivot"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="nt">&lt;/axisDefinition&gt;</span>
+<span class="nt">&lt;axis</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"alignment-yaw"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"value"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0.0001<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/axis&gt;</span>
+</code></pre></div>
+<p>Allowed <code>alignmentParameter</code> values are <code>rotationXerror</code>, <code>rotationYerror</code>,
+<code>rotationZerror</code>, <code>translationXerror</code>, <code>translationYerror</code>, <code>translationZerror</code>.
+Such a joint keeps the corresponding native direction, origin and transformation
+stage. It is <strong>not</strong> multiplied into the ordinary mounting chain above. It is
+not a group axis and cannot use the reserved <code>pitch</code> ID.</p>
+<p>The motor coordinate and residual error are independent. In the example the
+motor contributes 0.1 mrad to the native yaw, plus any enabled residual
+<code>rotationYerror</code> stored on the element. Do not copy the motor value into that
+parameter as well, or apply both an extra joint and the native error transform.</p>
+<h3 id="group-axis-references-and-aliases">Group axis references and aliases<a class="headerlink" href="#group-axis-references-and-aliases" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;groupAxisReference</span><span class="w"> </span><span class="na">groupUuid=</span><span class="s">"group-1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"mirror-pitch"</span>
+<span class="w">                    </span><span class="na">label=</span><span class="s">"Mirror pitch"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span>
+<span class="w">                    </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+</code></pre></div>
+<p><code>groupUuid</code> is the group <strong>showing</strong> the coordinate; <code>ownerUuid</code> is the actual
+owner of that coordinate. The latter can be the group itself or an element/group
+in a descendant subtree. The same physical axis can be exposed at different
+ancestor levels. It is still a single motor, with one state and one writer.</p>
+<p>Reference IDs are stable and globally unique in the motion reference set.
+<code>label</code> is an optional group alias; an empty label keeps the original axis name
+and owner in the UI. Within one group, targets must not be duplicated and
+nonempty aliases must be distinct. A controller binds the original owner/axis,
+<strong>not</strong> the <code>groupAxisReference</code> ID. Renaming/removing an alias does not itself
+rename/remove the axis or its controller. An explicitly empty reference list is
+valid; a new reader must not regenerate SX700 aliases merely because none exist.</p>
+<h2 id="controllers">Controllers<a class="headerlink" href="#controllers" title="Permanent link">&para;</a></h2>
+<p>A controller is a beamline-level entity with <code>uuid</code>, <code>name</code>, <code>type</code> and required
+<code>enabled="T|F"</code>. Bindings point to stable axes, independently of their physical
+container. The target must exist and be compatible with the law.</p>
+<p>At most one enabled controller can write an axis. Inputs may depend on other
+controllers, but cycles and unresolved references are rejected. File order is
+not evaluation order: build and validate the dependency graph before evaluating
+controllers. Retain disabled controller configurations when round-tripping.
+An optical reference group currently accepts at most one PGM controller record,
+even if disabled; switch its mode by updating that controller rather than
+creating a separate record for every mode.</p>
+<h3 id="linear-energy-and-axis-followers">Linear energy and axis followers<a class="headerlink" href="#linear-energy-and-axis-followers" title="Permanent link">&para;</a></h3>
+<p>This fragment drives <code>mirror-1/pitch</code> from the source energy:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;controller</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"follow-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"M1 energy pitch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"energy-follow-v1"</span><span class="w"> </span><span class="na">enabled=</span><span class="s">"T"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;energyInput</span><span class="w"> </span><span class="na">kind=</span><span class="s">"source"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"target"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"energyOrigin"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">&gt;</span>100<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"scale"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad/eV"</span><span class="nt">&gt;</span>0.000001<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"offset"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/controller&gt;</span>
+</code></pre></div>
+<p>The law is <code>q = offset + scale * (E - energyOrigin)</code>. A translation target uses
+<code>mm/eV</code> and <code>mm</code> instead. To consume an SX700 controller's effective reference
+energy, use <code>&lt;energyInput kind="controller" controllerUuid="sx700-1"/&gt;</code>.
+The UUID must identify a suitable PGM/SX700 controller, not an arbitrary producer.</p>
+<p><code>axis-follow-v1</code> and the retained <code>pitch-follow-v1</code> use two <code>binding</code> children,
+roles <code>source</code> and <code>target</code>, a dimensionless <code>scale</code> param, and an <code>offset</code> in
+the target's native unit: <code>q_target = scale*q_source + offset</code>. Their values use
+native units, even if the UI displays degrees. They can span different groups.</p>
+<h3 id="sx700-controllers-and-optical-targets">SX700 controllers and optical targets<a class="headerlink" href="#sx700-controllers-and-optical-targets" title="Permanent link">&para;</a></h3>
+<p>The group stores the mounting; the controller stores the operating mode and
+targets. This is a fragment for an already geometrically configured optical group
+<code>mono-1</code> containing elements <code>premirror-1</code> and <code>grating-1</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;controller</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"sx700-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"SX700"</span><span class="w"> </span><span class="na">type=</span><span class="s">"pgm-cff-v1"</span><span class="w"> </span><span class="na">enabled=</span><span class="s">"T"</span>
+<span class="w">            </span><span class="na">referenceGroupUuid=</span><span class="s">"mono-1"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"mirror"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"premirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"grating"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"grating-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"cff"</span><span class="nt">&gt;</span>2.25<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"referenceEnergy"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"diffractionOrder"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/controller&gt;</span>
+</code></pre></div>
+<p><code>referenceGroupUuid</code> selects the optical mounting/output reference; it does not
+make the controller a child of that group. The two bindings retain the actual
+element identities. Their sequence order is determined by the group's objects,
+so reversed SX700 order uses the same role names. These roles currently require
+a Plane Mirror and a supported plane/spherical/toroidal grating with compatible
+in-plane mounting. Generic group membership alone does not grant an SX700 role.</p>
+<p>When enabled, the controller's <code>diffractionOrder</code> governs the driven grating.
+The element can still contain its legacy <code>orderDiffraction</code> parameter; it is
+not an independent active scan target while the controller owns that role.</p>
+<p>The <code>pgm-</code> machine names are intentionally retained although the UI says SX700.
+Do not invent new controller type strings from translated/display names.</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Optical target params (radians unless dimensionless)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pgm-cff-v1</code></td>
+<td><code>cff</code> (dimensionless)</td>
+</tr>
+<tr>
+<td><code>pgm-fixed-deviation-v1</code></td>
+<td><code>deviationAngle</code></td>
+</tr>
+<tr>
+<td><code>pgm-fixed-incidence-v1</code></td>
+<td><code>incidenceAngle</code></td>
+</tr>
+<tr>
+<td><code>pgm-on-blaze-v1</code></td>
+<td>None; uses the grating's blaze angle</td>
+</tr>
+<tr>
+<td><code>pgm-multilayer-optimized-v1</code></td>
+<td><code>optimizationWindow</code>, <code>optimizationTolerance</code>; uses the grating profile/material</td>
+</tr>
+<tr>
+<td><code>pgm-free-alpha-beta-v1</code></td>
+<td><code>incidenceAngle</code>, <code>diffractionAngle</code></td>
+</tr>
+<tr>
+<td><code>pgm-free-beta-deviation-v1</code></td>
+<td><code>diffractionAngle</code>, <code>deviationAngle</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every mode writes integer <code>diffractionOrder</code>. Coupled cff and energy-inference
+modes require a nonzero order; physical mode validation still applies to other
+targets, including degenerate zero-order configurations. Non-free modes require
+<code>referenceEnergy</code> in eV: zero follows the source, positive fixes the controller's
+reference energy. Free-angle modes instead require <code>sourceFollowsAngles</code> as
+unitless 0/1; photon energy is derived from the angular condition. Inspect the
+runtime API for availability and input ownership before scanning a mode.</p>
+<p>Stored SX700 angles use <strong>normal incidence alpha</strong>, <strong>signed normal diffraction
+beta</strong>, and <strong>2theta = alphaNormal - betaNormal</strong>. This does not change when the
+UI switches to grazing angles. With grazing beta <code>bg</code>, signed normal beta is
+<code>bg - pi/2</code>. The group's <code>outputBeta</code> is a different quantity: it specifies the
+outgoing <em>coordinate frame</em>, not this optical controller target.</p>
+<p>Do not put <code>motionModel</code>, <code>mirrorUuid</code>, <code>gratingUuid</code>, <code>cff</code> or <code>referenceEnergy</code>
+back on the group. Do not store <code>groupOperatingPitch</code>/<code>groupAngleDefinition</code> on
+members. Those are historical group formats, not the separated RML 2.0 model.</p>
+<h3 id="example-an-sx700-followed-by-an-external-m3-motor">Example: an SX700 followed by an external M3 motor<a class="headerlink" href="#example-an-sx700-followed-by-an-external-m3-motor" title="Permanent link">&para;</a></h3>
+<p>Suppose <code>m3-1</code> is an existing standalone Toroid after <code>mono-1</code>. Keep that object
+outside the group and retain its placement/optical parameters. Its following
+motor can consume <code>sx700-1</code>'s energy through the same central motion block:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"m3-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"pitch"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"value"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"angleDefinition"</span><span class="nt">&gt;</span>-1<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/axis&gt;</span>
+<span class="nt">&lt;controller</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"m3-follow-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"M3 energy pitch"</span><span class="w"> </span><span class="na">type=</span><span class="s">"energy-follow-v1"</span><span class="w"> </span><span class="na">enabled=</span><span class="s">"T"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;energyInput</span><span class="w"> </span><span class="na">kind=</span><span class="s">"controller"</span><span class="w"> </span><span class="na">controllerUuid=</span><span class="s">"sx700-1"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"target"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"m3-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"energyOrigin"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">&gt;</span>100<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"scale"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad/eV"</span><span class="nt">&gt;</span>0.000001<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"offset"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/controller&gt;</span>
+</code></pre></div>
+<p>This applies <code>q_M3 = 0.000001 * (E_SX700 - 100)</code> in radians. A source scan affects
+M3 through the SX700 controller when its <code>referenceEnergy=0</code>; with a fixed
+positive reference energy, M3 follows that reference instead. The direct-source
+alternative is <code>energyInput kind="source"</code>. Keep only one state per M3 axis and
+one enabled writer; replace or disable an existing M3 follower rather than
+appending a conflicting active controller. No group alias is required to bind
+this external motor. Its table/formula equivalents use the same original owner.</p>
+<h3 id="formula-controllers-with-multiple-inputsoutputs">Formula controllers with multiple inputs/outputs<a class="headerlink" href="#formula-controllers-with-multiple-inputsoutputs" title="Permanent link">&para;</a></h3>
+<p>The current explicit variable form avoids an implicit special input binding:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;controller</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"formula-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"Energy and placement law"</span><span class="w"> </span><span class="na">type=</span><span class="s">"formula-v1"</span><span class="w"> </span><span class="na">enabled=</span><span class="s">"T"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"target"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;formula</span><span class="w"> </span><span class="na">syntax=</span><span class="s">"python-math-v1"</span><span class="w"> </span><span class="na">template=</span><span class="s">"custom"</span><span class="w"> </span><span class="na">inputName=</span><span class="s">"E"</span><span class="w"> </span><span class="na">inputsFormat=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;expression&gt;</span>q0<span class="w"> </span>+<span class="w"> </span>k<span class="w"> </span>*<span class="w"> </span>(E<span class="w"> </span>-<span class="w"> </span>E0)<span class="w"> </span>+<span class="w"> </span>h<span class="w"> </span>*<span class="w"> </span>(pZ<span class="w"> </span>-<span class="w"> </span>pZ0)<span class="nt">&lt;/expression&gt;</span>
+<span class="w">    </span><span class="nt">&lt;variable</span><span class="w"> </span><span class="na">name=</span><span class="s">"E"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"source-1"</span><span class="w"> </span><span class="na">parameterId=</span><span class="s">"photonEnergy"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;variable</span><span class="w"> </span><span class="na">name=</span><span class="s">"pZ"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"group"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"group-1"</span><span class="w"> </span><span class="na">parameterId=</span><span class="s">"anchorPosition.z"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;constant</span><span class="w"> </span><span class="na">name=</span><span class="s">"pZ0"</span><span class="w"> </span><span class="na">value=</span><span class="s">"1000"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;constant</span><span class="w"> </span><span class="na">name=</span><span class="s">"h"</span><span class="w"> </span><span class="na">value=</span><span class="s">"0.000001"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad/mm"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;constant</span><span class="w"> </span><span class="na">name=</span><span class="s">"E0"</span><span class="w"> </span><span class="na">value=</span><span class="s">"100"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;constant</span><span class="w"> </span><span class="na">name=</span><span class="s">"q0"</span><span class="w"> </span><span class="na">value=</span><span class="s">"0"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;constant</span><span class="w"> </span><span class="na">name=</span><span class="s">"k"</span><span class="w"> </span><span class="na">value=</span><span class="s">"0.000001"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad/eV"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/formula&gt;</span>
+<span class="nt">&lt;/controller&gt;</span>
+</code></pre></div>
+<p>A <code>variable</code> references an element, group or controller parameter using
+<code>ownerKind</code>, <code>ownerUuid</code>, <code>parameterId</code>. Its unit comes from the parameter
+descriptor; do not add <code>unit</code> or <code>value</code> to a linked variable. A fixed <code>constant</code>
+has <code>name</code>, numeric <code>value</code> and a required <code>unit</code> attribute (empty for dimensionless).
+Names are expression variables, not XML object names. Expressions use the
+implemented Python-compatible scalar mathematics subset, not arbitrary Python.
+Valid template IDs are <code>linear</code>, <code>quadratic</code>, <code>cubic</code> and <code>custom</code>; the expression
+is still explicitly stored. The template is editor metadata for the chosen law,
+not an instruction to regenerate and discard a saved expression.</p>
+<p>For synchronized additional axes, set <code>outputsFormat="1"</code> on <code>formula</code> and add:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;output</span><span class="w"> </span><span class="na">id=</span><span class="s">"slide-output"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"z-slide"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;expression&gt;</span>z0<span class="w"> </span>+<span class="w"> </span>kz<span class="w"> </span>*<span class="w"> </span>(E<span class="w"> </span>-<span class="w"> </span>E0)<span class="nt">&lt;/expression&gt;</span>
+<span class="nt">&lt;/output&gt;</span>
+</code></pre></div>
+<p>This <code>output</code> is inside <code>formula</code>, alongside its primary <code>expression</code> and
+variables. Also declare <code>z0</code> in mm and <code>kz</code> in mm/eV. The primary output has the
+implicit ID <code>primary</code> and the controller's target binding; additional IDs must
+be stable, unique and different from <code>primary</code>. Expressions must be compatible
+with their respective target units. A controller parameter input can address a
+source energy, another controller's target, a group placement component or an
+axis coordinate using the common parameter addresses below.</p>
+<p>The reader also accepts saved single-input formula forms with <code>energyInput</code> or
+a <code>source</code> axis binding and no <code>inputsFormat</code>. Preserve such a form unless doing
+an explicit conversion; do not mix it with the explicit variables form.</p>
+<h3 id="tables-and-synchronized-columns">Tables and synchronized columns<a class="headerlink" href="#tables-and-synchronized-columns" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;controller</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"table-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"Energy calibration"</span><span class="w"> </span><span class="na">type=</span><span class="s">"energy-table-v1"</span><span class="w"> </span><span class="na">enabled=</span><span class="s">"T"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;energyInput</span><span class="w"> </span><span class="na">kind=</span><span class="s">"source"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;binding</span><span class="w"> </span><span class="na">role=</span><span class="s">"target"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;calibration</span><span class="w"> </span><span class="na">interpolation=</span><span class="s">"linear"</span><span class="w"> </span><span class="na">outOfRange=</span><span class="s">"error"</span><span class="w"> </span><span class="na">energyUnit=</span><span class="s">"eV"</span><span class="w"> </span><span class="na">positionUnit=</span><span class="s">"rad"</span>
+<span class="w">               </span><span class="na">outputsFormat=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">id=</span><span class="s">"p100"</span><span class="w"> </span><span class="na">energy=</span><span class="s">"100"</span><span class="w"> </span><span class="na">position=</span><span class="s">"0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">id=</span><span class="s">"p200"</span><span class="w"> </span><span class="na">energy=</span><span class="s">"200"</span><span class="w"> </span><span class="na">position=</span><span class="s">"0.0001"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">id=</span><span class="s">"slide-output"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"z-slide"</span>
+<span class="w">            </span><span class="na">positionUnit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">pointId=</span><span class="s">"p100"</span><span class="w"> </span><span class="na">value=</span><span class="s">"0"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">pointId=</span><span class="s">"p200"</span><span class="w"> </span><span class="na">value=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/output&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/calibration&gt;</span>
+<span class="nt">&lt;/controller&gt;</span>
+</code></pre></div>
+<p>The primary column uses the target binding; additional columns use their own
+output IDs and original owner/axis targets. All share the primary input grid.
+<code>point.id</code> is a persistent row identity; <code>position.pointId</code> joins additional
+columns to it. Do not interpret these IDs as physical point names or use row
+indices in their place. Preserve IDs when editing/reordering and update all
+columns when adding/removing rows. Each additional column needs every point once.</p>
+<p>Point/output IDs use letters, digits, underscore or dash. Table output IDs must
+also avoid reserved <code>primary</code>, <code>energy</code> and <code>position</code>.
+The grid must be finite and strictly increasing, with at least two points.
+Energy-valued grids require positive input values.
+Interpolation is linear; out-of-range evaluation is an error, not extrapolation.
+Positions use each target's rad/mm unit. Optional <code>outputsFormat="1"</code> is required
+when extra outputs exist and must not be emitted with an empty extra-output list.</p>
+<p><code>parameter-table-v1</code> replaces <code>energyInput</code> with exactly one linked parameter:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;parameterInput</span><span class="w"> </span><span class="na">formatVersion=</span><span class="s">"1"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"source-1"</span>
+<span class="w">                </span><span class="na">parameterId=</span><span class="s">"photonEnergy"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">/&gt;</span>
+</code></pre></div>
+<p>In that controller's <code>calibration</code>, replace <code>energyUnit</code> by <code>inputUnit</code>; on every
+primary <code>point</code>, replace <code>energy</code> by <code>input</code>. The calibration <code>inputUnit</code> must equal <code>parameterInput/@unit</code>. That unit must
+be compatible with the bound parameter; grid values are expressed in that
+declared unit, which need not be the parameter's native unit. Do not write both energy and parameter input
+representations. Extra-output <code>position</code> records stay unchanged.</p>
+<h2 id="complete-loadable-example">Complete loadable example<a class="headerlink" href="#complete-loadable-example" title="Permanent link">&para;</a></h2>
+<p>This example has one grouped Plane Mirror, a passive downstream screen and a
+manually commanded pitch. Its small readable identifiers are deliberate; a
+production writer would normally allocate UUIDs. Optional readouts, section
+annotations, UI drawing data and most element defaults are omitted for clarity.
+RAY-UI supplies omitted element-specific defaults; use a saved template and
+preserve all its parameters for reproducible production files.</p>
+<p>The example has been loaded, traced (eight screen rays), saved and cold-reloaded
+with the current RAY-UI executable. It uses 100% reflectivity only to make this
+format example independent of material data. It is not a realistic coating model.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="nt">&lt;lab&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>2.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;tracing&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"numberRays"</span><span class="nt">&gt;</span>8<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/tracing&gt;</span>
+<span class="w">  </span><span class="nt">&lt;beamline&gt;</span>
+<span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"source-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"Source"</span><span class="w"> </span><span class="na">type=</span><span class="s">"Point Source"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;placement/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;opticalSourceProperties&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"photonEnergy"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"eV"</span><span class="nt">&gt;</span>100<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"energySpread"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"sourceWidth"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>0.01<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"sourceHeight"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>0.01<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"horDiv"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mrad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"verDiv"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mrad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/opticalSourceProperties&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/object&gt;</span>
+<span class="w">    </span><span class="nt">&lt;group</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"group-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"Mirror stage"</span><span class="w"> </span><span class="na">formatVersion=</span><span class="s">"1"</span>
+<span class="w">           </span><span class="na">kind=</span><span class="s">"optical"</span><span class="w"> </span><span class="na">reference=</span><span class="s">"preceding-beam"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;placement&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"anchorPosition"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>1000<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"anchorAzimuth"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"deg"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"anchorAlpha"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"anchorTiltY"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"outputBeta"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>-0.3490658503988659<span class="nt">&lt;/param&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/placement&gt;</span>
+<span class="w">      </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"M1"</span><span class="w"> </span><span class="na">type=</span><span class="s">"Plane Mirror"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;placement&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"distancePreceding"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>1000<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"azimuthalAngle"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"°"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"grazingIncAngle"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"°"</span><span class="w"> </span><span class="na">auto=</span><span class="s">"F"</span><span class="nt">&gt;</span>10<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"alignmentError"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"groupAxisPosition"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"groupAxisRotation"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;&lt;x&gt;</span>-0.17453292519943295<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"groupSurfaceOffset"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"groupSurfaceRotation"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"groupPlacementOrder"</span><span class="nt">&gt;</span>translation-rotation<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/placement&gt;</span>
+<span class="w">        </span><span class="nt">&lt;opticalSurfaceProperties&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"slopeError"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"reflectivityType"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"totalWidth"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>50<span class="nt">&lt;/param&gt;</span>
+<span class="w">          </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"totalLength"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>200<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/opticalSurfaceProperties&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/object&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/group&gt;</span>
+<span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">uuid=</span><span class="s">"screen-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"Screen"</span><span class="w"> </span><span class="na">type=</span><span class="s">"ImagePlane"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;placement&gt;&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"distanceImagePlane"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;</span>200<span class="nt">&lt;/param&gt;&lt;/placement&gt;</span>
+<span class="w">      </span><span class="nt">&lt;opticalSurfaceProperties/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/object&gt;</span>
+<span class="w">    </span><span class="nt">&lt;motion</span><span class="w"> </span><span class="na">formatVersion=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupAxisReference</span><span class="w"> </span><span class="na">groupUuid=</span><span class="s">"group-1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"mirror-pitch"</span>
+<span class="w">                          </span><span class="na">label=</span><span class="s">"Mirror pitch"</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span>
+<span class="w">                          </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">axis=</span><span class="s">"pitch"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"pitch"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"value"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"rad"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">        </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"angleDefinition"</span><span class="nt">&gt;</span>-1<span class="nt">&lt;/param&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/axis&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/motion&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/beamline&gt;</span>
+<span class="nt">&lt;/lab&gt;</span>
+</code></pre></div>
+<p>To drive this example by energy, add the <code>follow-1</code> fragment inside its existing
+<code>motion</code> block. To add <code>z-slide</code>, insert an explicit <code>pitch</code> definition before
+that slide definition, followed by both states:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;axisDefinition</span><span class="w"> </span><span class="na">ownerKind=</span><span class="s">"element"</span><span class="w"> </span><span class="na">ownerUuid=</span><span class="s">"mirror-1"</span><span class="w"> </span><span class="na">id=</span><span class="s">"pitch"</span>
+<span class="w">                </span><span class="na">label=</span><span class="s">"Pitch (x)"</span><span class="w"> </span><span class="na">kind=</span><span class="s">"rotation"</span><span class="w"> </span><span class="na">limited=</span><span class="s">"F"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"direction"</span><span class="nt">&gt;&lt;x&gt;</span>1<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">id=</span><span class="s">"pivot"</span><span class="w"> </span><span class="na">unit=</span><span class="s">"mm"</span><span class="nt">&gt;&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;&lt;z&gt;</span>0<span class="nt">&lt;/z&gt;&lt;/param&gt;</span>
+<span class="nt">&lt;/axisDefinition&gt;</span>
+</code></pre></div>
+<p>The linear, formula and table examples all write the same example pitch, so use
+<strong>one</strong> of them at a time or disable the others. Additional outputs require the
+corresponding axis definitions and states; an output binding does not create one.</p>
+<p>For nesting, wrap <code>group-1</code> in an assembly. Move its 1000-mm z placement to that
+parent and set the child's <code>anchorPosition</code> to <code>{0,0,0}</code> in XML vector form;
+change only the child's <code>reference</code> to <code>parent-anchor</code>. Give the parent its own
+UUID, full group placement and <code>reference="preceding-beam"</code>. Keep all member and
+controller/axis identities. The parent can expose the same member pitch via a
+second <code>groupAxisReference</code> using <code>groupUuid</code> equal to the parent UUID. No duplicate
+member state or new motor is needed. Simply wrapping without converting the
+local placement would add another translation and change the geometry.</p>
+<p>The following transformation implements that nesting operation <strong>for this
+example</strong>. It reuses the owner-local <code>parameter</code> helper in the next section:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="n">nested</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"beamline.rml"</span><span class="p">)</span>  <span class="c1"># The complete example above, before edits.</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">nested</span><span class="o">.</span><span class="n">getroot</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"beamline"</span><span class="p">)</span>
+<span class="n">child</span> <span class="o">=</span> <span class="n">beam</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)</span>
+<span class="n">index</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">beam</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+<span class="n">parent</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">(</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">uuid</span><span class="o">=</span><span class="s2">"assembly-1"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Parent stage"</span><span class="p">,</span>
+                    <span class="n">formatVersion</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"assembly"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"preceding-beam"</span><span class="p">)</span>
+<span class="n">parent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"placement"</span><span class="p">)))</span>
+<span class="c1"># The sample has no parent rotation/misalignment/readouts to redistribute.</span>
+<span class="n">parameter</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="s2">"anchorPosition"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"z"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"0"</span>
+<span class="n">child</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"reference"</span><span class="p">,</span> <span class="s2">"parent-anchor"</span><span class="p">)</span>
+<span class="n">beam</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+<span class="n">parent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+<span class="n">beam</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
+<span class="n">ET</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">beam</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"motion"</span><span class="p">),</span> <span class="s2">"groupAxisReference"</span><span class="p">,</span>
+              <span class="n">groupUuid</span><span class="o">=</span><span class="s2">"assembly-1"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"parent-pitch"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"M1 pitch"</span><span class="p">,</span>
+              <span class="n">ownerKind</span><span class="o">=</span><span class="s2">"element"</span><span class="p">,</span> <span class="n">ownerUuid</span><span class="o">=</span><span class="s2">"mirror-1"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"pitch"</span><span class="p">)</span>
+<span class="n">nested</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"nested.rml"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>This produces source → parent assembly → optical child → M1 → screen in the
+same trace order and with the same mounting as the unwrapped example. It is not
+a general preserve-world reparent algorithm for rotated, driven or misaligned
+parents; that needs the full old/new frame composition described above.</p>
+<h2 id="adapting-a-parserwriter-such-as-raypyng">Adapting a parser/writer such as raypyng<a class="headerlink" href="#adapting-a-parserwriter-such-as-raypyng" title="Permanent link">&para;</a></h2>
+<p>The <code>world*</code> readouts are derived output, separate from the authoritative
+ownership/reference models below. Regenerate them through RAY-UI after editing
+inputs; never copy them back into editable mounting parameters.</p>
+<h3 id="keep-two-connected-models">Keep two connected models<a class="headerlink" href="#keep-two-connected-models" title="Permanent link">&para;</a></h3>
+<p>Keep document-level trace settings separately from both models below.</p>
+<ol>
+<li>An <strong>ordered ownership tree</strong> with parent relationships and owner-local
+   parameter nodes. Also expose a depth-first object list for tracing/legacy APIs.</li>
+<li>A <strong>reference graph</strong> for axis definitions, stored states, aliases, controller
+   bindings, formula inputs and table columns, indexed by stable identities.</li>
+</ol>
+<p>Moving an object between containers should not change its reference-graph key.
+Preserving its <em>world</em> geometry additionally requires recomputing its local
+mounting from the old/new parent frames. Preserving UUIDs alone does not preserve
+world placement. Avoid automatic regrouping or flattening as an incidental
+side effect of editing another parameter.
+A formula/table bound to a local placement parameter will also observe any
+changed local value after reparenting; review that input semantics explicitly
+when preserving the meaning of a controller law.</p>
+<h3 id="minimal-standard-library-traversal">Minimal standard-library traversal<a class="headerlink" href="#minimal-standard-library-traversal" title="Permanent link">&para;</a></h3>
+<p>This code reads either owner-local layout and retains the actual XML nodes so
+an edit need not rebuild and lose unfamiliar parameters or attributes:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="n">CHAPTERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"placement"</span><span class="p">,</span> <span class="s2">"opticalSurfaceProperties"</span><span class="p">,</span> <span class="s2">"opticalSourceProperties"</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="n">owner</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">owner</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"param"</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">child</span>
+        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">CHAPTERS</span><span class="p">:</span>
+            <span class="k">yield from</span> <span class="n">child</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"param"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parameter</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parameters</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">key</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected exactly one owner-local parameter: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">objects_in_trace_order</span><span class="p">(</span><span class="n">container</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">container</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"object"</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">child</span>
+        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"group"</span><span class="p">:</span>
+            <span class="k">yield from</span> <span class="n">objects_in_trace_order</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">model_owners</span><span class="p">(</span><span class="n">container</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">container</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"object"</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">}:</span>
+            <span class="k">yield</span> <span class="n">child</span>
+            <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"group"</span><span class="p">:</span>
+                <span class="k">yield from</span> <span class="n">model_owners</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+
+<span class="n">tree</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"beamline.rml"</span><span class="p">)</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">getroot</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"lab"</span> <span class="ow">or</span> <span class="n">root</span><span class="o">.</span><span class="n">findtext</span><span class="p">(</span><span class="s2">"version"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"2.0"</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"This example only handles current RML 2.0"</span><span class="p">)</span>
+<span class="n">beamline</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"beamline"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">beamline</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing beamline"</span><span class="p">)</span>
+<span class="n">owners</span> <span class="o">=</span> <span class="p">{</span><span class="n">o</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"uuid"</span><span class="p">):</span> <span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">model_owners</span><span class="p">(</span><span class="n">beamline</span><span class="p">)}</span>
+<span class="n">trace_sequence</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"uuid"</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">objects_in_trace_order</span><span class="p">(</span><span class="n">beamline</span><span class="p">)]</span>
+<span class="n">motion</span> <span class="o">=</span> <span class="n">beamline</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"motion"</span><span class="p">)</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">motion</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ownerKind"</span><span class="p">),</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ownerUuid"</span><span class="p">),</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)):</span> <span class="n">a</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">motion</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"axis"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1"># Static group placement edit: this changes mechanics, not the pitch command.</span>
+<span class="n">parameter</span><span class="p">(</span><span class="n">owners</span><span class="p">[</span><span class="s2">"group-1"</span><span class="p">],</span> <span class="s2">"anchorPosition"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"z"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"1100"</span>
+<span class="c1"># Independent manual axis command; check controller ownership before writing.</span>
+<span class="n">pitch</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[(</span><span class="s2">"element"</span><span class="p">,</span> <span class="s2">"mirror-1"</span><span class="p">,</span> <span class="s2">"pitch"</span><span class="p">)]</span>
+<span class="n">parameter</span><span class="p">(</span><span class="n">pitch</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"0.001"</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"edited.rml"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>This is a traversal/editing example, <strong>not</strong> a replacement for schema, duplicate
+identity, unit, controller ownership or dependency validation. Its exact-one
+parameter helper deliberately refuses ambiguous/repeated IDs instead of editing
+an arbitrary descendant. ElementTree also does not preserve original formatting
+or comments by default; use an XML library/configuration appropriate to the
+required round-trip fidelity.</p>
+<h3 id="runtime-addresses-are-not-literal-xml-parameter-ids">Runtime addresses are not literal XML parameter IDs<a class="headerlink" href="#runtime-addresses-are-not-literal-xml-parameter-ids" title="Permanent link">&para;</a></h3>
+<p>The CLI, RAYpy and Looper use a common triple <code>{ownerKind, ownerUuid, parameterId}</code>.
+A group/reference/axis tuple in XML is related to, but different from, that API:</p>
+<table>
+<thead>
+<tr>
+<th>Runtime owner / parameter ID</th>
+<th>XML location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group / <code>anchorPosition.z</code></td>
+<td>Group <code>placement/param[@id='anchorPosition']/z</code></td>
+</tr>
+<tr>
+<td>Element / <code>groupAxisRotation.x</code></td>
+<td>Member <code>placement/param[@id='groupAxisRotation']/x</code></td>
+</tr>
+<tr>
+<td>Element / <code>operatingPitch</code></td>
+<td><code>motion/axis[@ownerKind='element'][@ownerUuid='…'][@name='pitch']/param[@id='value']</code></td>
+</tr>
+<tr>
+<td>Element / <code>operatingAngleReference</code></td>
+<td>Same pitch axis, <code>param[@id='angleDefinition']</code></td>
+</tr>
+<tr>
+<td>Element or group / <code>axis.&lt;axis-id&gt;.value</code></td>
+<td>Matching central axis state, <code>param[@id='value']</code></td>
+</tr>
+<tr>
+<td>Controller / <code>cff</code>, <code>referenceEnergy</code>, <code>offset</code>, etc.</td>
+<td>That controller's direct <code>param</code> children</td>
+</tr>
+<tr>
+<td>Controller / <code>operatingMode</code></td>
+<td>Logical mode selection represented by controller <code>type</code> and its mode-specific fields</td>
+</tr>
+<tr>
+<td>Controller / <code>scanEnergy</code></td>
+<td>Composite runtime command; <strong>no</strong> literal saved XML field</td>
+</tr>
+</tbody>
+</table>
+<p>Controller-enabled state and mode choice have no standalone object <code>param</code>
+equivalent either. Formula variables/table parameter inputs use these runtime
+parameter IDs, not XPath expressions and not automatically <code>param/@id</code>. Discover
+supported parameters/units through the <a href="ModelCommandProtocol.html">Model API</a> when
+running RAY-UI; do not hardcode assumptions about every optical element type.</p>
+<div class="admonition note">
+<p class="admonition-title">Current development limitation: legacy global-frame API readouts</p>
+<p>In the current build (2026-12-07), an element's legacy API <code>worldPosition</code>
+readout can still contain its old standalone/cache value immediately after
+loading a nested assembly. The documentation example has reproduced an API
+readout <code>{0,0,0}</code> while the freshly saved RML correctly contains <code>{0,0,1000}</code>.
+For file-format/global-frame comparisons, request a model snapshot and read
+its freshly derived XML frame. Do not copy the cached readout into mounting
+parameters. This is a readout-path limitation, not a second RML coordinate
+convention or a reason to change <code>anchorPosition</code>.</p>
+</div>
+<p>For an energy scan, changing only a motor's stored state is ineffective while
+an enabled controller owns that motor. Change the source/controlling reference
+energy or the law's target, according to its energy binding. <code>scanEnergy</code> exists
+to coordinate that at runtime; it must not be emitted as an invented XML param.</p>
+<h3 id="compatibility-and-round-trip-checklist">Compatibility and round-trip checklist<a class="headerlink" href="#compatibility-and-round-trip-checklist" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Select a supported document family first; check group/motion and local
+  formula/table extension versions in that context. Never silently reinterpret
+  a future version as the current one.</li>
+<li>Index all owners before resolving motion references. Detect missing/duplicate
+  identities and states rather than allowing a dictionary to overwrite one.</li>
+<li>Preserve object order, parentage, static transforms and each owner's mechanical
+  joint order. Keep passive ImagePlane behavior distinct from optical reflection.</li>
+<li>Parse own parameters only; retain both source/surface chapter distinctions and
+  legacy element Auto/enum/unit metadata. Unknown existing element parameters
+  should survive an edit, even if the external program cannot evaluate them.
+  Do not invent extra parameter containers inside owners/motion; the current
+  importer rejects unknown structural children.</li>
+<li>Keep axis labels, group aliases, states and controller ownership separate.
+  Validate axis directions, limits, units, references, one active writer and
+  controller dependencies before applying a configuration.</li>
+<li>For a write/reload test, compare the ordered object UUIDs, group parents,
+  placement values, axis identities/order, reference targets, controller bindings,
+  extra-output IDs and table point-ID joins. Compare solved frames/rays using
+  RAY-UI when geometry/scan semantics matter; an XML parse alone is insufficient.</li>
+<li>Preserve optional root metadata such as <code>drawing</code> if the integration promises
+  a UI-preserving round trip. Do not treat it as another traced owner.</li>
+<li>Save a canonical file through RAY-UI and reload it without a GUI to verify
+  compatibility. A minimal file depending on element defaults is less reproducible
+  than editing a complete saved file in place.</li>
+</ul>
+<h2 id="implementation-references">Implementation references<a class="headerlink" href="#implementation-references" title="Permanent link">&para;</a></h2>
+<p>This reference follows the current writer/reader in <code>FileHandling/rmlformat.cpp</code>,
+<code>beamline.cpp</code> and <code>beamlinemotion.cpp</code>, with transform/identity rules from
+<code>ModelFunctions/spatialgeometry.cpp</code>, <code>motionaxes.cpp</code>, <code>groupaxisreferences.cpp</code>
+and <code>motionsystem.cpp</code>. Parameter chapters and <code>section</code> annotations are defined
+separately in <code>Parameters/parametersections.cpp</code>; global readouts are written by
+<code>ModelFunctions/derivedgeometryrml.cpp</code>.</p>
+<p>See the <a href="GroupControllerValidationMatrix.html">validation matrix</a> for executable
+coverage of nesting, RML replay, controller bindings and physical traces. These
+source filenames are implementation pointers, not additional files an external
+XML client must import or execute.</p>
+<h2 id="planned-selectors-routing-sources-and-storage">Planned selectors, routing, sources and storage<a class="headerlink" href="#planned-selectors-routing-sources-and-storage" title="Permanent link">&para;</a></h2>
+<p>See <a href="RmlTopologyAndConfigurationsPlan.html">Future configurations and beam routes</a>
+for the design of interchangeable gratings, exclusive beam branches, multiple
+sources/setups and an in-document component cabinet. These are not accepted
+RML 2.0 tags or current trace behavior. The plan retains the physical geometry
+contract and introduces explicit future optical routes/run configurations;
+current <code>enabled</code> parameter flags must not be used to fake that distinction.</p>
+<h2 id="independent-component-documents">Independent component documents<a class="headerlink" href="#independent-component-documents" title="Permanent link">&para;</a></h2>
+<p>RML 2.0 also supports an independent <a href="RmlComponents.html">component document</a> for
+one element or complete group. Its <code>component</code> envelope replaces <code>beamline</code> and
+owns the central motion block. The ordinary beamline loader rejects that document
+kind with an insertion instruction; use <strong>Insert component from file…</strong>. See the
+component reference for attachment frames, internal UUID remapping, external
+controller handling and the current placement-context restrictions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1845 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for RAY-UI, ray tracing for synchrotron beamlines">
+      
+      
+      
+        <link rel="canonical" href="https://hz-b.github.io/ray-installers/doc/development/RmlTopologyAndConfigurationsPlan.html">
+      
+      
+        <link rel="prev" href="RmlComponentDocumentsPlan.html">
+      
+      
+        <link rel="next" href="LooperPresetFormat.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Future configurations and beam routes - RAY-UI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plan-interchangeable-optics-beam-routes-sources-and-component-storage" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RAY-UI Documentation" class="md-header__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAY-UI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Future configurations and beam routes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RAY-UI Documentation" class="md-nav__button md-logo" aria-label="RAY-UI Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAY-UI Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hz-b/ray-installers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ParameterEditingAndGroups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters and optical groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML 2.0 file format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GeometryContract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared geometry contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlInteroperabilityPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYNED and NeXus interoperability plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML component exchange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlPackages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RML packages and linked files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RmlComponentDocumentsPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component exchange roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RmlTopologyAndConfigurationsPlan.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future configurations and beam routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decision-and-version-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision and version boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-separate-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four separate models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interchangeable-gratings-translation-stages-and-turrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interchangeable gratings: translation stages and turrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interchangeable gratings: translation stages and turrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controller-bindings-across-a-grating-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller bindings across a grating change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-mirror-unit-and-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching Mirror Unit and branches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-setups-and-several-beamlines-in-one-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources, setups and several beamlines in one document
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources, setups and several beamlines in one document">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-energy-and-sampling-need-explicit-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source energy and sampling need explicit scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-in-document-component-cabinet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An in-document component cabinet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compiling-a-sequential-trace-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiling a sequential trace program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui-workflow-and-scanapi-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UI workflow and scan/API integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-order-and-release-slices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation order and release slices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#required-validation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required validation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LooperPresetFormat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Looper preset format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelCommandProtocol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-line and Python model API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupControllerValidationMatrix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group/controller validation matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SurfaceScattering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface errors and edge diffraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="FieldPropagationInUrad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field propagation in urad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UndulatorSourceParameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Undulator Source parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RayDirectionsAndTheWignerDistribution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray generation and the Wigner distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and Schematic View
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry and Schematic View
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplateGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate carrier geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ReflectionZoneplatePatternPlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection Zoneplate zone-pattern plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PolynomialOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedPolynomialOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polynomial Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ThirdOrderOpticsGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedThirdOrderOptics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third Order Optics in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CylindricalCrystalShellGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystal geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedCylindricalCrystalShell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    360-degree cylindrical crystals in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="MonocapillaryGeometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupedMonocapillary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monocapillary in groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="TubeCutawayView.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tube cutaway view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decision-and-version-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision and version boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-separate-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four separate models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interchangeable-gratings-translation-stages-and-turrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interchangeable gratings: translation stages and turrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interchangeable gratings: translation stages and turrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controller-bindings-across-a-grating-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller bindings across a grating change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-mirror-unit-and-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching Mirror Unit and branches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-setups-and-several-beamlines-in-one-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources, setups and several beamlines in one document
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources, setups and several beamlines in one document">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-energy-and-sampling-need-explicit-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source energy and sampling need explicit scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-in-document-component-cabinet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An in-document component cabinet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compiling-a-sequential-trace-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiling a sequential trace program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui-workflow-and-scanapi-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UI workflow and scan/API integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-order-and-release-slices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation order and release slices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#required-validation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required validation matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="plan-interchangeable-optics-beam-routes-sources-and-component-storage">Plan: interchangeable optics, beam routes, sources and component storage<a class="headerlink" href="#plan-interchangeable-optics-beam-routes-sources-and-component-storage" title="Permanent link">&para;</a></h1>
+<p><strong>Status: design plan, not implemented schema or runtime behavior.</strong> This page
+extends the <a href="GeometryContract.html">shared geometry contract</a>. The examples below
+are conceptual contracts, not XML accepted by the current loader.</p>
+<h2 id="decision-and-version-boundary">Decision and version boundary<a class="headerlink" href="#decision-and-version-boundary" title="Permanent link">&para;</a></h2>
+<p><strong>2.0 scope addition:</strong> independent <a href="RmlComponentDocumentsPlan.html">component documents</a>
+for exchanging one element or a complete group are planned before the first
+public 2.0 release. They are a separate document kind, not an active selector,
+second beamline or in-document cabinet. Export and insertion are now implemented; see the <a href="RmlComponents.html">component reference</a>.
+Component editing/replacement have their own remaining steps. The routing deferral
+below does not defer these standalone component files.</p>
+<p>Keep RML 2.0's current execution semantics: one authoritative beamline, the
+existing depth-first sequential object order, central motion/trace settings and
+the global placement readouts. Do not put unsupported selectors,
+routes, extra beamlines or storage blocks into files labelled 2.0. In particular,
+parameter <code>enabled</code> flags are not optical activation switches.</p>
+<p>Plan the behavior-changing extension as <strong>RML 2.1 or later</strong>. Current readers
+already reject unsupported document versions before replacing an open model.
+This prevents an older sequential reader from tracing every parked grating or
+silently dropping stored components. If these features are moved into the first
+public 2.0 release instead, implement and validate the complete new contract and
+reader capability checks before publishing that schema. Merely reserving tags,
+adding version-1 subformats or writing empty blocks does not supply support.</p>
+<p>RML 2.0 can already describe the evaluated poses of multiple placed components,
+and a normal linear beamline represents one selected configuration. It cannot
+yet save all alternatives with working selection/routing semantics. A future
+export adapter may resolve a configuration into a plain 2.0 single-path snapshot;
+that export must explicitly report that alternatives and storage are omitted.</p>
+<h2 id="four-separate-models">Four separate models<a class="headerlink" href="#four-separate-models" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical ownership tree</td>
+<td>Each placed component instance has one owner, one stable identity and its mounting/motion chains. Assemblies may eventually contain mixed nodes.</td>
+</tr>
+<tr>
+<td>Optical connection graph</td>
+<td>Named beam ports and directed connections describe possible source-to-detector routes. References point to physical instances; they do not create another owner or motor.</td>
+</tr>
+<tr>
+<td>Run configuration</td>
+<td>Chooses the setup, source contributions, selectors/routes and controller inputs for one simulation. It resolves to one or more explicit trace programs.</td>
+</tr>
+<tr>
+<td>Storage and templates</td>
+<td>Unplaced spare instances and reusable component definitions, outside active trace execution.</td>
+</tr>
+</tbody>
+</table>
+<p>A mechanical group is therefore not automatically an optical route, nor is a
+route a second group. Shared front-end optics occur once in the physical model
+and can be referenced by several routes. An optic can be placed but absent from
+the chosen optical route, while its motor remains a valid physical controller
+target. This differs from an unplaced spare or a template.</p>
+<h2 id="interchangeable-gratings-translation-stages-and-turrets">Interchangeable gratings: translation stages and turrets<a class="headerlink" href="#interchangeable-gratings-translation-stages-and-turrets" title="Permanent link">&para;</a></h2>
+<p>Represent a translation carriage or turret as an assembly containing <strong>all real
+grating instances</strong> with their individual dimensions, ruling/VLS parameters,
+coatings, local mounting and stable UUIDs. The carriage translation/rotation is
+an ordinary group-owned motion axis. Every grating moves with that mechanical
+assembly; inactive gratings do not disappear from Geometry.</p>
+<p>Add a selector with stable choice identities. A choice binds:</p>
+<ul>
+<li>the grating instance and optical input/output ports;</li>
+<li>the mounting's engagement pose, using existing axis references and units;</li>
+<li>the permitted engagement window/tolerance;</li>
+<li>the optical role and drive calibration required by its controller.</li>
+</ul>
+<p>The first implementation should offer an explicit <strong>Active grating</strong> choice.
+Choosing G2 applies its configured carriage setpoint(s) and optical selection as
+one model transaction, evaluates controllers/geometry, validates engagement,
+compiles the trace program, and invalidates previous results. Logical selection
+and physical position are separate facts: the former is the requested setup;
+the latter is the actual commanded geometry. They must agree before tracing.</p>
+<p>Engagement recipes participate in axis-writer ownership. They must use the
+axis's owning controller or be rejected, rather than bypass an already active
+controller by writing its motor directly. Selector, role and motion dependencies
+belong in the same cycle/conflict checks as existing controller bindings.</p>
+<p>A later axis-driven mode can derive the engaged choice from a stage coordinate.
+Then the axis is authoritative and the active choice is a readback. Overlapping
+windows reject; no match is unresolved, not an implicit nearest-grating choice.
+Turrets need periodic angular comparisons and wrap-around windows. Small true
+misalignment must not silently activate another optic. A clear/bypass state,
+if wanted, is an explicit choice with its own optical reference and route.</p>
+<p>Do not infer selection independently for every ray. Resolve one discrete setup
+per scan point and freeze the trace program for the run. A selected optic that a
+ray misses remains a miss; the sequential tracer must not substitute a different
+grating to rescue that ray. General geometric discovery remains an explicitly
+requested nonsequential mode, not the implementation of a selector.</p>
+<h3 id="controller-bindings-across-a-grating-change">Controller bindings across a grating change<a class="headerlink" href="#controller-bindings-across-a-grating-change" title="Permanent link">&para;</a></h3>
+<p>Introduce an explicit logical role, for example <code>mono.activeGrating</code>, distinct
+from a physical owner/axis address. Its selected choice supplies the grating,
+pitch drive and calibration. An SX700 controller using that role must recalculate
+for the active ruling, diffraction order, mounting and supported operating mode.
+A common carrier pitch motor is one group-owned axis, not duplicated pitch
+motors on every grating. Independent grating actuators remain separate axes.</p>
+<p>Existing controllers bound to a concrete grating UUID remain bound there.
+Converting to a selectable role is an explicit edit; never silently redirect an
+existing physical-axis or Looper reference to another optic. Exactly one enabled
+writer owns an actual output axis, even when aliases and logical roles refer to
+it. Inactive optical members may still have mechanical motion controllers.</p>
+<h2 id="switching-mirror-unit-and-branches">Switching Mirror Unit and branches<a class="headerlink" href="#switching-mirror-unit-and-branches" title="Permanent link">&para;</a></h2>
+<p>A Switching Mirror Unit uses the same selector machinery plus several named
+beam output ports and downstream routes. Each mirror instance and its mounting
+remains in the physical tree. A selected option binds a particular physical
+mirror and outgoing port to one exclusive route.</p>
+<p>Example optical configuration (not a physical ownership tree):</p>
+<div class="highlight"><pre><span></span><code>Source -&gt; common front end -&gt; Switching Mirror Unit
+                              |- route A -&gt; monochromator -&gt; detector A
+                              `- route B -&gt; other optics   -&gt; detector B
+</code></pre></div>
+<p>Named port frames are required because our current single prescribed group
+output cannot describe two differently directed beamline branches at once. Each
+port has a well-defined nominal reference independent of which route is active.
+Branch optics are mounted in stable physical frames or relative to their own
+nominal port/reference chain. Selecting A must not reposition B using A's exit,
+and inactive branches must remain locatable in Geometry. True misalignment
+changes ray hits, without moving the nominal reference to follow the error.</p>
+<p>A port needs its own stable UUID, owner reference, input/output direction and
+nominal frame/reference rule. Introduce a port-reference placement rule for a
+branch root instead of treating the last mechanically listed object as its
+predecessor. During conversion, compute that new local placement from the old
+world frame to preserve geometry. Use explicit nominal port anchors for the
+first branch implementation, so both branches remain placeable while inactive.
+The current single <code>worldBeam*</code> output readout must not silently acquire
+multiport semantics: keep named port/visit frames in a separately versioned
+evaluated run program.</p>
+<p>For an exclusive switch, compile only the chosen downstream path. A first
+implementation can require an explicitly configured route and an acyclic optical
+graph. Shared upstream elements are referenced once; there is no need to
+simultaneously trace every branch. Separate branch simulations can run as
+separate jobs when comparing switch settings.</p>
+<p>An actual splitter/transmissive-reflective optic is a <strong>different operation</strong>:
+it can produce several ray contributions simultaneously. It needs intensity/
+polarization accounting and defined per-output propagation. Reserve distinct
+selector and splitter semantics in the design; do not model a splitter by
+copying the full incoming intensity to every branch. Cavities, feedback paths
+and general nonsequential routing are later features.</p>
+<h2 id="sources-setups-and-several-beamlines-in-one-document">Sources, setups and several beamlines in one document<a class="headerlink" href="#sources-setups-and-several-beamlines-in-one-document" title="Permanent link">&para;</a></h2>
+<p>Distinguish these cases explicitly:</p>
+<ol>
+<li>Several alternative sources feeding one physical beamline: select a source
+   through the run configuration and an explicit source/port connection.</li>
+<li>Several contributing sources: resolve one source-specific trace program per
+   contribution, retain source identity and normalization, then combine only
+   compatible observables. Incoherent intensity addition is the first scope;
+   coherent source combination requires a separate physical contract.</li>
+<li>Several complete independent setups in one document: each has its own
+   physical root/world frame, model/controller context and available routes.
+   The user selects a setup and run configuration; opening a file does not
+   mean tracing all setups together.</li>
+<li>Two named beamlines sharing real front-end hardware: model one physical
+   setup with multiple route views, not two ownership trees containing copies
+   of the same mirror.</li>
+</ol>
+<p>The future document model may be described conceptually as:</p>
+<div class="highlight"><pre><span></span><code>document
+  setups
+    setup A: physical ownership tree, sources, ports/routes, controllers
+    setup B: independent physical ownership tree and controllers
+  run configurations: selected setup, source contributions, choices, targets
+  storage: unplaced instances and reusable definitions
+  evaluated geometry / trace programs for the requested run
+</code></pre></div>
+<p>These are design categories, not decided XML tag names. Existing object/group
+identities remain stable when moving a beamline into a setup. New setup, route,
+port, selector and choice identities are separate UUIDs. Do not introduce the
+setup path into existing controller or parameter addresses.</p>
+<h3 id="source-energy-and-sampling-need-explicit-scope">Source energy and sampling need explicit scope<a class="headerlink" href="#source-energy-and-sampling-need-explicit-scope" title="Permanent link">&para;</a></h3>
+<p>RAY-UI currently carries a beamline reference photon energy, and the shared
+parameter resolver already refuses some ambiguous implicit source-energy
+bindings. A real multiple-source implementation must make a controller's energy
+input explicit: a particular source or controller reference. Independent source
+spectra must not overwrite one another through a shared beamline readback.
+Keep a selected source's reference energy available as an explicit run/controller
+context, not an accidental 'last source wins' rule.</p>
+<p>Keep the global trace count as the numerical default and add explicit
+per-source overrides only when implemented. Specify whether a count means rays
+per active source or a total budget, and how any total budget is allocated.
+Preserve the current single-source interpretation. Ray count does not define
+physical flux; each contribution needs its own normalization. Reusing the same
+physical source on two exclusive routes must not double its emitted flux.
+Results must retain source, run configuration, selected path and choice
+identities, including when several jobs feed the same detector.</p>
+<h2 id="an-in-document-component-cabinet">An in-document component cabinet<a class="headerlink" href="#an-in-document-component-cabinet" title="Permanent link">&para;</a></h2>
+<p>Offer a Storage/Cabinet view outside active optical execution. Distinguish:</p>
+<table>
+<thead>
+<tr>
+<th>Item/action</th>
+<th>Identity and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Park a physical instance</td>
+<td>Retain UUID, optical properties, joint state and references; remove its placed/active role explicitly. It has no valid placed frame until reinstalled.</td>
+</tr>
+<tr>
+<td>Reinstall that instance</td>
+<td>Reuse its identity; request/restore mounting and validate dependent bindings.</td>
+</tr>
+<tr>
+<td>Save as a reusable template</td>
+<td>Store a definition with template-local identities/defaults, without pretending it is already installed.</td>
+</tr>
+<tr>
+<td>Instantiate/copy a template</td>
+<td>Generate new instance UUIDs, remap internal references, and require explicit external bindings.</td>
+</tr>
+</tbody>
+</table>
+<p>A spare grating physically mounted on a turret belongs in the assembly, even
+when it is not selected. A virtual cabinet item does not belong in the evaluated
+physical scene and must not be assigned a fabricated world pose or traced.
+Template motion definitions may be copied, but a template cannot drive a live
+axis through a saved runtime owner UUID.</p>
+<p>Parking must not delete existing references invisibly. A controller requiring
+an unplaced selected optic is unresolved and blocks its affected run, with an
+explanation. A direct reference remains attached to that same instance; installing
+another optic does not transfer it automatically. Deletion or copying requires
+normal dependency handling. Merely omitting a component from an optical route
+must not disable legitimate mechanical control of its still-placed assembly.</p>
+<h2 id="compiling-a-sequential-trace-program">Compiling a sequential trace program<a class="headerlink" href="#compiling-a-sequential-trace-program" title="Permanent link">&para;</a></h2>
+<p>Add a shared run resolver/compiler above Raycore and RAYX adapters:</p>
+<div class="highlight"><pre><span></span><code>run configuration + editable model
+  -&gt; resolve setup/source inputs and requested discrete choices
+  -&gt; resolve routing axes and axis-driven choices where applicable
+  -&gt; bind active optical roles and evaluate dependent controllers
+  -&gt; validate engagement, axis ownership and dependency consistency
+  -&gt; resolve nominal ports and all placed physical geometry
+  -&gt; compile the chosen ordered per-source/per-path trace programs
+  -&gt; execute a frozen program and preserve result provenance
+</code></pre></div>
+<p>The stages follow the validated dependency graph, not an unconditional rule
+that every controller runs before a selector. A PGM controller needs its active
+grating binding first; an axis-driven selector may in turn depend on an
+independent stage controller. Cycles must reject. Physical transforms do not
+need nominal optical intersections with every parked alternative. Resolve those
+optical references only along their configured connections/active visits.</p>
+<p>A trace program is an ordered list of <strong>visits</strong> to physical instances with
+explicit input/output ports. Visit IDs are distinct from component UUIDs. This
+allows later optical layouts to use a physical component more than once without
+duplicating its mechanical ownership. Initial execution may restrict visits to
+simple acyclic paths. Runtime element indices are transient; map each result
+back to visit/instance/source/configuration identities.</p>
+<p>Example for one selected grating:</p>
+<div class="highlight"><pre><span></span><code>physical assembly: carriage -&gt; G1, G2, G3       (all remain placed)
+selection: G2
+compiled program: Source -&gt; premirror -&gt; G2 -&gt; slit -&gt; detector A
+</code></pre></div>
+<p>The existing sequential kernel can consume such a resolved linear program;
+inactive alternative optics are absent from that program. They remain present
+in mechanical Geometry and in the editing model. Per-run controller resolution
+must never mutate another concurrent scan point or the interactive selection.
+Beam/reference propagation follows the compiled optical connections, not an
+unselected sibling's last hit or mechanical-tree ordering.</p>
+<p>In 2.0, depth-first object order remains the trace order. With explicit future
+routing, mechanical traversal and execution order become distinct contracts.
+The <code>beamline</code> tree retains the physical poses; a separate evaluated run/trace
+program supplies the execution order. A RAYX import must not flatten all parked
+optics back into the active sequential program.</p>
+<h2 id="ui-workflow-and-scanapi-integration">UI workflow and scan/API integration<a class="headerlink" href="#ui-workflow-and-scanapi-integration" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Retain the current file/open/trace workflow for a one-source linear beamline.</li>
+<li>Present setup and run configuration selectors when a document needs them.
+  Editing selection/view preferences and the configured simulation state are
+  distinct; a saved run choice is a model input, not just a QSettings preference.</li>
+<li>A grating unit exposes Active grating; a switching mirror exposes Active
+  route/port. Show inactive placed alternatives muted in Geometry and make the
+  active optical path visible in Beamline/Schematic views.</li>
+<li>Keep an assembly tree view for mechanics and a route view for optical flow;
+  changing the visible view does not change physical ownership.</li>
+<li>Provide Storage with explicit Park, Reinstall and Instantiate actions.</li>
+<li>Expose selectors and configurations to Looper/CLI/RAYpy with stable choice
+  UUID values and readable labels. UI row numbers or list order are not persisted
+  choice identity. Existing numeric/axis targets remain unchanged.</li>
+<li>A scan point records its source(s), choices, active route, resolved axis values
+  and generated trace programs. Preflight every point before workers start.</li>
+</ul>
+<h2 id="implementation-order-and-release-slices">Implementation order and release slices<a class="headerlink" href="#implementation-order-and-release-slices" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Scope and completion condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preparation now / RML 2.0</td>
+<td>Document this separation; retain UUID-based ownership and existing parent-local snapshots. Keep linear trace order and parsing unchanged. No unsupported XML placeholders.</td>
+</tr>
+<tr>
+<td>RML 2.0 component exchange</td>
+<td>Export and insertion implemented using the independent component document kind, local attachment references, dependency checks and identity remapping. See <a href="RmlComponents.html">RML component exchange</a>; component editing and replacement remain on the <a href="RmlComponentDocumentsPlan.html">roadmap</a>.</td>
+</tr>
+<tr>
+<td>1: pure run compiler</td>
+<td>Introduce typed ports, paths, choice references and immutable run context. Compile existing linear beamlines identically, with Raycore/RAYX adapters and explicit identity maps. No UI/format claims before the model works.</td>
+</tr>
+<tr>
+<td>2: one grating selector</td>
+<td>Support a translating carriage, then periodic turret positions. Include active-grating roles, SX700 binding/calibration, preflight, UI, versioned RML, Looper, CLI and RAYpy.</td>
+</tr>
+<tr>
+<td>3: exclusive branch routing</td>
+<td>Add multi-output nominal port references and Switching Mirror Unit configurations. Verify inactive branch geometry and downstream reference invariance.</td>
+</tr>
+<tr>
+<td>4: document/setup and sources</td>
+<td>Support several independent setups, explicit source-energy contexts and several contributions. Keep source budgets/normalization and results separate.</td>
+</tr>
+<tr>
+<td>Parallel track: storage/templates</td>
+<td>After defining ownership and instance/template identities, implement passive template storage and instantiation alongside the route work; it need not wait for multiple-source tracing. Add parking/reinstalling live referenced instances with explicit dependency handling.</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>Simultaneous optical splitting, coherent source combination, cyclic paths and full nonsequential group discovery.</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer complete narrow slices over a file format that advertises unavailable
+execution. The first routing slice selects the public document version (planned
+2.1+) and capability checks. The current 2.0 loader must continue rejecting that
+newer version until it can interpret the required execution semantics.</p>
+<h2 id="required-validation-matrix">Required validation matrix<a class="headerlink" href="#required-validation-matrix" title="Permanent link">&para;</a></h2>
+<ul>
+<li>G1/G2/G3 linear and turret switching, nonzero pitch and displaced axes, both
+  SX700 mirror/grating orders, different rulings/VLS/order/efficiency inputs.</li>
+<li>Missing/multiple choices, overlapping windows, no engaged optic, angular wrap,
+  limits, explicit bypass and actual rays missing the selected optic.</li>
+<li>Stable physical UUIDs and axis bindings; explicit logical-role retargeting;
+  no duplicate controller writers and no silent reuse of inactive-optic data.</li>
+<li>Branch A/B with different output directions and stable inactive geometry;
+  shared front-end elements owned once; no accidental tracing of both routes.</li>
+<li>Separate splitter accounting tests before allowing simultaneous outputs.</li>
+<li>Several sources with different spectra, seeds, ray counts and flux weights;
+  explicit controller energy bindings and reproducible result provenance.</li>
+<li>Several independent setups without energy/controller/selection leakage.</li>
+<li>Park/reinstall preserves identities; template copies generate fresh identities;
+  missing installed dependencies remain explicit rather than dangling silently.</li>
+<li>Old linear RML reload and migration keep geometry, RawRays, addresses and
+  source normalization. Unsupported new required features reject atomically.</li>
+<li>Isolated Looper workers, CLI and RAYpy agree on selected programs. Switching
+  setups/choices in one worker never changes another worker or the live UI.</li>
+<li>Saved evaluated geometry/programs correspond to the same resolved state;
+  stale data never overrides editable inputs or silently changes a selected path.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

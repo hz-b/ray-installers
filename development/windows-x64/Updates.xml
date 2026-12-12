@@ -1,0 +1,24 @@
+<Updates>
+ <ApplicationName>{AnyApplication}</ApplicationName>
+ <ApplicationVersion>1.0.0</ApplicationVersion>
+ <Checksum>true</Checksum>
+ <PackageUpdate>
+  <Name>de.hzb.rayui.core</Name>
+  <DisplayName>RAY-UI Core Component</DisplayName>
+  <Description>Install this to use RAY-UI.</Description>
+  <Version>161.972</Version>
+  <ReleaseDate>2026-12-12</ReleaseDate>
+  <Default>true</Default>
+  <Script>installscript.qs</Script>
+  <UpdateFile CompressedSize="30005608" OS="Any" UncompressedSize="107454681"/>
+  <DownloadableArchives>data.7z,licenses.7z,platforms.7z,plugins.7z,content.7z</DownloadableArchives>
+  <Licenses>
+   <License file="RAY-UI-License.txt" name="RAY-UI License Agreement"/>
+   <License file="lgpl-2.1.txt" name="Licence for quadmath library"/>
+   <License file="lgpl-3.0.txt" name="Licence for Qt libraries"/>
+  </Licenses>
+  <SHA1>2fba2c080a29c2a28a7c8dc563d13a3aee5f661d</SHA1>
+ </PackageUpdate>
+ <SHA1>8f7d0a3ee9974ce0da8fc636961c6a1c113d598f</SHA1>
+ <MetadataName>2026-12-12-0100_meta.7z</MetadataName>
+</Updates>
