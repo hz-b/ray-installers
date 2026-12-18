@@ -1,0 +1,14 @@
+/* Keep the version visible in the narrow preview and on phones. */
+@media (max-width: 38em) {
+  .md-header__topic:first-child {
+    height: 100%;
+    align-items: center;
+  }
+
+  .md-header__topic:first-child .md-ellipsis {
+    font-size: clamp(.6rem, 3.5vw, .8rem);
+    line-height: 1.15;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
